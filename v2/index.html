@@ -320,7 +320,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const tkn=n=>bn(Number(n||0).toLocaleString('en-IN'));
 
 /* ---------- তথ্যভান্ডার (পরীক্ষার কপি: এই ব্রাউজারে) ---------- */
-const API='https://script.google.com/macros/s/AKfycby45Y9ylJ0EvCpzc6NjmvNQCVZ-EkdyvJ7xgauHGsjRBUPJA9zpZ7PkaC38Ku2WndMp0A/exec';const LIVE=!!API;var SYREADY=false;
+const API='https://script.google.com/macros/s/AKfycbzogn190ol4PYpehM6CL4DeWqaSgqeBR1juqgDI7cQu4y7y3zRRydT2XkEnF09p8pUV/exec';const LIVE=!!API;var SYREADY=false;
 const LZ={c(s){const D=new Map(),S=new Map();let next=2,i=0,w=-1,acc=0,nb=0;const o=[];
   const put=(v,b)=>{for(let k=b-1;k>=0;k--){acc=(acc<<1)|((v>>>k)&1);if(++nb===15){o.push(acc+32);acc=0;nb=0}}};
   const em=v=>{put(v,32-Math.clz32(3+i));i++};
@@ -362,7 +362,7 @@ const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const isObj=v=>v&&typeof v==='object'&&!Array.isArray(v);
 function toks(){return store.get('toks',{})}
 function curTok(){const T=toks();return ses&&T[ses.role]?T[ses.role].t:''}
-function api(fn,args,token){return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn,args:args||{},token:token||curTok()})})
+function api(fn,args,token){return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({v:2,fn,args:args||{},token:token||curTok()})})
   .then(r=>r.json()).then(j=>{if(j.error){const e=new Error(j.error);e.server=1;throw e}return j.result})}
 function itemize(K,a){if(WHOLE[K]||!a.every(isObj))return false;
   const seen={};a.forEach(x=>{if(x._i)seen[x._i]=1});a.forEach(x=>{if(!x._i){let b=x.id||('h'+hs32(JSON.stringify(x)).replace('.','_')),i=b,n=1;while(seen[i])i=b+'_'+(n++);x._i=i;seen[i]=1}});

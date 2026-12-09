@@ -1,0 +1,58 @@
+/* AIHM নতুন অ্যাপ (সংস্করণ ২)-এর সংযোগ। পুরোনো অ্যাপের কোড যেমন ছিল তেমনই আছে; নতুন অ্যাপ v:2 লিখে পাঠালে এখানে আসে।
+   তথ্য থাকে এই Sheet-এর "নতুন অ্যাপের তথ্য" পাতায়। পিন: আগের পিনই চলবে; প্রশাসন নতুন পিন দিলে সেটা চলবে। */
+var AIHM2=(function(){
+var SH='নতুন অ্যাপের তথ্য',MAXC=45000,ROLES=['dir','office','gk','gkh','sub'];
+function out(o){return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON)}
+function P(){return PropertiesService.getScriptProperties()}
+function salt(){var p=P(),s=p.getProperty('v2salt');if(!s){s=Utilities.getUuid();p.setProperty('v2salt',s)}return s}
+function hash(pin){return Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,String(pin)+'|'+salt(),Utilities.Charset.UTF_8))}
+function vpins(){return JSON.parse(P().getProperty('v2pins')||'{}')}
+function saveV(o){P().setProperty('v2pins',JSON.stringify(o))}
+function old(){try{var x=pins_();return {P:x.P||{},T:x.T||[]}}catch(e){return {P:{},T:[]}}}
+function oldPin(o,r){if(r==='dir'||r==='office'||r==='sub')return String(o.P[r]||'');var g=r==='gk'?'ক':'খ';var t=o.T.filter(function(t){return t.active&&t.group===g&&t.pin});return t.length?t.map(function(t){return String(t.pin)}):''}
+function has(vp,o,r){var x=oldPin(o,r);return !!(vp[r]||(x&&x.length))}
+function match(vp,o,r,pin){if(vp[r])return vp[r]===hash(pin);var x=oldPin(o,r);return Array.isArray(x)?x.indexOf(pin)>=0:(!!x&&x===pin)}
+function sheet(){var ss=SpreadsheetApp.getActiveSpreadsheet(),s=ss.getSheetByName(SH);if(!s){s=ss.insertSheet(SH);s.getRange(1,1,1,5).setValues([['k','t','by','n','v']])}return s}
+function tok(t){if(!t)throw new Error('auth');var v=P().getProperty('v2tk_'+t);if(!v)throw new Error('auth');return JSON.parse(v)}
+function newTok(role,sub){var t=Utilities.getUuid();P().setProperty('v2tk_'+t,JSON.stringify({role:role,sub:!!sub,at:Date.now()}));return t}
+function dropToks(role){var p=P(),all=p.getProperties();for(var k in all){if(k.indexOf('v2tk_')===0){try{if(JSON.parse(all[k]).role===role)p.deleteProperty(k)}catch(x){}}}}
+function lockCheck(role,ok){var p=P(),k='v2try_'+role,o=JSON.parse(p.getProperty(k)||'{"n":0,"u":0}');
+  if(o.u>Date.now())throw new Error('locked:'+Math.ceil((o.u-Date.now())/1000));
+  if(ok){p.deleteProperty(k);return}
+  o.n++;if(o.n>=5){o.n=0;o.u=Date.now()+60000}p.setProperty(k,JSON.stringify(o));if(!ok)Utilities.sleep(600);throw new Error(o.u>Date.now()?'locked:60':'wrong')}
+function route(b){var a=b.args||{},fn=b.fn;
+  if(fn==='hello'){return {setup:!has(vpins(),old(),'dir'),now:Date.now()}}
+  if(fn==='setup'){var L=LockService.getScriptLock();L.waitLock(20000);try{var vp=vpins();if(has(vp,old(),'dir'))throw new Error('already');if(!/^\d{4}$/.test(a.pin||''))throw new Error('pin');vp.dir=hash(a.pin);saveV(vp);return {token:newTok('dir'),role:'dir'}}finally{L.releaseLock()}}
+  if(fn==='login'){var vp=vpins(),o=old(),r=a.role,pin=String(a.pin||'');if(ROLES.indexOf(r)<0||r==='sub')throw new Error('role');
+    var gk=(r==='gk'||r==='gkh');if(!has(vp,o,r)&&!(gk&&has(vp,o,'sub')))throw new Error('nopin');
+    var own=has(vp,o,r)&&match(vp,o,r,pin),sub=!own&&gk&&has(vp,o,'sub')&&match(vp,o,'sub',pin);lockCheck(r,own||sub);return {token:newTok(r,sub),role:r,sub:sub}}
+  var me=tok(b.token);
+  if(fn==='pull')return pull(+a.since||0);
+  if(fn==='push')return push(a.rows||[],me.role+(me.sub?'*':''));
+  if(fn==='pinset'){if(me.role!=='dir')throw new Error('deny');var vp=vpins(),o=old(),res={};ROLES.forEach(function(r){res[r]=has(vp,o,r)});return res}
+  if(fn==='setpin'){if(me.role!=='dir')throw new Error('deny');if(ROLES.indexOf(a.role)<0||!/^\d{4}$/.test(a.pin||''))throw new Error('pin');
+    var vp=vpins(),o=old();for(var i=0;i<ROLES.length;i++){var r=ROLES[i];if(r!==a.role&&has(vp,o,r)&&match(vp,o,r,a.pin))throw new Error('dup')}
+    vp[a.role]=hash(a.pin);saveV(vp);if(a.role!=='dir'&&a.role!=='sub')dropToks(a.role);return {ok:1}}
+  if(fn==='logout'){P().deleteProperty('v2tk_'+b.token);return {ok:1}}
+  throw new Error('fn')}
+function pull(since){var s=sheet(),n=s.getLastRow()-1,now=Date.now();if(n<1)return {rows:[],now:now};
+  var meta=s.getRange(2,1,n,4).getValues(),idx=[];for(var i=0;i<n;i++)if(+meta[i][1]>since)idx.push(i);
+  var rows=[];if(!idx.length)return {rows:rows,now:now};
+  var W=Math.max(1,s.getLastColumn()-4),V=idx.length>40?s.getRange(2,5,n,W).getValues():null;
+  idx.forEach(function(i){var c=+meta[i][3]||0,v=null;if(c>0){var arr=V?V[i]:s.getRange(i+2,5,1,W).getValues()[0];v=arr.slice(0,c).join('')}rows.push({k:String(meta[i][0]),t:+meta[i][1],v:v})});
+  rows.sort(function(x,y){return x.t-y.t});return {rows:rows,now:now}}
+function push(rows,by){var L=LockService.getScriptLock();L.waitLock(25000);try{var s=sheet(),n=s.getLastRow()-1,keys=n>0?s.getRange(2,1,n,2).getValues():[],map={},last=0;
+  for(var i=0;i<keys.length;i++){map[String(keys[i][0])]=i+2;last=Math.max(last,+keys[i][1]||0)}
+  var t=Math.max(Date.now(),last+1),app=[];
+  rows.forEach(function(r){var v=r.v==null?null:String(r.v),parts=[];if(v!==null){for(var j=0;j<v.length;j+=MAXC)parts.push("'"+v.substr(j,MAXC));if(!parts.length)parts=["'"]}
+    var line=["'"+String(r.k),t++,by,parts.length].concat(parts),row=map[r.k];
+    if(row){var w=Math.max(s.getLastColumn(),line.length);s.getRange(row,1,1,w).setValues([line.concat(new Array(Math.max(0,w-line.length)).fill(''))])}
+    else{app.push(line);map[r.k]=-1}});
+  if(app.length){var w=0;app.forEach(function(l){w=Math.max(w,l.length)});app=app.map(function(l){return l.concat(new Array(w-l.length).fill(''))});s.getRange(s.getLastRow()+1,1,app.length,w).setValues(app)}
+  return {now:t}}finally{L.releaseLock()}}
+/* প্রতিদিন প্রথম সংযোগে "নতুন অ্যাপের তথ্য" পাতার একটি কপি "ব্যাকআপ২ তারিখ" নামে; শেষ ৭ দিনেরটা থাকে */
+function backup(){var p=P(),d=Utilities.formatDate(new Date(),'Asia/Dhaka','yyyy-MM-dd');if(p.getProperty('v2lastBackup')===d)return;p.setProperty('v2lastBackup',d);
+  var ss=SpreadsheetApp.getActiveSpreadsheet(),name='ব্যাকআপ২ '+d,o=ss.getSheetByName(name);if(o)ss.deleteSheet(o);sheet().copyTo(ss).setName(name);
+  var bs=ss.getSheets().filter(function(x){return x.getName().indexOf('ব্যাকআপ২ ')===0}).sort(function(a,b){return a.getName()<b.getName()?-1:1});while(bs.length>7)ss.deleteSheet(bs.shift())}
+return {post:function(b){var r;try{r={result:route(b)}}catch(x){r={error:String(x&&x.message||x)}}try{if(b.fn==='push')backup()}catch(e){}return out(r)}};
+})();
