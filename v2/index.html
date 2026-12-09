@@ -356,7 +356,7 @@ if(!DB||DB.v!==1){DB=seed();persist()}
 const save=()=>{persist();if(SYREADY)queueSync()};
 /* ---------- আসল অ্যাপ: Google Sheet-এর সাথে তথ্য মেলানো ---------- */
 const SEP='¦',LOCALONLY={pins:1},WHOLE={kitabs:1},DEPTH={};
-const SY={st:store.get('sync',{since:0,h:{},init:0}),busy:false,again:false,tm:null,poll:null,err:'',pend:0,last:0,setup:null,dirty:false};
+const SY={st:(()=>{let s=store.get('sync',null);if(!s||s.api!==API){s={since:0,h:{},init:0,api:API};try{localStorage.removeItem('aihm2-toks')}catch(e){}}return s})(),busy:false,again:false,tm:null,poll:null,err:'',pend:0,last:0,setup:null,dirty:false};
 const hs32=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)+'.'+s.length};
 const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const isObj=v=>v&&typeof v==='object'&&!Array.isArray(v);
