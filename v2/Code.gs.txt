@@ -1,0 +1,55 @@
+/* AIHM · আলী ইন্টারন্যাশনাল হাফিজিয়া মাদ্রাসা · তথ্য সংযোগ (সংস্করণ ২) */
+var SH='data',MAXC=45000,ROLES=['dir','office','gk','gkh','sub'];
+function doGet(){return out_({ok:1,app:'AIHM',v:2})}
+function doPost(e){var b;try{b=JSON.parse(e.postData.contents)}catch(x){return out_({error:'bad'})}
+  try{return out_({result:route_(b)})}catch(x){return out_({error:String(x&&x.message||x)})}}
+function out_(o){return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON)}
+function P_(){return PropertiesService.getScriptProperties()}
+function salt_(){var p=P_(),s=p.getProperty('salt');if(!s){s=Utilities.getUuid();p.setProperty('salt',s)}return s}
+function hash_(pin){var d=Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,String(pin)+'|'+salt_(),Utilities.Charset.UTF_8);return Utilities.base64Encode(d)}
+function pins_(){return JSON.parse(P_().getProperty('pins')||'{}')}
+function savePins_(o){P_().setProperty('pins',JSON.stringify(o))}
+function sheet_(){var ss=SpreadsheetApp.getActiveSpreadsheet(),s=ss.getSheetByName(SH);if(!s){s=ss.insertSheet(SH);s.getRange(1,1,1,5).setValues([['k','t','by','n','v']])}return s}
+function tok_(t){if(!t)throw new Error('auth');var v=P_().getProperty('tk_'+t);if(!v)throw new Error('auth');return JSON.parse(v)}
+function newTok_(role,sub){var t=Utilities.getUuid();P_().setProperty('tk_'+t,JSON.stringify({role:role,sub:!!sub,at:Date.now()}));return t}
+function dropToks_(role){var p=P_(),all=p.getProperties();for(var k in all){if(k.indexOf('tk_')===0){try{var o=JSON.parse(all[k]);if(o.role===role)p.deleteProperty(k)}catch(x){}}}}
+function lockCheck_(role,ok){var p=P_(),k='try_'+role,o=JSON.parse(p.getProperty(k)||'{"n":0,"u":0}');
+  if(o.u>Date.now())throw new Error('locked:'+Math.ceil((o.u-Date.now())/1000));
+  if(ok){p.deleteProperty(k);return}
+  o.n++;if(o.n>=5){o.n=0;o.u=Date.now()+60000}p.setProperty(k,JSON.stringify(o));throw new Error(o.u>Date.now()?'locked:60':'wrong')}
+function route_(b){var a=b.args||{},fn=b.fn;
+  if(fn==='hello'){var pp=pins_();return {setup:!pp.dir,now:Date.now()}}
+  if(fn==='setup'){var L=LockService.getScriptLock();L.waitLock(20000);try{var pp=pins_();if(pp.dir)throw new Error('already');if(!/^\d{4}$/.test(a.pin||''))throw new Error('pin');pp.dir=hash_(a.pin);savePins_(pp);ensureBackup_();return {token:newTok_('dir'),role:'dir'}}finally{L.releaseLock()}}
+  if(fn==='login'){var pp=pins_(),r=a.role;if(ROLES.indexOf(r)<0||r==='sub')throw new Error('role');if(!pp[r]&&!(r.indexOf('gk')===0&&pp.sub))throw new Error('nopin');
+    var h=hash_(a.pin),own=pp[r]===h,sub=!own&&(r==='gk'||r==='gkh')&&pp.sub===h;lockCheck_(r,own||sub);return {token:newTok_(r,sub),role:r,sub:sub}}
+  var me=tok_(b.token);
+  if(fn==='pull')return pull_(+a.since||0);
+  if(fn==='push')return push_(a.rows||[],me.role+(me.sub?'*':''));
+  if(fn==='pinset'){if(me.role!=='dir')throw new Error('deny');var pp=pins_(),o={};ROLES.forEach(function(r){o[r]=!!pp[r]});return o}
+  if(fn==='setpin'){if(me.role!=='dir')throw new Error('deny');if(ROLES.indexOf(a.role)<0||!/^\d{4}$/.test(a.pin||''))throw new Error('pin');
+    var pp=pins_(),h=hash_(a.pin);for(var r in pp){if(r!==a.role&&pp[r]===h)throw new Error('dup')}pp[a.role]=h;savePins_(pp);if(a.role!=='dir')dropToks_(a.role==='sub'?'__none':a.role);return {ok:1}}
+  if(fn==='logout'){P_().deleteProperty('tk_'+b.token);return {ok:1}}
+  throw new Error('fn')}
+function pull_(since){var s=sheet_(),n=s.getLastRow()-1,now=Date.now();if(n<1)return {rows:[],now:now};
+  var meta=s.getRange(2,1,n,4).getValues(),idx=[];for(var i=0;i<n;i++)if(+meta[i][1]>since)idx.push(i);
+  var rows=[];if(!idx.length)return {rows:rows,now:now};
+  var W=Math.max(1,s.getLastColumn()-4),V=idx.length>40?s.getRange(2,5,n,W).getValues():null;
+  idx.forEach(function(i){var c=+meta[i][3]||0,v=null;if(c>0){var arr=V?V[i]:s.getRange(i+2,5,1,W).getValues()[0];v=arr.slice(0,c).join('')}rows.push({k:String(meta[i][0]),t:+meta[i][1],v:v})});
+  rows.sort(function(x,y){return x.t-y.t});return {rows:rows,now:now}}
+function push_(rows,by){var L=LockService.getScriptLock();L.waitLock(25000);try{var s=sheet_(),n=s.getLastRow()-1,keys=n>0?s.getRange(2,1,n,2).getValues():[],map={},last=0;
+  for(var i=0;i<keys.length;i++){map[String(keys[i][0])]=i+2;last=Math.max(last,+keys[i][1]||0)}
+  var t=Math.max(Date.now(),last+1),app=[];
+  rows.forEach(function(r){var v=r.v==null?null:String(r.v),parts=[];if(v!==null){for(var j=0;j<v.length;j+=MAXC)parts.push(v.substr(j,MAXC));if(!parts.length)parts=['']}
+    var line=[String(r.k),t++,by,parts.length].concat(parts),row=map[r.k];
+    if(row){var w=Math.max(s.getLastColumn(),line.length);var full=line.concat(new Array(Math.max(0,w-line.length)).fill(''));s.getRange(row,1,1,full.length).setValues([full])}
+    else{app.push(line);map[r.k]=-1}});
+  if(app.length){var w=0;app.forEach(function(l){w=Math.max(w,l.length)});app=app.map(function(l){return l.concat(new Array(w-l.length).fill(''))});s.getRange(s.getLastRow()+1,1,app.length,w).setValues(app)}
+  return {now:t}}finally{L.releaseLock()}}
+/* ব্যাকআপ: প্রতিদিন রাতে Google Drive-এর "AIHM ব্যাকআপ" ফোল্ডারে পুরো Sheet-এর একটি কপি; শেষ ৩০ দিনেরটা থাকে */
+function ensureBackup_(){var has=ScriptApp.getProjectTriggers().some(function(t){return t.getHandlerFunction()==='dailyBackup'});
+  if(!has)ScriptApp.newTrigger('dailyBackup').timeBased().everyDays(1).atHour(2).create()}
+function folder_(){var it=DriveApp.getFoldersByName('AIHM ব্যাকআপ');return it.hasNext()?it.next():DriveApp.createFolder('AIHM ব্যাকআপ')}
+function dailyBackup(){var ss=SpreadsheetApp.getActiveSpreadsheet(),f=folder_(),d=Utilities.formatDate(new Date(),'Asia/Dhaka','yyyy-MM-dd');
+  DriveApp.getFileById(ss.getId()).makeCopy('AIHM ব্যাকআপ '+d,f);
+  var old=Date.now()-31*864e5,it=f.getFiles();while(it.hasNext()){var x=it.next();if(x.getDateCreated().getTime()<old)x.setTrashed(true)}}
+function setup(){ensureBackup_();sheet_();return 'ok'}
