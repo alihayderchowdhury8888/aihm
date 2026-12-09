@@ -411,11 +411,11 @@ if(LIVE){setInterval(()=>{if(document.visibilityState==='visible')sync()},20000)
 async function pinH(role,pin){const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('aihm|'+role+'|'+pin));return btoa(String.fromCharCode(...new Uint8Array(d)))}
 async function liveLogin(v){const e=document.getElementById('perr'),role=V.role,T=toks();e.textContent='যাচাই হচ্ছে…';
   if(SY.setup&&role==='dir'){if(!V.np){V.np=v;render();return}if(V.np!==v){V.np=null;render();setTimeout(()=>{const x=document.getElementById('perr');if(x)x.textContent='দুইবারের পিন মেলেনি, আবার শুরু করুন'},30);return}}
-  try{const r=SY.setup&&role==='dir'?await api('setup',{pin:v},'-'):await api('login',{role,pin:v},'-');V.np=null;T[role]={t:r.token,sub:r.sub,h:await pinH(role,v)};store.set('toks',T);SY.setup=false;enter(role,r.sub)}
-  catch(x){if(!x.server){if(T[role]&&T[role].h===await pinH(role,v)){enter(role,T[role].sub);return}e.textContent='ইন্টারনেট নেই। এই মোবাইলে প্রথমবার ঢুকতে ইন্টারনেট লাগবে।';return}
+  try{const r=SY.setup&&role==='dir'?await api('setup',{pin:v},'-'):await api('login',{role,pin:v},'-');V.np=null;T[role]={t:r.token,sub:r.sub,dir:!!r.dir,h:await pinH(role,v)};store.set('toks',T);SY.setup=false;enter(role,r.sub,r.dir)}
+  catch(x){if(!x.server){if(T[role]&&T[role].h===await pinH(role,v)){enter(role,T[role].sub,T[role].dir);return}e.textContent='ইন্টারনেট নেই। এই মোবাইলে প্রথমবার ঢুকতে ইন্টারনেট লাগবে।';return}
     const m=x.message;e.textContent=m==='wrong'?'পিন সঠিক নয়, আবার চেষ্টা করুন':m.startsWith('locked')?'পরপর ৫ বার ভুল হয়েছে · ১ মিনিট পরে আবার চেষ্টা করুন':m==='nopin'?'এই ঘরের পিন এখনো ঠিক করা হয়নি। প্রশাসনের কাছে চান।':'সমস্যা হয়েছে, আবার চেষ্টা করুন';
     [0,1,2,3].forEach(i=>{const f=document.getElementById('p'+i);if(f)f.value=''});const f=document.getElementById('p0');f&&f.focus()}}
-function enter(role,sub){ses={role,sub};V={p:'dash'};render();sync()}
+function enter(role,sub,dir){ses={role,sub,dir:!!dir};V={p:'dash'};render();sync()}
 /* প্রশাসনের পিনের পাতা (আসল অ্যাপ) */
 const PR=[['dir','প্রশাসন'],['office','দাপ্তরিক কার্যক্রম'],['gk','গ্রুপ ক'],['gkh','গ্রুপ খ'],['sub','বদলি ক্লাস']];
 function livePinRows(){const f=V.pf||(V.pf={}),S=SY.pinset;if(!S){api('pinset').then(r=>{SY.pinset=r;render()}).catch(()=>{});}
@@ -638,7 +638,7 @@ function offAct(a){const p=a.split(':');
   case 'pgo':{const q=pending()[+p[1]];if(q){V={p:'o',k2:q.w,k:q.k,c:q.c}}render();return true}
   case 'outok':ses=null;V={p:'home'};modal='';render();return true;
   }
-  return offAct2(a)||hAct(a)||hAct2(a)||hAct3(a)||hAct4(a)||hAct5(a)||hAct6(a)||hAct7(a)||hAct8(a)||dAct(a)||dAct2(a)||hoAct(a)||docAct(a)||exAct(a)||yAct(a)||p5Act(a)||nyAct(a)||dckAct(a)||syncAct(a)}
+  return offAct2(a)||hAct(a)||hAct2(a)||hAct3(a)||hAct4(a)||hAct5(a)||hAct6(a)||hAct7(a)||hAct8(a)||dAct(a)||dAct2(a)||hoAct(a)||docAct(a)||exAct(a)||yAct(a)||p5Act(a)||nyAct(a)||dckAct(a)||syncAct(a)||docmAct(a)}
 function offIn(el){const [a,b]=el.dataset.in.split(':'),v=el.value;
   switch(a){
   case 'tain':case 'taout':{const f=a==='tain'?'in':'out',k=V.k,cur=(((DB.ta[k]||{})[b])||{})[f]||'',[h,m]=cur?cur.split(':'):['',''];
@@ -649,7 +649,7 @@ function offIn(el){const [a,b]=el.dataset.in.split(':'),v=el.value;
   case 'note':case 'tmr':DB.rep[today()][a]=v;save();break;
   case 'mf':V.f[b]=v;if(b==='d'||b==='sid')render();break;
   case 'mld':V.ld=v||today();render();break;
-  default:if(!offIn2(el)&&!hIn(el)&&!hIn2(el)&&!hIn3(el)&&!hIn4(el)&&!hIn5(el)&&!hIn6(el)&&!hIn7(el)&&!hIn8(el)&&!dIn(el)&&!dIn2(el)&&!hoIn(el)&&!docIn(el)&&!exIn(el)&&!yIn(el)&&!p5In(el))dckIn(el);
+  default:if(!offIn2(el)&&!hIn(el)&&!hIn2(el)&&!hIn3(el)&&!hIn4(el)&&!hIn5(el)&&!hIn6(el)&&!hIn7(el)&&!hIn8(el)&&!dIn(el)&&!dIn2(el)&&!hoIn(el)&&!docIn(el)&&!exIn(el)&&!yIn(el)&&!p5In(el)&&!dckIn(el))docmIn(el);
   }}
 function offLogout(){if(!ses||ses.role!=='office')return false;const P=pending();if(!P.length)return false;
   V={p:'o',k2:'pend',k:today()};modal=`<div class="mdl"><h3>কিছু কাজ এখনো বাকি</h3><p>${bn(P.length)}টি কাজ পূরণ করা হয়নি। অনুগ্রহ করে আগে এগুলো পূরণ করুন।</p><div class="mb"><button class="go" data-act="mclose">কাজগুলো দেখুন</button><button class="lk" data-act="outok">তবুও বের হন</button></div></div>`;render();return true}
@@ -1367,7 +1367,7 @@ function hIn8(el){const p=el.dataset.in.split(':');
 
 /* ======================= প্রশাসন ======================= */
 (function(){let c=0;if(!DB.msgs){DB.msgs=[];c=1}if(!DB.appr){DB.appr=[];c=1}if(c)save()})();
-const roleIs=r=>ses&&ses.role===r;
+const roleIs=r=>!!ses&&(ses.role===r||(r==='dir'&&!!ses.dir));
 const isTeacher=()=>ses&&ROLES[ses.role]&&ROLES[ses.role].g;
 function hPendG(g){const T=today();return hOf(g).filter(s=>hKinds(s,T).length&&!hKinds(s,T).every(q=>{const x=(hDay(T)[s.id]||{})[q];return (x&&(x.st===2||x.st===3))||ncOf(T,g).items.includes(HK[q])}))}
 const msgFor=m=>roleIs('office')?['office','all','nurani'].includes(m.to):isTeacher()?['hifz','all'].includes(m.to):false;
@@ -1645,17 +1645,20 @@ function overlayPage(k,img,vals,first){const d=DOCS.D[k],L=d.l,W=L?297:210,Hh=L?
     return `<span class="ov" style="left:${x0*100}%;top:${y0*100}%;width:${(x1-x0)*100}%;height:${(y1-y0)*100}%;font-size:${fs.toFixed(2)}mm">${esc(v)}</span>`}).join(''):'';
   return `<div class="dpg ${L?'land':''}" style="width:${W}mm;height:${Hh}mm"><img src="docs/${img}" alt="">${spans}</div>`}
 function vDocs(){const q=(V.dq||'').trim();
+  if(V.dnf)return vDocNew();
   if(V.dd)return vDoc(V.dd);
   if(V.dtab==='iss')return vIssued();
-  const G=DOCS.G.map((g,i)=>[g,i]).filter(([g,i])=>!q||DG[i][0].includes(q)||g.some(k=>DOCS.D[k].n.includes(q)));
-  return wrap('দাপ্তরিক কাগজপত্র',`<div class="seg big2"><button class="on P" data-act="dtab:all">সব কাগজ</button><button data-act="dtab:iss">দেওয়া সনদের তালিকা</button></div>
+  if(V.dtab==='del'&&roleIs('dir'))return wrap('দাপ্তরিক কাগজপত্র',`<div class="seg big2"><button data-act="dtab:all">সব কাগজ</button><button data-act="dtab:iss">দেওয়া সনদের তালিকা</button><button class="on P" data-act="dtab:del">মোছা কাগজ</button></div>`+vDel());
+  const G=DOCS.G.map((g,i)=>[g.concat(DB.dnew.filter(x=>x.g===i).map(x=>x.id)).filter(k=>!isDel(k)),i]).filter(([g,i])=>!q||DG[i][0].includes(q)||g.some(k=>dName(k).includes(q)));
+  return wrap('দাপ্তরিক কাগজপত্র',`<div class="seg big2"><button class="on P" data-act="dtab:all">সব কাগজ</button><button data-act="dtab:iss">দেওয়া সনদের তালিকা</button>${roleIs('dir')?'<button data-act="dtab:del">মোছা কাগজ</button>':''}</div>
+   ${roleIs('dir')?'<button class="go out" data-act="dnew" style="margin:8px 0">নতুন কাগজ যোগ করুন</button>':''}
    <input type="text" class="srch" placeholder="কাগজের নাম লিখে খুঁজুন" value="${esc(q)}" data-in="dq">
-   ${G.map(([g,i])=>{const open=grpOpen(i),rq=(DB.req||[]).find(r=>r.g===i&&r.d===today()&&!r.res);const list=g.filter(k=>!q||DG[i][0].includes(q)||DOCS.D[k].n.includes(q));
+   ${G.map(([g,i])=>{const open=grpOpen(i),rq=(DB.req||[]).find(r=>r.g===i&&r.d===today()&&!r.res);const list=g.filter(k=>!q||DG[i][0].includes(q)||dName(k).includes(q));
      return `<div class="sub"><div class="bar2" style="margin:0"><b>${bn(i+1)}. ${DG[i][0]}</b>${DG[i][1]?`<em class="lock">${svg('lock')} ${roleIs('dir')?'তালাবন্ধ ভাগ (অফিসের জন্য)':open?'আজকের জন্য অনুমতি আছে':'প্রশাসনের অনুমতি লাগবে'}</em>`:''}</div>
-     ${!open&&!list.some(k=>DOCS.D[k].ul)?`<div class="ops" style="margin-top:6px"><button class="sm" data-act="dreq:${i}" ${rq?'disabled':''}>${rq?'অনুমতি চাওয়া হয়েছে':'অনুমতি চান'}</button></div>`:''}
-     <div class="dlist">${list.map(k=>{const d=DOCS.D[k],ok=docOpen(k);return `<button class="dl ${ok?'':'off'}" data-act="${ok?'dopen:'+k:'dlock'}">${d.f?'<em class="tg">নাম বসিয়ে</em> ':''}${esc(d.n)}${d.lk&&!roleIs('dir')?' · তালাবন্ধ':''}</button>`}).join('')}</div></div>`}).join('')}
-   <div class="info">প্রিন্টের পর শুধু স্বাক্ষর ও সিল। পরিচালকের "সংশোধন করুন", "ফাইল দিয়ে বদলান", নতুন কাগজ যোগ আর "মোছা কাগজ" Google Drive যুক্ত হলে চালু হবে।</div>`)}
-function vDoc(k){const d=DOCS.D[k],f=V.df||(V.df={who:'',v:prefill(k,'')});
+     ${!open&&!list.some(k=>DOCS.D[k]&&DOCS.D[k].ul)?`<div class="ops" style="margin-top:6px"><button class="sm" data-act="dreq:${i}" ${rq?'disabled':''}>${rq?'অনুমতি চাওয়া হয়েছে':'অনুমতি চান'}</button></div>`:''}
+     <div class="dlist">${list.map(k=>{const d=DOCS.D[k]||{n:dName(k),g:i},ok=DOCS.D[k]?docOpen(k):grpOpen(i);return `<button class="dl ${ok?'':'off'}" data-act="${ok?'dopen:'+k:'dlock'}">${d.f&&!DB.dfile[k]?'<em class="tg">নাম বসিয়ে</em> ':''}${!DOCS.D[k]?'<em class="tg">নতুন</em> ':''}${esc(d.n)}${d.lk&&!roleIs('dir')?' · তালাবন্ধ':''}</button>`}).join('')}</div></div>`}).join('')}
+   <div class="info">প্রিন্টের পর শুধু স্বাক্ষর ও সিল।${roleIs('dir')?' কোনো কাগজ খুলে "ফাইল দিয়ে বদলান" বা "মুছুন" চাপা যায়; ফাইলগুলো আপনার Google Drive-এ থাকে।':''}</div>`)}
+function vDoc(k){if(dFile(k))return wrap(esc(dName(k)),fileView(k)+dirTools(k)+`<button class="lk" data-act="dback">‹ সব কাগজে ফিরুন</button>`);const d=DOCS.D[k],f=V.df||(V.df={who:'',v:prefill(k,'')});
   let form='';
   if(d.f){const opts=d.t==='t'?[['নূরানী বিভাগ',DB.teach],['হিফয বিভাগ',DB.hteach]]:[['নূরানী বিভাগ',DB.st],['হিফয বিভাগ',DB.hst]];
     form=`<div class="form"><label>${d.t==='t'?'উস্তাদ':'শিক্ষার্থী'}<select data-in="dfw"><option value="">নাম বেছে নিন</option>${opts.map(([l,L])=>`<optgroup label="${l}">${L.map(x=>`<option value="${x.id}" ${f.who===x.id?'selected':''}>${esc(x.n)}</option>`).join('')}</optgroup>`).join('')}</select></label>
@@ -1663,7 +1666,7 @@ function vDoc(k){const d=DOCS.D[k],f=V.df||(V.df={who:'',v:prefill(k,'')});
      <div class="fgrid">${[...new Set(d.f.map(x=>x[0]))].map(x=>`<label>${FL[x]}<input type="text" value="${esc(f.v[x]||'')}" data-in="dfv:${x}"></label>`).join('')}</div>
      <button class="go" data-act="dprint:${k}">প্রিন্ট করুন ও তালিকায় তুলুন</button></div>`}
   else form=`<button class="go" data-act="dprint:${k}">প্রিন্ট করুন</button>`;
-  return wrap(esc(d.n),`${form}<div class="dprev">${d.p.map((p,i)=>overlayPage(k,p,f.v,i===0)).join('')}</div><button class="lk" data-act="dback">‹ সব কাগজে ফিরুন</button>`)}
+  return wrap(esc(d.n),`${form}${dirTools(k)}<div class="dprev">${d.p.map((p,i)=>overlayPage(k,p,f.v,i===0)).join('')}</div><button class="lk" data-act="dback">‹ সব কাগজে ফিরুন</button>`)}
 function vIssued(){const L=DB.issued.slice().reverse();
   return wrap('দাপ্তরিক কাগজপত্র',`<div class="seg big2"><button data-act="dtab:all">সব কাগজ</button><button class="on P" data-act="dtab:iss">দেওয়া সনদের তালিকা</button></div>
    <div class="tw"><table class="sheet sum"><thead><tr><th class="nm">নম্বর</th><th>কাগজ</th><th>কার নামে</th><th>তারিখ</th></tr></thead><tbody>${L.map(x=>`<tr><td class="nm">${esc(x.no)}</td><td style="white-space:normal">${esc(x.doc)}</td><td>${esc(x.name)}</td><td>${dBn(x.d)}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">এখনো কোনো সনদ দেওয়া হয়নি</td></tr>'}</tbody></table></div>`)}
@@ -1969,6 +1972,58 @@ function dckIn(el){const p=el.dataset.in.split(':');if(p[0]!=='dck')return false
   if(p[1]==='at'){let [h,m]=i.at.split(':');if(p[3]==='h')h=el.value;else m=el.value;i.at=pad2(+h)+':'+pad2(+m);save();render();return true}
   return false}
 
+/* ---------- দাপ্তরিক কাগজপত্র: প্রশাসনের বদল, নতুন কাগজ, মোছা (Google Drive) ---------- */
+(function(){let c=0;if(!DB.dfile){DB.dfile={};c=1}if(!DB.dnew){DB.dnew=[];c=1}if(!DB.ddel){DB.ddel={};c=1}if(c)save()})();
+const FCACHE={};
+const dnOf=k=>DB.dnew.find(x=>x.id===k);
+const dName=k=>DOCS.D[k]?DOCS.D[k].n:(dnOf(k)||{}).n||'';
+const dGroup=k=>DOCS.D[k]?DOCS.D[k].g:(dnOf(k)||{}).g;
+const dFile=k=>DB.dfile[k]||(dnOf(k)&&dnOf(k).fid?dnOf(k):null);
+const isDel=k=>!!DB.ddel[k];
+const extOf=n=>(String(n||'').match(/\.([a-z0-9]+)$/i)||[,''])[1].toLowerCase();
+function readB64(file){return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]||'');r.onerror=no;r.readAsDataURL(file)})}
+async function upDoc(file){if(!LIVE)throw new Error('test');if(file.size>15*1024*1024)throw new Error('big');const b64=await readB64(file);const r=await api('fput',{name:file.name,mime:file.type||'application/octet-stream',b64});return {fid:r.id,mime:file.type||'',fname:file.name,at:today()}}
+async function getDoc(f){if(FCACHE[f.fid])return FCACHE[f.fid];const r=await api('fget',{id:f.fid});const bin=atob(r.b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);const bl=new Blob([u],{type:r.mime||f.mime||'application/octet-stream'});return FCACHE[f.fid]={bl,url:URL.createObjectURL(bl),mime:bl.type,name:r.name}}
+function fileView(k){const f=dFile(k),e=extOf(f.fname),img=/^image\//.test(f.mime||'')||/^(jpe?g|png|webp)$/.test(e),pdf=e==='pdf'||/pdf/.test(f.mime||'');const c=FCACHE[f.fid];
+  return `<div class="info">${DOCS.D[k]?'এই কাগজ প্রশাসন নিজের ফাইল দিয়ে বদলেছেন':'প্রশাসনের যোগ করা কাগজ'} · ফাইল: ${esc(f.fname||'')} · ${dBn(f.at)}${DOCS.D[k]&&DOCS.D[k].f?' · নাম বসানোর ব্যবস্থা এই ফাইলে চলবে না, হাতে লিখতে হবে':''}</div>
+   <div class="two2"><button class="go" data-act="dfopen:${k}">${pdf?'খুলুন ও প্রিন্ট করুন':img?'প্রিন্ট করুন':'ফাইল নামান (Word-এ খুলে প্রিন্ট)'}</button></div>
+   ${img&&c?`<div class="dprev"><div class="dpg" style="width:210mm"><img src="${c.url}" alt="" style="position:static;width:100%;height:auto"></div></div>`:img?`<div class="mut2">ছবি দেখতে "প্রিন্ট করুন" চাপুন।</div>`:''}`}
+function dirTools(k){if(!roleIs('dir'))return '';const f=DOCS.D[k],rep=!!DB.dfile[k];
+  return `<div class="sub"><b>প্রশাসনের কাজ</b><div class="mut2">কাগজে কিছু বদলাতে চাইলে ল্যাপটপে Word ফাইলে সংশোধন করে নিচের বোতামে তুলে দিন। ফাইল আপনার Google Drive-এর "AIHM দাপ্তরিক কাগজপত্র" ফোল্ডারে থাকবে।</div>
+   <div class="ops" style="margin-top:8px;flex-wrap:wrap;gap:8px"><label class="go out sm2 phl">ফাইল দিয়ে বদলান<input type="file" accept=".pdf,.doc,.docx,image/*" data-dfile="${k}" hidden></label>
+   ${rep&&f?`<button class="sm" data-act="dfundo:${k}">আগের কাগজে ফিরুন</button>`:''}<button class="sm rdt" data-act="ddel:${k}">মুছুন</button></div><div class="err" id="dferr"></div></div>`}
+function vDocNew(){const f=V.dnf||(V.dnf={g:'1',n:''});
+  return wrap('নতুন কাগজ যোগ করুন',`<div class="form"><label>কোন ভাগে<select data-in="dnf:g">${DG.map((g,i)=>`<option value="${i}" ${String(i)===f.g?'selected':''}>${bn(i+1)}. ${g[0]}</option>`).join('')}</select></label>
+   <label>কাগজের নাম<input type="text" value="${esc(f.n)}" data-in="dnf:n"></label>
+   <span class="lb">ফাইল (Word, PDF বা ছবি)</span><label class="go out phl">${f.file?esc(f.file.name):'ফাইল বেছে নিন'}<input type="file" accept=".pdf,.doc,.docx,image/*" data-dnew="1" hidden></label>
+   <div class="err" id="dnerr"></div><button class="go" data-act="dnsave">যোগ করুন</button><button class="lk" data-act="dnx">‹ বাতিল</button></div>`)}
+function vDel(){const L=Object.keys(DB.ddel).filter(k=>DOCS.D[k]||dnOf(k));
+  return `<div class="list">${L.map(k=>`<div class="row"><div class="rn"><b>${esc(dName(k))}</b><span>${DG[dGroup(k)]?DG[dGroup(k)][0]:''} · মোছা হয়েছে ${dBn(DB.ddel[k])}</span></div><div class="ops"><button class="sm" data-act="dres:${k}">ফিরিয়ে আনুন</button></div></div>`).join('')||'<div class="empty">কোনো মোছা কাগজ নেই</div>'}</div>`}
+document.addEventListener('change',async e=>{const el=e.target;if(!el.dataset||!el.files||!el.files[0])return;
+  if(el.dataset.dnew){V.dnf.file=el.files[0];render();return}
+  if(!el.dataset.dfile)return;const k=el.dataset.dfile,er=document.getElementById('dferr');er&&(er.textContent='ফাইল পাঠানো হচ্ছে…');
+  try{const f=await upDoc(el.files[0]);if(DOCS.D[k])DB.dfile[k]=f;else Object.assign(dnOf(k),f);save();render();toast('কাগজ বদলানো হয়েছে')}
+  catch(x){const e2=document.getElementById('dferr');e2&&(e2.textContent=x.message==='test'?'পরীক্ষার কপিতে ফাইল তোলা যায় না; আসল অ্যাপে চলবে':x.message==='big'?'ফাইল ১৫ মেগাবাইটের বেশি':!x.server?'ইন্টারনেট নেই; ফাইল তুলতে ইন্টারনেট লাগবে':x.message==='deny'?'শুধু প্রশাসন ফাইল তুলতে পারেন':'সমস্যা হয়েছে, আবার চেষ্টা করুন')}});
+function docmAct(a){const p=a.split(':');
+  switch(p[0]){
+  case 'dnew':V.dnf={g:'1',n:''};V.dd=null;render();return true;
+  case 'dnx':V.dnf=null;render();return true;
+  case 'dnsave':{const f=V.dnf,e=document.getElementById('dnerr');if(!f.n.trim()){e.textContent='কাগজের নাম লিখুন';return true}if(!f.file){e.textContent='ফাইল বেছে নিন';return true}
+    e.textContent='ফাইল পাঠানো হচ্ছে…';upDoc(f.file).then(x=>{DB.dnew.push(Object.assign({id:'n'+Date.now(),n:f.n.trim(),g:+f.g},x));V.dnf=null;save();render();toast('নতুন কাগজ যোগ হয়েছে')})
+      .catch(x=>{e.textContent=x.message==='test'?'পরীক্ষার কপিতে ফাইল তোলা যায় না; আসল অ্যাপে চলবে':x.message==='big'?'ফাইল ১৫ মেগাবাইটের বেশি':!x.server?'ইন্টারনেট নেই; ফাইল তুলতে ইন্টারনেট লাগবে':'সমস্যা হয়েছে, আবার চেষ্টা করুন'});return true}
+  case 'dfundo':delete DB.dfile[p[1]];save();render();toast('আগের কাগজ ফিরে এসেছে');return true;
+  case 'ddel':showModal(`<div class="mdl"><h3>কাগজটি মুছবেন?</h3><p>"${esc(dName(p[1]))}" তালিকা থেকে সরে "মোছা কাগজ"-এ যাবে। পরে ফিরিয়ে আনা যাবে।</p><div class="mb"><button class="go" style="background:var(--red)" data-act="ddel2:${p[1]}">হ্যাঁ, মুছুন</button><button class="lk" data-act="mclose">বাতিল</button></div></div>`);return true;
+  case 'ddel2':DB.ddel[p[1]]=today();modal='';V.dd=null;save();render();toast('কাগজ "মোছা কাগজ"-এ গেছে');return true;
+  case 'dres':delete DB.ddel[p[1]];save();render();toast('কাগজ ফিরে এসেছে');return true;
+  case 'dfopen':{const k=p[1],f=dFile(k);toast('ফাইল আনা হচ্ছে…');getDoc(f).then(c=>{const e=extOf(f.fname),img=/^image\//.test(c.mime)||/^(jpe?g|png|webp)$/.test(e),pdf=e==='pdf'||/pdf/.test(c.mime);
+      if(img){render();printHTML(`<style>@page{size:A4;margin:0}</style><div class="dpg" style="width:210mm;height:297mm"><img src="${c.url}" alt="" style="object-fit:contain"></div>`);return}
+      if(pdf){const w=window.open(c.url,'_blank');if(!w){const x=document.createElement('a');x.href=c.url;x.download=f.fname||'file.pdf';document.body.appendChild(x);x.click();x.remove()}return}
+      const x=document.createElement('a');x.href=c.url;x.download=f.fname||'file';document.body.appendChild(x);x.click();x.remove()})
+      .catch(x=>toast(!x.server?'ইন্টারনেট নেই; ফাইল আনতে ইন্টারনেট লাগবে':'ফাইল আনা যায়নি'));return true}
+  }
+  return false}
+function docmIn(el){const p=el.dataset.in.split(':');if(p[0]!=='dnf')return false;V.dnf[p[1]]=el.value;return true}
+
 const VIEWS={home:vHome,pin:vPin,dash:vDash,o:vOff};
 function fit(){const g=app.querySelector('.grid');if(!g)return;
   const over=()=>[...g.children].some(c=>{const r=c.getBoundingClientRect();return [...c.children].some(e=>{const q=e.getBoundingClientRect();return q.top<r.top+4||q.bottom>r.bottom-4||q.right>r.right-4})});
@@ -1980,11 +2035,12 @@ function tryPin(){
   if(LIVE){liveLogin(v);return}
   const r=ROLES[V.role];let ok=v===r.pin,sub=false;
   if(!ok&&r.g&&v===((DB.pins||{}).sub||SUBPIN)){ok=true;sub=true}
+  let asDir=false;if(!ok&&V.role==='office'&&v===ROLES.dir.pin){ok=true;asDir=true}
   const tries=store.get('tries',{});
   if(!ok){tries[V.role]=(tries[V.role]||0)+1;
     if(tries[V.role]>=5){const L=store.get('lock',{});L[V.role]=Date.now()+60000;store.set('lock',L);tries[V.role]=0;store.set('tries',tries);render();tick();return}
     store.set('tries',tries);e.textContent='পিন সঠিক নয়, আবার চেষ্টা করুন';[0,1,2,3].forEach(i=>document.getElementById('p'+i).value='');document.getElementById('p0').focus();return}
-  tries[V.role]=0;store.set('tries',tries);ses={role:V.role,sub};V={p:'dash'};render();
+  tries[V.role]=0;store.set('tries',tries);ses={role:V.role,sub,dir:asDir};V={p:'dash'};render();
 }
 let tk;function tick(){clearInterval(tk);tk=setInterval(()=>{if(V.p!=='pin'){clearInterval(tk);return}const L=store.get('lock',{})[V.role]||0;if(L<=Date.now()){clearInterval(tk);render();return}
   const e=document.getElementById('perr');e&&(e.textContent=`পরপর ৫ বার ভুল হয়েছে · ${bn(Math.ceil((L-Date.now())/1000))} সেকেন্ড পরে আবার চেষ্টা করুন`)},1000)}
