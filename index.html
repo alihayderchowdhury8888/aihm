@@ -2029,9 +2029,8 @@ function docmAct(a){const p=a.split(':');
 function docmIn(el){const p=el.dataset.in.split(':');if(p[0]!=='dnf')return false;V.dnf[p[1]]=el.value;return true}
 
 /* ---------- পুরোনো অ্যাপ থেকে নাম আনা (একবার, আসল অ্যাপে) ---------- */
-const OLDAPI='https://script.google.com/macros/s/AKfycbzogn190ol4PYpehM6CL4DeWqaSgqeBR1juqgDI7cQu4y7y3zRRydT2XkEnF09p8pUV/exec';
 async function importOld(){if(!LIVE||DB.imp1||!ses||!(ses.role==='office'||ses.role==='dir'||ses.dir))return;if(DB.hst.length&&DB.teach.length){DB.imp1=today();save();return}
-  const r=await fetch(OLDAPI,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:'loadSince',args:[0]})}).then(x=>x.json());if(!r||!r.result)return;
+  const r={result:await api('oldrows')};if(!r.result||!r.result.rows)return;
   const R=r.result.rows,J=k=>{try{return JSON.parse(R[k])}catch(e){return null}},E=v=>en(String(v||'')).trim();
   const last={};Object.keys(R).filter(k=>/^les\|\d{4}-\d\d-\d\d\|[^|]+\|sabak$/.test(k)).sort().forEach(k=>{const x=J(k);if(x&&x.para)last[k.split('|')[2]]=x});
   const H=[];Object.keys(R).filter(k=>/^students#./.test(k)).map(J).filter(s=>s&&s.status!=='out'&&s.name).sort((a,b)=>(a._o||0)-(b._o||0)).forEach(s=>{

@@ -33,6 +33,7 @@ function route(b){var a=b.args||{},fn=b.fn;
   if(fn==='setpin'){if(me.role!=='dir')throw new Error('deny');if(ROLES.indexOf(a.role)<0||!/^\d{4}$/.test(a.pin||''))throw new Error('pin');
     var vp=vpins(),o=old();for(var i=0;i<ROLES.length;i++){var r=ROLES[i];if(r!==a.role&&has(vp,o,r)&&match(vp,o,r,a.pin))throw new Error('dup')}
     vp[a.role]=hash(a.pin);saveV(vp);if(a.role!=='dir'&&a.role!=='sub')dropToks(a.role);return {ok:1}}
+  if(fn==='oldrows'){if(me.role!=='dir'&&me.role!=='office')throw new Error('deny');return loadSince_(0)}
   if(fn==='fput'){if(me.role!=='dir')throw new Error('deny');var f=dfolder(),bl=Utilities.newBlob(Utilities.base64Decode(a.b64),a.mime||'application/octet-stream',a.name||'file'),x=f.createFile(bl);return {id:x.getId()}}
   if(fn==='fget'){var x=DriveApp.getFileById(String(a.id||'')),ok=false,ps=x.getParents(),fid=dfolder().getId();while(ps.hasNext()){if(ps.next().getId()===fid)ok=true}if(!ok)throw new Error('deny');var bl=x.getBlob();return {name:x.getName(),mime:bl.getContentType(),b64:Utilities.base64Encode(bl.getBytes())}}
   if(fn==='logout'){P().deleteProperty('v2tk_'+b.token);return {ok:1}}
