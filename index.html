@@ -392,20 +392,22 @@ async function doPull(){const r=await api('pull',{since:SY.st.since});if(r.gen!=
   syncSave();return n}
 async function doPush(){const cur=flat(),ch=[];Object.keys(cur).forEach(k=>{const h=hs32(cur[k]);if(SY.st.h[k]!==h)ch.push({k,v:cur[k],h})});
   Object.keys(SY.st.h).forEach(k=>{if(!(k in cur))ch.push({k,v:null,h:null})});
-  SY.pend=ch.length;if(!ch.length)return 0;
-  for(let i=0;i<ch.length;){let size=0,b=[];while(i<ch.length&&(b.length<400)&&size<700000){size+=(ch[i].v||'').length;b.push(ch[i]);i++}
-    await api('push',{rows:b.map(x=>({k:x.k,v:x.v})),gen:SY.st.gen});b.forEach(x=>{if(x.h==null)delete SY.st.h[x.k];else SY.st.h[x.k]=x.h});syncSave();SY.pend-=b.length}
+  SY.pend=ch.length;if(!ch.length)return 0;if(ch.length>300)dlog('পাঠানো শুরু: '+ch.length+'টি অংশ');footSync();
+  for(let i=0;i<ch.length;){let size=0,b=[];while(i<ch.length&&(b.length<150)&&size<300000){size+=(ch[i].v||'').length;b.push(ch[i]);i++}
+    await api('push',{rows:b.map(x=>({k:x.k,v:x.v})),gen:SY.st.gen});b.forEach(x=>{if(x.h==null)delete SY.st.h[x.k];else SY.st.h[x.k]=x.h});syncSave();SY.pend-=b.length;footSync()}
   return ch.length}
 async function sync(){if(!LIVE||!ses||!curTok())return;if(SY.busy){SY.again=true;return}SY.busy=true;
   try{let n=0;if(!SY.st.init){n+=await doPull();SY.st.init=1;syncSave();if(ses.role==='office'||ses.role==='dir'){rollN();rollH()}}
     await doPush();n+=await doPull();if(!DB.imp1){try{await importOld();if(DB.imp1)await doPush()}catch(e){}}SY.err='';SY.last=Date.now();pulled(n);if(n&&(ses.role==='office'||ses.role==='dir')){const y=DB.yN,h=DB.yH;rollN();rollH();if(y!==DB.yN||h!==DB.yH)await doPush()}}
-  catch(e){if(e.message==='gen'){localReset();return}SY.err=e.server?e.message:'net';if(e.message==='auth'){const T=toks();delete T[ses.role];store.set('toks',T);ses=null;V={p:'home'};render();toast('আবার পিন দিয়ে ঢুকুন')}}
+  catch(e){dlog('মেলাতে সমস্যা: '+(e.message||e));if(e.message==='gen'){localReset();return}SY.err=e.server?e.message:'net';if(e.message==='auth'){const T=toks();delete T[ses.role];store.set('toks',T);ses=null;V={p:'home'};render();toast('আবার পিন দিয়ে ঢুকুন')}}
   finally{SY.busy=false;footSync();if(SY.again){SY.again=false;setTimeout(sync,300)}}}
 function queueSync(){if(!LIVE)return;clearTimeout(SY.tm);SY.tm=setTimeout(sync,1200)}
+function dlog(t){try{const L=store.get('log',[]);L.unshift(new Date().toLocaleString('en-GB',{hour12:false}).slice(0,17)+' · '+t);store.set('log',L.slice(0,20))}catch(e){}}
 function footSync(){const e=document.getElementById('sync');if(e)e.innerHTML=syncTxt()}
 function syncTxt(){if(!LIVE||!ses)return '';if(SY.err==='net')return 'ইন্টারনেট নেই · তথ্য এই মোবাইলে জমা আছে, সংযোগ পেলে নিজে পাঠাবে';if(SY.err)return 'তথ্য মেলাতে সমস্যা হচ্ছে';
-  return SY.last?'সব তথ্য মেলানো হয়েছে · '+tBn(nowT()):'তথ্য মেলানো হচ্ছে…'}
-if(LIVE){setInterval(()=>{if(document.visibilityState==='visible')sync()},20000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')sync()});window.addEventListener('online',()=>sync());
+  if(SY.busy&&SY.pend>0)return 'তথ্য পাঠানো হচ্ছে · বাকি '+bn(SY.pend)+'টি অংশ · অ্যাপ খোলা রাখুন';
+  return SY.last?'সব তথ্য মেলানো হয়েছে · '+tBn(new Date(SY.last).toTimeString().slice(0,5)):'তথ্য মেলানো হচ্ছে…'}
+if(LIVE){dlog('অ্যাপ খোলা হলো · নূরানী '+((DB.st||[]).length)+' · হিফয '+((DB.hst||[]).length));setInterval(()=>{if(document.visibilityState==='visible')sync()},20000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')sync()});window.addEventListener('online',()=>sync());
   api('hello',{},'-').then(r=>{SY.setup=r.setup;if(V.p==='pin')render()}).catch(()=>{})}
 /* পিন: আসল অ্যাপে সার্ভারে যাচাই; ইন্টারনেট না থাকলে এই মোবাইলে আগে ঢোকা থাকলে স্থানীয়ভাবে */
 async function pinH(role,pin){const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('aihm|'+role+'|'+pin));return btoa(String.fromCharCode(...new Uint8Array(d)))}
@@ -2173,12 +2175,12 @@ function demoFill(){const T=today(),start=addD(T,-30);let sd=20261210;const R=()
   save();render();toast(LIVE?'নমুনা তথ্য বসানো হয়েছে। Sheet-এ পৌঁছাতে ৩–৫ মিনিট লাগবে, ইন্টারনেট চালু রাখুন':'এক মাসের নমুনা তথ্য বসানো হয়েছে')}
 async function wipeAll(){let g;if(LIVE){try{g=(await api('wipe')).gen}catch(x){toast(!x.server?'ইন্টারনেট নেই; মুছতে ইন্টারনেট লাগবে':'মোছা যায়নি, আবার চেষ্টা করুন');return}}
   localReset(g)}
-function localReset(gen){WIPED=true;clearTimeout(PT);PT=null;SY.busy=true;clearInterval(SY.poll);SY.st={since:0,h:{},init:0,api:API,gen:gen};try{localStorage.removeItem('aihm2-dbz');localStorage.removeItem('aihm2-db');syncSave()}catch(e){}location.reload()}
+function localReset(gen){dlog('এই মোবাইলের তথ্য নতুন করে আনা হলো ('+gen+')');WIPED=true;clearTimeout(PT);PT=null;SY.busy=true;clearInterval(SY.poll);SY.st={since:0,h:{},init:0,api:API,gen:gen};try{localStorage.removeItem('aihm2-dbz');localStorage.removeItem('aihm2-db');syncSave()}catch(e){}location.reload()}
 function demoBox(){if(!roleIs('dir'))return '';return `<div class="sub"><b>নমুনা তথ্য (দেখানোর জন্য)</b><div style="font-size:15.5px;line-height:1.6">এক মাসের পূর্ণ নমুনা তথ্য বসে: নূরানীর প্রতিটি শ্রেণিতে ২০ জন, হিফযে দুই গ্রুপে ২০ জন করে, উস্তাদগণ, হাজিরা, পড়া, পরীক্ষা, ছুটি, অর্থপ্রাপ্তি। দেখানো শেষে "সব তথ্য মুছে নতুন শুরু" চাপলে সব মুছে যাবে; পিন ঠিক থাকবে, আর হিফযের আসল নামগুলো পুরোনো অ্যাপ থেকে আবার নিজে চলে আসবে।</div>
-  <div class="two" style="margin-top:10px"><button class="go out" data-act="demo1">এক মাসের নমুনা তথ্য বসান</button><button class="go out rdt" data-act="wipe1">সব তথ্য মুছে নতুন শুরু</button></div></div>`}
+  <div class="two" style="margin-top:10px"><button class="go out" data-act="demo1">এক মাসের নমুনা তথ্য বসান</button><button class="go out rdt" data-act="wipe1">সব তথ্য মুছে নতুন শুরু</button></div>${(()=>{const L=store.get('log',[]);return L.length?`<div style="margin-top:10px;font-size:14px;line-height:1.6"><b>এই মোবাইলের সাম্প্রতিক অবস্থা</b>${L.slice(0,8).map(x=>`<div>${esc(x)}</div>`).join('')}</div>`:''})()}</div>`}
 function demoAct(a){switch(a){
   case 'demo1':showModal(`<div class="mdl"><h3>নমুনা তথ্য বসাবেন?</h3><p>এখন অ্যাপে যা আছে তা সরে গিয়ে এক মাসের নমুনা তথ্য বসবে, আর সব মোবাইলে চলে যাবে।</p><div class="mb"><button class="go" data-act="demo2">হ্যাঁ, বসান</button><button class="lk" data-act="mclose">বাতিল</button></div></div>`);return true;
-  case 'demo2':modal='';demoFill();return true;
+  case 'demo2':modal='';dlog('নমুনা তথ্য বসানো শুরু');try{demoFill();persistNow();dlog('নমুনা তথ্য বসানো হলো · নূরানী '+DB.st.length+' · হিফয '+DB.hst.length);if(LIVE){clearTimeout(SY.tm);sync()}}catch(e){dlog('নমুনা তথ্যে সমস্যা: '+e.message);showModal(`<div class="mdl"><h3>নমুনা তথ্য বসানো যায়নি</h3><p>${esc(String(e.message))}</p><div class="mb"><button class="go" data-act="mclose">ঠিক আছে</button></div></div>`)}return true;
   case 'wipe1':showModal(`<div class="mdl"><h3>সব তথ্য মুছবেন?</h3><p>অ্যাপের সব তথ্য সব মোবাইল ও Google Sheet থেকে মুছে যাবে। এটি আর ফেরানো যাবে না। পিন ঠিক থাকবে।</p><div class="mb"><button class="go" style="background:var(--red)" data-act="wipe2">হ্যাঁ, সব মুছুন</button><button class="lk" data-act="mclose">বাতিল</button></div></div>`);return true;
   case 'wipe2':modal='';render();toast('মোছা হচ্ছে…');wipeAll();return true}
   return false}
