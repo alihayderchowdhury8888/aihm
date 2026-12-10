@@ -340,7 +340,7 @@ const LZ={c(s){const D=new Map(),S=new Map();let next=2,i=0,w=-1,acc=0,nb=0;cons
     out.push(e);if(prev)D.push(prev+e[0]);prev=e}
   return out.join('')}};
 let PT=null;
-function persistNow(){clearTimeout(PT);PT=null;if(!LIVE){store.set('db',DB);return}try{localStorage.setItem('aihm2-dbz',LZ.c(JSON.stringify(DB)))}catch(e){}}
+function persistNow(){clearTimeout(PT);PT=null;if(typeof WIPED!=='undefined'&&WIPED)return;if(!LIVE){store.set('db',DB);return}try{localStorage.setItem('aihm2-dbz',LZ.c(JSON.stringify(DB)))}catch(e){}}
 function persist(){if(!LIVE){store.set('db',DB);return}clearTimeout(PT);PT=setTimeout(persistNow,1500)}
 window.addEventListener('pagehide',()=>{if(PT)persistNow()});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&PT)persistNow()});
 let DB=LIVE?(()=>{try{const z=localStorage.getItem('aihm2-dbz');return z?JSON.parse(LZ.d(z)):null}catch(e){return null}})():store.get('db',null);
@@ -385,7 +385,7 @@ function syncSave(){try{store.set('sync',SY.st)}catch(e){}}
 const busyInput=()=>{const a=document.activeElement;return a&&app.contains(a)&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)};
 function pulled(n){if(!n)return;persist();if(V.p==='pin'||V.p==='home')return;if(busyInput()){SY.dirty=true;return}render()}
 document.addEventListener('focusout',()=>setTimeout(()=>{if(SY.dirty&&!busyInput()){SY.dirty=false;render()}},50));
-async function doPull(){const r=await api('pull',{since:SY.st.since});Object.keys(DB).forEach(K=>{if(Array.isArray(DB[K]))itemize(K,DB[K])});const touched={};let n=0;
+async function doPull(){const r=await api('pull',{since:SY.st.since});if(r.gen!==undefined){if(SY.st.gen===undefined){SY.st.gen=r.gen;syncSave()}else if(String(SY.st.gen)!==String(r.gen)){localReset(r.gen);return 0}}Object.keys(DB).forEach(K=>{if(Array.isArray(DB[K]))itemize(K,DB[K])});const touched={};let n=0;
   const R=r.rows.slice().sort((a,b)=>(a.v==null?0:1)-(b.v==null?0:1)||a.t-b.t);
   R.forEach(x=>{const own=SY.st.h[x.k],h=x.v==null?null:hs32(x.v);if(h===own||(h==null&&own===undefined)){}else{applyRow(x.k,x.v,touched);n++}if(h==null)delete SY.st.h[x.k];else SY.st.h[x.k]=h;SY.st.since=Math.max(SY.st.since,x.t)});
   Object.keys(touched).forEach(K=>DB[K].sort((a,b)=>(a._o-b._o)||(a._i<b._i?-1:1)));
@@ -393,13 +393,13 @@ async function doPull(){const r=await api('pull',{since:SY.st.since});Object.key
 async function doPush(){const cur=flat(),ch=[];Object.keys(cur).forEach(k=>{const h=hs32(cur[k]);if(SY.st.h[k]!==h)ch.push({k,v:cur[k],h})});
   Object.keys(SY.st.h).forEach(k=>{if(!(k in cur))ch.push({k,v:null,h:null})});
   SY.pend=ch.length;if(!ch.length)return 0;
-  for(let i=0;i<ch.length;){let size=0,b=[];while(i<ch.length&&(b.length<150)&&size<600000){size+=(ch[i].v||'').length;b.push(ch[i]);i++}
-    await api('push',{rows:b.map(x=>({k:x.k,v:x.v}))});b.forEach(x=>{if(x.h==null)delete SY.st.h[x.k];else SY.st.h[x.k]=x.h});syncSave();SY.pend-=b.length}
+  for(let i=0;i<ch.length;){let size=0,b=[];while(i<ch.length&&(b.length<400)&&size<700000){size+=(ch[i].v||'').length;b.push(ch[i]);i++}
+    await api('push',{rows:b.map(x=>({k:x.k,v:x.v})),gen:SY.st.gen});b.forEach(x=>{if(x.h==null)delete SY.st.h[x.k];else SY.st.h[x.k]=x.h});syncSave();SY.pend-=b.length}
   return ch.length}
 async function sync(){if(!LIVE||!ses||!curTok())return;if(SY.busy){SY.again=true;return}SY.busy=true;
   try{let n=0;if(!SY.st.init){n+=await doPull();SY.st.init=1;syncSave();if(ses.role==='office'||ses.role==='dir'){rollN();rollH()}}
     await doPush();n+=await doPull();if(!DB.imp1){try{await importOld();if(DB.imp1)await doPush()}catch(e){}}SY.err='';SY.last=Date.now();pulled(n);if(n&&(ses.role==='office'||ses.role==='dir')){const y=DB.yN,h=DB.yH;rollN();rollH();if(y!==DB.yN||h!==DB.yH)await doPush()}}
-  catch(e){SY.err=e.server?e.message:'net';if(e.message==='auth'){const T=toks();delete T[ses.role];store.set('toks',T);ses=null;V={p:'home'};render();toast('আবার পিন দিয়ে ঢুকুন')}}
+  catch(e){if(e.message==='gen'){localReset();return}SY.err=e.server?e.message:'net';if(e.message==='auth'){const T=toks();delete T[ses.role];store.set('toks',T);ses=null;V={p:'home'};render();toast('আবার পিন দিয়ে ঢুকুন')}}
   finally{SY.busy=false;footSync();if(SY.again){SY.again=false;setTimeout(sync,300)}}}
 function queueSync(){if(!LIVE)return;clearTimeout(SY.tm);SY.tm=setTimeout(sync,1200)}
 function footSync(){const e=document.getElementById('sync');if(e)e.innerHTML=syncTxt()}
@@ -638,7 +638,7 @@ function offAct(a){const p=a.split(':');
   case 'pgo':{const q=pending()[+p[1]];if(q){V={p:'o',k2:q.w,k:q.k,c:q.c}}render();return true}
   case 'outok':ses=null;V={p:'home'};modal='';render();return true;
   }
-  return offAct2(a)||hAct(a)||hAct2(a)||hAct3(a)||hAct4(a)||hAct5(a)||hAct6(a)||hAct7(a)||hAct8(a)||dAct(a)||dAct2(a)||hoAct(a)||docAct(a)||exAct(a)||yAct(a)||p5Act(a)||nyAct(a)||dckAct(a)||syncAct(a)||docmAct(a)||moreAct(a)}
+  return offAct2(a)||hAct(a)||hAct2(a)||hAct3(a)||hAct4(a)||hAct5(a)||hAct6(a)||hAct7(a)||hAct8(a)||dAct(a)||dAct2(a)||hoAct(a)||docAct(a)||exAct(a)||yAct(a)||p5Act(a)||nyAct(a)||dckAct(a)||syncAct(a)||docmAct(a)||moreAct(a)||demoAct(a)}
 function offIn(el){const [a,b]=el.dataset.in.split(':'),v=el.value;
   switch(a){
   case 'tain':case 'taout':{const f=a==='tain'?'in':'out',k=V.k,cur=(((DB.ta[k]||{})[b])||{})[f]||'',[h,m]=cur?cur.split(':'):['',''];
@@ -1532,7 +1532,7 @@ function vDCal(){const T=today(),f=V.hf||(V.hf={n:'',dept:'b',from:addD(T,7),to:
    <h4>হিজরি তারিখ</h4><div class="sub"><div>আজ: ${dates()[1]}</div><div class="mut2">চাঁদ দেখার ঘোষণার সাথে না মিললে এই মাসের হিজরি তারিখ এক দিন সরান।</div><div class="two2"><button class="go out" data-act="hof:-1">এক দিন পেছান</button><button class="go out" data-act="hof:1">এক দিন এগোন</button></div></div>`)}
 function vDPin(){const f=V.pf||(V.pf={});
   const rows=[['dir','প্রশাসন'],['office','দাপ্তরিক কার্যক্রম'],['gk','গ্রুপ ক'],['gkh','গ্রুপ খ'],['sub','বদলি ক্লাস']].map(([k,l])=>`<div class="row"><div class="rn"><b>${l}</b><span>বর্তমান পিন: ${bn(k==='sub'?subPin():ROLES[k].pin)}</span></div><div class="ops"><input type="text" class="num" inputmode="numeric" maxlength="4" placeholder="নতুন" value="${esc(f[k]||'')}" data-in="pf:${k}"><button class="sm" data-act="pset:${k}">বদলান</button></div></div>`).join('');
-  return wrap('পিন',`<div class="info">${LIVE?'পিন ৪ অঙ্কের। নিরাপত্তার জন্য কারো পিন দেখা যায় না; নতুন পিন লিখে "ঠিক করুন" চাপুন। পিন বদলালে সেই ঘরের পুরোনো পিনে আর ঢোকা যাবে না।':'পিন ৪ অঙ্কের। পরীক্ষার কপিতে বর্তমান পিন দেখা যায়; আসল অ্যাপে পিন লুকানো থাকবে।'}</div><div class="list">${LIVE?livePinRows():rows}</div><div class="err" id="pnerr"></div>
+  return wrap('পিন',`<div class="info">${LIVE?'পিন ৪ অঙ্কের। নিরাপত্তার জন্য কারো পিন দেখা যায় না; নতুন পিন লিখে "ঠিক করুন" চাপুন। পিন বদলালে সেই ঘরের পুরোনো পিনে আর ঢোকা যাবে না।':'পিন ৪ অঙ্কের। পরীক্ষার কপিতে বর্তমান পিন দেখা যায়; আসল অ্যাপে পিন লুকানো থাকবে।'}</div><div class="list">${LIVE?livePinRows():rows}</div>${demoBox()}<div class="err" id="pnerr"></div>
    <h4>নূরানী বিভাগের উস্তাদগণ</h4><div class="list">${DB.teach.map(t=>`<div class="row"><div class="rn"><b>${esc(t.n)}</b></div><div class="ops"><button class="sm rdt" data-act="tdel:${t.id}">বাদ দিন</button></div></div>`).join('')}</div>
    <div class="fr two" style="margin-top:8px"><input type="text" placeholder="নতুন উস্তাদের নাম" value="${esc(V.tn||'')}" data-in="tn"><button class="sm" data-act="tadd">যোগ করুন</button></div>
    <h4>হিফয বিভাগের উস্তাদগণ</h4><div class="list">${DB.hteach.map(t=>`<div class="row"><div class="rn"><b>গ্রুপ ${t.g}</b></div><input type="text" value="${esc(t.n)}" data-in="htn:${t.id}"></div>`).join('')}</div>`)}
@@ -2096,6 +2096,92 @@ function moreAct(a){const p=a.split(':');
   }
   return false}
 function moreIn(el){const p=el.dataset.in.split(':');if(p[0]==='xmo'){V.xmo=el.value;render();return true}return false}
+
+/* ---------- নমুনা তথ্য (দেখানোর জন্য) ও সব মুছে নতুন শুরু ---------- */
+var WIPED=false;
+function demoFill(){const T=today(),start=addD(T,-30);let sd=20261210;const R=()=>{sd=(sd*1103515245+12345)%2147483648;return sd/2147483648};const pick=a=>a[Math.floor(R()*a.length)],ri=(a,b)=>a+Math.floor(R()*(b-a+1)),tm=(h,m1,m2)=>pad2(h)+':'+pad2(ri(m1,m2));
+  const KEEP={v:1,classes:1,subs:1,rt:1,lwin:1,kitabs:1,yN:1,yH:1,hoff:1,pins:1,hteach:1};
+  Object.keys(DB).forEach(k=>{if(KEEP[k])return;const v=DB[k];if(Array.isArray(v))DB[k]=[];else if(v&&typeof v==='object')DB[k]=k==='dck'?{items:v.items||[],log:{}}:{}});
+  'ta sh xt rep rday hl hat hta hsent shab mk hmk mashq kitab til tgt'.split(' ').forEach(k=>DB[k]={});'leave money away fines beh contact msgs alerts exams'.split(' ').forEach(k=>DB[k]=[]);if(!DB.dck)DB.dck={items:[],log:{}};DB.dck.log=DB.dck.log||{};
+  DB.start=start;DB.imp1=T;DB.demo=T;
+  const BOY=['আব্দুল্লাহ','আব্দুর রহমান','মুহাম্মদ','আহমদ','ইয়াসিন','হাসান','হুসাইন','উমর','উসমান','আলী','হামযা','বিলাল','সাদ','যায়েদ','তারেক','রিফাত','নাঈম','সাকিব','ফাহিম','তাহমিদ','মাহির','আরিফ','রাফি','সিয়াম','তানভীর','ইমরান','জুনায়েদ','সালমান','মুনতাসির','ইসমাইল'];
+  const GIRL=['আয়েশা','ফাতেমা','খাদিজা','মারিয়াম','যয়নব','সুমাইয়া','রুকাইয়া','হাফসা','উম্মে কুলসুম','তাসনিম','নুসাইবা','রাফিয়া','সাদিয়া','তাহমিনা','মাহমুদা'];
+  const SUR=['চৌধুরী','আহমদ','হোসেন','ইসলাম','উদ্দিন','মিয়া','রহমান','আলম','খান','হক'];
+  const FA=['জামাল উদ্দিন','আব্দুল করিম','মাহবুব আলম','শফিকুল ইসলাম','ফারুক আহমদ','নজরুল ইসলাম','আব্দুল মালিক','সাইফুল ইসলাম','কামাল হোসেন','জসিম উদ্দিন','আনোয়ার হোসেন','রফিকুল ইসলাম'];
+  const VIL=['কায়স্থগ্রাম','হেতিমগঞ্জ','ভাদেশ্বর','রণকেলি','ঢাকাদক্ষিণ','বাঘা','লক্ষণাবন্দ','শরীফগঞ্জ'];
+  const mob=()=>'০১৭'+bn(String(ri(10000000,99999999)));
+  /* উস্তাদগণ */
+  const TN=['মাওলানা তাহের আহমদ চৌধুরী','মৌলভী জুবায়ের আহমদ','মৌলভী আলী আজগর','মাওলানা আব্দুল হাই','মৌলভী নূরুল ইসলাম','মাওলানা হাবিবুর রহমান','মৌলভী শামসুল হক','মাওলানা ইউসুফ আহমদ','মৌলভী রেজাউল করিম','মাওলানা ফখরুল ইসলাম'];
+  DB.teach=TN.map((n,i)=>({id:'dt'+(i+1),n}));DB.ct={};DB.classes.forEach((c,i)=>DB.ct[c.id]='dt'+(i%TN.length+1));
+  /* নূরানী শিক্ষার্থী */
+  DB.st=[];let sn=1;DB.classes.forEach(c=>{for(let j=1;j<=20;j++){const g=R()<0.35,first=g?pick(GIRL):pick(BOY);DB.st.push({id:'ds'+(sn++),n:first+(g?' আক্তার':' '+pick(SUR)),c:c.id,roll:String(j),fa:pick(FA),fm:mob(),wa:mob(),vill:pick(VIL),upz:'গোলাপগঞ্জ',dist:'সিলেট',at:start})}});
+  /* হিফয শিক্ষার্থী */
+  DB.hst=[];['ক','খ'].forEach(g=>{for(let j=1;j<=20;j++){const p=ri(1,24),o={id:'dh'+g+j,idno:(g==='ক'?'ক':'খ')+'-'+bn(pad2(j)),n:pick(BOY)+' '+pick(SUR),g,fa:pick(FA),fm:mob(),wa:mob(),addr:pick(VIL)+', গোলাপগঞ্জ, সিলেট',para:String(p),page:String(ri(1,15)),weak:R()<0.08,at:start};if(j===20){o.type='takmil';o.stage='half';o.khatm=0;o.para='1';o.page='1'}DB.hst.push(o)}});
+  /* ছুটির দরখাস্ত (নূরানী) */
+  for(let i=0;i<8;i++){const s=pick(DB.st),f=addD(start,ri(2,26));if(isWork(f))DB.leave.push({sid:s.id,from:f,days:ri(1,3),why:pick(['অসুস্থতা','পারিবারিক অনুষ্ঠান','বিয়ের দাওয়াত','ডাক্তারের কাছে যাওয়া']),at:f})}
+  /* হিফয ছুটি ও অসুস্থতা */
+  const h1=DB.hst[3],h2=DB.hst[25],h3=DB.hst[11];
+  DB.away.push({sid:h1.id,type:'msick',from:addD(start,8),ill:'জ্বর',closed:addD(start,10)});
+  DB.away.push({sid:h2.id,type:'leave',from:addD(start,14),to:addD(start,16),reason:'পারিবারিক প্রয়োজন',days:3,app:1,who:'আব্দুল করিম',rel:'বাবা',closed:addD(start,16)});
+  DB.away.push({sid:h3.id,type:'short',from:addD(start,20),ot:'15:10',et:'17:30',who:'জামাল উদ্দিন',rel:'চাচা',reason:'ডাক্তার দেখাতে',rt:'17:20',closed:addD(start,20)});
+  const awayOn=(id,k)=>DB.away.some(a=>a.sid===id&&a.type!=='short'&&a.from<=k&&k<=(a.closed||a.to||k));
+  const cur={};DB.hst.forEach(s=>cur[s.id]={para:+s.para,page:+s.page,amu:1});
+  const sub=DB.subs.map((b,i)=>[b.r?i+'r':null,b.w?i+'w':null]).flat().filter(Boolean);
+  for(let k=start;k<=T;k=addD(k,1)){const w=kD(k).getDay();
+    if(isWork(k)){
+      DB.ta[k]={};DB.teach.forEach(t=>{const r=R();DB.ta[k][t.id]=r<0.04?{st:'L',lt:R()<0.5?'s':'o'}:r<0.06?{st:'A'}:{st:'P',in:R()<0.85?tm(8,40,59):tm(9,1,15),out:tm(12,35,59)}});
+      DB.sh[k]={};DB.classes.forEach(c=>{const x={att:{},m:{},early:{}};DB.st.filter(s=>s.c===c.id).forEach(s=>{if(DB.leave.some(l=>l.sid===s.id&&k>=l.from&&k<addD(l.from,l.days)))return;const a=R()<0.94?'P':'A';x.att[s.id]=a;
+        if(a==='P'){const m={};sub.forEach(q=>m[q]=R()<0.86?1:2);x.m[s.id]=m}});DB.sh[k][c.id]=x});
+      DB.xt[k]={};for(let i=0;i<ri(1,4);i++){const s=pick(DB.st.filter(s=>XCLS.includes(s.c)));DB.xt[k][s.id]={m:pick([20,40]),lv:0,at:tm(12,30,40)}}
+      const sent={};DB.st.forEach(s=>{sent[s.id]=tm(13,5,40)});DB.rep[k]={sent,tx:{},news:{},early:{},sub:tm(13,20,50)};
+      DB.rday[k]=R()<0.9?{ok:1,at:tm(12,40,55)}:{ch:'তৃতীয় ঘণ্টায় এক উস্তাদ ছুটিতে থাকায় অন্য উস্তাদ ক্লাস নিয়েছেন',at:tm(12,40,55)};
+      if(R()<0.5){const s=pick(DB.st);DB.money.push({id:'dm'+k.replace(/-/g,'')+ri(1,99),d:k,t:'মাসিক বেতন',who:'',sid:s.id,a:pick([300,400,500]),r:'রসিদ নং '+bn(ri(100,999)),at:k})}
+      if(R()<0.15)DB.money.push({id:'dd'+k.replace(/-/g,''),d:k,t:'দান',who:pick(['হাজী আব্দুল মজিদ','প্রবাসী শুভাকাঙ্ক্ষী','এলাকাবাসী']),sid:'',a:pick([1000,2000,5000]),r:'',at:k});
+      (DB.dck.items||[]).forEach(it=>{if(R()<0.8){DB.dck.log[k]=DB.dck.log[k]||{};DB.dck.log[k][it.id]=it.at}});
+    }
+    if(w===5)continue;
+    /* হিফয */
+    DB.hta[k]={};DB.hteach.forEach(t=>DB.hta[k][t.id]={in:tm(4,20,45)});
+    DB.hl[k]={};DB.hst.forEach(s=>{if(awayOn(s.id,k))return;const c=cur[s.id],K=baseKinds0(s,k),rec={},by=(DB.hteach.find(t=>t.g===s.g)||{}).n||'';
+      K.forEach(q=>{const ok=R()<0.88?1:0,x={st:2,ok,l:q==='sabak'?0:ri(0,2),d:ri(0,1),t1:q==='sabak'?tm(4,40,59):q==='sat'?tm(7,0,50):q==='amu'?tm(11,10,50):tm(19,30,59),by};
+        if(q==='sabak'){x.para=bn(c.para);x.page=bn(c.page)}
+        else if(q==='sat'){x.para=bn(c.para);x.page=c.page>1?'১ থেকে '+bn(c.page-1):'১'}
+        else if(q==='amu'){const p=c.para>1?((c.amu++)%(c.para-1))+1:1;x.para=bn(p);x.page=pick(['প্রথম অর্ধেক','দ্বিতীয় অর্ধেক'])}
+        else if(q==='tk'){x.para=bn(c.para);x.page=pick(['প্রথম অর্ধেক','দ্বিতীয় অর্ধেক']);if(ok&&R()<0.5)c.para=c.para%30+1}
+        else{x.para=bn(c.para);x.page='প্রথম অর্ধেক'}
+        x.t2=x.t1;rec[q]=x;if(q==='sabak'&&ok){c.page++;if(c.page>20){c.page=1;c.para=c.para%30+1}}});
+      if(Object.keys(rec).length)DB.hl[k][s.id]=rec});
+    DB.hat[k]={};slotsFor(k).forEach(([sl,,t])=>{DB.hat[k][sl]={};const mk=L=>{const list={};L.forEach(s=>{if(awayOn(s.id,k))return;list[s.id]=R()<0.97?{v:'P',r:''}:{v:'A',r:'অসুস্থ হয়ে ঘুমিয়ে ছিল'}});return {list,at:t}};
+      if(sl==='n')DB.hat[k][sl].all=mk(DB.hst);else['ক','খ'].forEach(g=>DB.hat[k][sl][g]=mk(DB.hst.filter(s=>s.g===g)))});
+    if(w!==4){DB.mashq[k]={};DB.kitab[k]={};['ক','খ'].forEach(g=>{DB.mashq[k][g]=R()<0.92?{start:tm(15,0,10),end:tm(15,40,55)}:{off:1,reason:'উস্তাদ মাদ্রাসার কাজে বাইরে ছিলেন'};DB.kitab[k][g]={};(DB.kitabs||[]).forEach(b=>DB.kitab[k][g][b]=R()<0.93?{ok:1,reason:''}:{ok:0,reason:'সময় কম ছিল'})})}
+    DB.til[k]={};DB.hst.forEach(s=>{if(awayOn(s.id,k))return;const r={namaz:R()<0.9?1:0,til:R()<0.88?1:0};if(s.type!=='takmil')r.naz=R()<0.9?1:0;DB.til[k][s.id]=r});
+    DB.hsent[k]={};DB.hst.forEach(s=>{if(!awayOn(s.id,k))DB.hsent[k][s.id]=tm(13,50,59)});
+    if(w===4){const W={st:{},tc:{}};DB.hst.forEach(s=>{if(awayOn(s.id,k)||s.type==='takmil')return;const p=cur[s.id].para;W.st[s.id]={q:[1,R()<0.8?1:0,R()<0.85?1:0],paras:bn(Math.max(1,p-2))+' ও '+bn(Math.max(1,p-1)),next:bn(Math.max(1,p-1))+' ও '+bn(p)}});DB.hteach.forEach(t=>W.tc[t.id]={p:1});DB.shab[k]=W}
+  }
+  {const mo=T.slice(0,7);DB.tgt[mo]={};DB.hst.forEach(s=>{if(s.type==='takmil')return;const p=+s.para,a=[];for(let i=1;i<p&&a.length<6;i++)a.push(i);DB.tgt[mo][s.id]={sabak:String(pick([30,40,50,60])),amu:a,st:'ok'}})}
+  /* পরীক্ষা */
+  const en1={id:'de1',n:'প্রথম সাময়িক পরীক্ষা',full:100,dept:'n'},eh1={id:'de2',n:'প্রথম সাময়িক পরীক্ষা (হিফয)',full:100,dept:'h'};DB.exams=[en1,eh1];DB.mk={de1:{}};DB.hmk={de2:{}};
+  DB.st.forEach(s=>{const m={};DB.subs.forEach((b,i)=>m[i]=ri(45,98));DB.mk.de1[s.id]=m});DB.hst.forEach(s=>DB.hmk.de2[s.id]=ri(55,98));
+  /* আচরণ, যোগাযোগ, জরিমানা, বার্তা, খবর */
+  DB.beh.unshift({date:addD(T,-6),sid:DB.hst[5].id,kind:1,text:'ফজরের পর নিজে থেকে সবক মুখস্থ করে শুনিয়েছে'});
+  DB.beh.unshift({date:addD(T,-3),sid:DB.hst[22].id,kind:0,text:'রাতে ঘুমের সময় কথা বলে অন্যদের বিরক্ত করেছে'});
+  DB.contact.unshift({date:addD(T,-9),sid:DB.hst[7].id,kind:'call',reason:'পড়া',came:true,printed:1});
+  DB.fines.push({sid:DB.hst[30].id,reason:'ছুটি শেষে ফেরেনি',date:addD(T,-12),amt:500,paid:true,pdate:addD(T,-8)});
+  DB.msgs.unshift({id:'dg1',to:'office',kind:'task',t:'আগামী সপ্তাহের অভিভাবক সভার নোটিশ প্রিন্ট করে প্রত্যেক শ্রেণিতে দিন',due:addD(T,2),d:addD(T,-2),at:'10:15',read:{office:'10:40'}});
+  DB.msgs.unshift({id:'dg2',to:'all',kind:'msg',t:'শীতের কারণে সকালের হাজিরা সময়মতো নিশ্চিত করবেন',due:'',d:addD(T,-5),at:'08:30',read:{office:'08:50',gk:'09:10',gkh:'09:25'}});
+  DB.alerts.unshift({d:addD(T,-4),at:'11:30',t:`${DB.hst[2].n}-এর কাঁচা পারা শেষ (পুরো পারা শুনিয়েছে)`});
+  save();render();toast(LIVE?'নমুনা তথ্য বসানো হয়েছে। Sheet-এ পৌঁছাতে ৩–৫ মিনিট লাগবে, ইন্টারনেট চালু রাখুন':'এক মাসের নমুনা তথ্য বসানো হয়েছে')}
+async function wipeAll(){let g;if(LIVE){try{g=(await api('wipe')).gen}catch(x){toast(!x.server?'ইন্টারনেট নেই; মুছতে ইন্টারনেট লাগবে':'মোছা যায়নি, আবার চেষ্টা করুন');return}}
+  localReset(g)}
+function localReset(gen){WIPED=true;clearTimeout(PT);PT=null;SY.busy=true;clearInterval(SY.poll);SY.st={since:0,h:{},init:0,api:API,gen:gen};try{localStorage.removeItem('aihm2-dbz');localStorage.removeItem('aihm2-db');syncSave()}catch(e){}location.reload()}
+function demoBox(){if(!roleIs('dir'))return '';return `<div class="sub"><b>নমুনা তথ্য (দেখানোর জন্য)</b><div style="font-size:15.5px;line-height:1.6">এক মাসের পূর্ণ নমুনা তথ্য বসে: নূরানীর প্রতিটি শ্রেণিতে ২০ জন, হিফযে দুই গ্রুপে ২০ জন করে, উস্তাদগণ, হাজিরা, পড়া, পরীক্ষা, ছুটি, অর্থপ্রাপ্তি। দেখানো শেষে "সব তথ্য মুছে নতুন শুরু" চাপলে সব মুছে যাবে; পিন ঠিক থাকবে, আর হিফযের আসল নামগুলো পুরোনো অ্যাপ থেকে আবার নিজে চলে আসবে।</div>
+  <div class="two" style="margin-top:10px"><button class="go out" data-act="demo1">এক মাসের নমুনা তথ্য বসান</button><button class="go out rdt" data-act="wipe1">সব তথ্য মুছে নতুন শুরু</button></div></div>`}
+function demoAct(a){switch(a){
+  case 'demo1':showModal(`<div class="mdl"><h3>নমুনা তথ্য বসাবেন?</h3><p>এখন অ্যাপে যা আছে তা সরে গিয়ে এক মাসের নমুনা তথ্য বসবে, আর সব মোবাইলে চলে যাবে।</p><div class="mb"><button class="go" data-act="demo2">হ্যাঁ, বসান</button><button class="lk" data-act="mclose">বাতিল</button></div></div>`);return true;
+  case 'demo2':modal='';demoFill();return true;
+  case 'wipe1':showModal(`<div class="mdl"><h3>সব তথ্য মুছবেন?</h3><p>অ্যাপের সব তথ্য সব মোবাইল ও Google Sheet থেকে মুছে যাবে। এটি আর ফেরানো যাবে না। পিন ঠিক থাকবে।</p><div class="mb"><button class="go" style="background:var(--red)" data-act="wipe2">হ্যাঁ, সব মুছুন</button><button class="lk" data-act="mclose">বাতিল</button></div></div>`);return true;
+  case 'wipe2':modal='';render();toast('মোছা হচ্ছে…');wipeAll();return true}
+  return false}
 
 const VIEWS={home:vHome,pin:vPin,dash:vDash,o:vOff};
 function fit(){const g=app.querySelector('.grid');if(!g)return;

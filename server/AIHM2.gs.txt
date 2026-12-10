@@ -27,8 +27,9 @@ function route(b){var a=b.args||{},fn=b.fn;
     var gk=(r==='gk'||r==='gkh');if(!has(vp,o,r)&&!(gk&&has(vp,o,'sub')))throw new Error('nopin');
     var own=has(vp,o,r)&&match(vp,o,r,pin),sub=!own&&gk&&has(vp,o,'sub')&&match(vp,o,'sub',pin),asDir=!own&&r==='office'&&has(vp,o,'dir')&&match(vp,o,'dir',pin);lockCheck(r,own||sub||asDir);return {token:newTok(asDir?'dir':r,sub),role:r,sub:sub,dir:asDir}}
   var me=tok(b.token);
-  if(fn==='pull')return pull(+a.since||0);
-  if(fn==='push')return push(a.rows||[],me.role+(me.sub?'*':''));
+  if(fn==='pull'){var r=pull(+a.since||0);r.gen=gen();return r}
+  if(fn==='push'){if(a.gen!=null&&String(a.gen)!==String(gen()))throw new Error('gen');return push(a.rows||[],me.role+(me.sub?'*':''))}
+  if(fn==='wipe'){if(me.role!=='dir')throw new Error('deny');return wipe()}
   if(fn==='pinset'){if(me.role!=='dir')throw new Error('deny');var vp=vpins(),o=old(),res={};ROLES.forEach(function(r){res[r]=has(vp,o,r)});return res}
   if(fn==='setpin'){if(me.role!=='dir')throw new Error('deny');if(ROLES.indexOf(a.role)<0||!/^\d{4}$/.test(a.pin||''))throw new Error('pin');
     var vp=vpins(),o=old();for(var i=0;i<ROLES.length;i++){var r=ROLES[i];if(r!==a.role&&has(vp,o,r)&&match(vp,o,r,a.pin))throw new Error('dup')}
@@ -38,6 +39,9 @@ function route(b){var a=b.args||{},fn=b.fn;
   if(fn==='fget'){var x=DriveApp.getFileById(String(a.id||'')),ok=false,ps=x.getParents(),fid=dfolder().getId();while(ps.hasNext()){if(ps.next().getId()===fid)ok=true}if(!ok)throw new Error('deny');var bl=x.getBlob();return {name:x.getName(),mime:bl.getContentType(),b64:Utilities.base64Encode(bl.getBytes())}}
   if(fn==='logout'){P().deleteProperty('v2tk_'+b.token);return {ok:1}}
   throw new Error('fn')}
+function gen(){return +(P().getProperty('v2gen')||0)}
+/* সব তথ্য মোছা: "নতুন অ্যাপের তথ্য" পাতার সব সারি মুছে যায় (শিরোনাম থাকে); পিন ও ব্যাকআপ পাতা থাকে */
+function wipe(){var L=LockService.getScriptLock();L.waitLock(25000);try{var s=sheet(),n=s.getLastRow()-1;if(n>0)s.deleteRows(2,n);var g=gen()+1;P().setProperty('v2gen',String(g));return {gen:g}}finally{L.releaseLock()}}
 function dfolder(){var p=P(),id=p.getProperty('v2docFolder');if(id){try{var f=DriveApp.getFolderById(id);if(!f.isTrashed())return f}catch(e){}}var f=DriveApp.createFolder('AIHM দাপ্তরিক কাগজপত্র');p.setProperty('v2docFolder',f.getId());return f}
 function pull(since){var s=sheet(),n=s.getLastRow()-1,now=Date.now();if(n<1)return {rows:[],now:now};
   var meta=s.getRange(2,1,n,4).getValues(),idx=[];for(var i=0;i<n;i++)if(+meta[i][1]>since)idx.push(i);
