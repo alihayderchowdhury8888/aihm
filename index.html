@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
-<meta name="theme-color" content="#085041">
+<meta name="theme-color" content="#0F4446">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -16,7 +16,7 @@
    PICTURE: সাদা কার্ডের সমান জাল, রেখার চিহ্ন, প্রশাসনে বড় সংখ্যার সারি
    COLOUR+TYPE: সাদা/হালকা ধূসর; লোগোর সবুজ-নীল শুধু চিহ্নে, সোনালি শুধু সরু রেখায়; Hind Siliguri, গাঢ় কালো লেখা
    LAYOUT: পুরো পর্দা — সাদা মাথা, কার্ডের জাল বাকি জায়গা ভরে, নিচে ছোট ঠিকানা */
-:root{color-scheme:light;--teal:#085041;--tint:#E8F2EF;--gold:#C9A227;--ink:#111;--ink2:#2B3632;--bg:#F4F6F5;--card:#fff;--line:#DCE4E1;--red:#B42318;--amb:#9A5B00}
+:root{color-scheme:light;--teal:#0F4446;--tint:#DFEDED;--gold:#C0912F;--ink:#111;--ink2:#2B3632;--bg:#F4F6F5;--card:#fff;--line:#DCE4E1;--red:#B42318;--amb:#9A5B00}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:600 17.5px/1.45 "Noto Sans Bengali","Nirmala UI","Vrinda",sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
@@ -240,7 +240,7 @@ body{background:var(--bg)}
 .note.ok{background:#E8F5EE;border-color:#B5DCC3;border-left-color:var(--grn)}
 .pinc{border:1.5px solid #AECBCB;border-top:6px solid var(--teal);box-shadow:0 6px 22px rgba(10,50,52,.12)}
 .pinc .ic{background:linear-gradient(150deg,#175A5B,#0A3234);color:#fff;box-shadow:0 0 0 3px #fff,0 0 0 4.5px var(--gold)}
-.go{background:linear-gradient(150deg,#175A5B,#0A3234);box-shadow:0 2px 6px rgba(10,50,52,.2)}
+.go{margin-top:10px;background:linear-gradient(150deg,#175A5B,#0A3234);box-shadow:0 2px 6px rgba(10,50,52,.2)}
 .go.out{background:var(--tint);color:var(--teal);border:1.5px solid var(--teal);box-shadow:none}
 .body h4{border-left:5px solid var(--gold);padding-left:10px;color:#0A3234}
 .info,.sub,.form,.tw,.dg,.kp3,.lc,.row,.dbar,.dl{border-color:var(--line);box-shadow:0 1px 3px rgba(10,50,52,.06)}
@@ -250,6 +250,7 @@ body{background:var(--bg)}
 .sm.on,.chips button.on,.p30 button.on{background:var(--teal);border-color:var(--teal);color:#fff}
 .sm.rdt{background:#FDEEEB;border-color:#E7B1AA;color:var(--red)}
 .seg{border-color:#A3C3C3}
+.seg button.on.P{background:var(--grn);color:#fff}.seg button.on.L{background:#1D4E89;color:#fff}.seg button.on.A{background:var(--red);color:#fff}
 .seg.big2 button.on,.seg button.on:not(.P):not(.L):not(.A){background:var(--teal);color:#fff}
 .dl,.dg{background:linear-gradient(165deg,#F6FAFA 0%,#E0EEEE 100%)}
 .dl:hover,.dg:hover{border-color:var(--teal)}
@@ -536,7 +537,7 @@ const moneyToday=()=>DB.money.filter(m=>m.d===today()).reduce((a,m)=>a+Number(m.
 const OT={tatt:'উস্তাদগণের হাজিরা',sheet:'দৈনিক পাঠ মূল্যায়ন',xt:'বাড়তি পাঠ সময়',rep:'দৈনিক প্রতিবেদন',leave:'ছুটি ও দরখাস্ত',money:'অর্থপ্রাপ্তি',pend:'বাকি কাজ'};
 const ihead=t=>`<div class="hd"><img class="lg" src="logo.webp" alt=""><div class="t"><b>${t}</b><span>${date2()}</span></div><button class="bk" data-act="back">‹ ফিরুন</button></div>`;
 function dayBar(){const k=V.k,lo=minDay(),T=today();
-  return `<div class="dbar"><button data-act="day:-1" ${k<=lo?'disabled':''}>‹ আগের দিন</button><b>${dBnW(k)}${k===T?' · আজ':''}</b><button data-act="day:1" ${k>=T?'disabled':''}>পরের দিন ›</button></div>${k<T?`<div class="info">পেছনের দিনের কাজ পূরণ করছেন। পূরণ করলে "দেরিতে পূরণ" হিসেবে প্রশাসনের কাছে দেখাবে। ৭ দিনের আগের কাজে প্রশাসনের অনুমতি লাগবে।</div>`:''}${isFri(k)?'<div class="info">শুক্রবার সাপ্তাহিক ছুটি।</div>':isHol(k)?'<div class="info">এই দিন মাদ্রাসা ছুটি।</div>':''}`}
+  return `<div class="dbar"><button data-act="day:-1" ${k<=lo?'disabled':''}>‹ আগের দিন</button><b>${dBnW(k)}${k===T?' · আজ':''}</b><button data-act="day:1" ${k>=T?'disabled':''}>পরের দিন ›</button></div>${k<T?`<div class="info">পেছনের দিনের কাজ পূরণ করছেন। পূরণ করলে "দেরিতে পূরণ" হিসেবে প্রশাসনের কাছে দেখাবে। ৭ দিনের আগের কাজে প্রশাসনের অনুমতি লাগবে।</div>`:''}`}
 const wrap=(t,body)=>ihead(t)+`<div class="body">${body}</div>`+foot;
 const offNote=k=>{if(isWork(k))return '';const h=(DB.hol||[]).find(x=>k>=x.from&&k<=x.to);return `<div class="note ok"><b>${isFri(k)?'শুক্রবার, সাপ্তাহিক ছুটি':'ছুটির দিন'}${h&&!isFri(k)?' · '+esc(h.n):''}</b><br>এই দিনে ক্লাস নেই, তাই এখানে পূরণ করার কিছু নেই।</div>`};
 let modal='';
