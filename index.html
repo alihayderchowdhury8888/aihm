@@ -153,9 +153,9 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);bo
 .mdl h3{margin:0;font-size:20px}.mdl p{margin:0;font-size:16.5px}.mdl label{display:flex;flex-direction:column;gap:4px;font-size:16px;color:var(--ink2)}
 .mb{display:flex;flex-direction:column;align-items:center}
 @media print{.hd .bk,.go,.dbar,.chips,.ft,.toast{display:none!important}.app{height:auto}body{overflow:visible}.body{overflow:visible}}
-.bar{position:relative;height:22px;background:#EEF2F0;border-radius:6px;min-width:90px;overflow:hidden}
-.bar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#9CCAC7,#7FB8B5);border-radius:6px}.bar i.lo{background:linear-gradient(90deg,#F2B7AE,#E9958A)}
-.bar span{position:relative;display:block;text-align:center;font-size:15px;font-weight:700;line-height:22px;color:var(--ink)}
+.bar{position:relative;height:22px;background:#fff;border:1.5px solid #111;border-radius:4px;min-width:90px;overflow:hidden;isolation:isolate}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:#111;border-radius:0}.bar i.lo{background:#111}
+.bar span{position:relative;display:block;text-align:center;font-size:15px;font-weight:700;line-height:22px;color:#fff;mix-blend-mode:difference}
 .br2{display:grid;grid-template-columns:minmax(120px,38%) 1fr;gap:10px;align-items:center;margin:6px 0;font-size:15.5px}.br2 em{font-style:normal;color:var(--ink2);font-size:15px}
 .br2.tt{border-top:1px solid var(--line);padding-top:8px;font-weight:700}
 .kp3{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border:1px solid var(--line);border-radius:12px}
@@ -207,7 +207,7 @@ details.wk{margin-top:6px}details.wk summary{cursor:pointer;color:var(--teal);fo
 .dgrp{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#FAFCFB}.dgrp>span{font-weight:700;font-size:16px}.dgrp .dl{margin-left:10px}.fta{display:flex;flex-direction:column;font-size:15.5px;color:var(--ink2);margin-top:8px}.fta textarea{width:100%;font:inherit;font-size:16px;padding:8px;border:1.5px solid var(--line);border-radius:10px}.ov.ml{white-space:pre-wrap;align-items:flex-start;line-height:1.6;font-weight:500;padding:1mm}.oph{position:absolute;object-fit:cover}.dchips button{font-size:16px}
 .dpg{position:relative;background:#fff;overflow:hidden;page-break-after:always}.dpg img{position:absolute;inset:0;width:100%;height:100%}.ov{position:absolute;background:#fff;color:#111;font-weight:700;white-space:nowrap;display:flex;align-items:flex-end;padding-left:.5mm;line-height:1;font-family:'Noto Sans Bengali','Nirmala UI',sans-serif}
 @media (min-width:900px){.dprev .dpg{zoom:.6}}.ck{position:absolute;font-size:5mm;font-weight:700;color:#0F4446;line-height:1;transform:translateY(-1mm)}
-.ach{width:100%;max-width:560px;height:auto;display:block}.leg{display:flex;gap:14px;font-size:15px;margin-top:4px}.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:middle}.evg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}.evg label{display:flex;flex-direction:column;font-size:15px;color:var(--ink2)}.evg input{width:100%}.phb{display:flex;gap:12px;align-items:center;margin:4px 0 8px}.phb img,.iph2{width:96px;height:120px;border-radius:8px;border:1px solid var(--ln);object-fit:cover;flex:none}.iph2{display:grid;place-items:center;color:var(--ink2);font-size:15px;background:#fafafa}.pho{display:flex;flex-direction:column;gap:8px;align-items:flex-start}.phl{cursor:pointer;display:inline-flex;align-items:center}.spw{border-left:4px solid var(--red,#b42318);background:#fdf2f2;padding:8px 10px;border-radius:8px;margin-top:8px}
+.ach{width:100%;max-width:560px;height:auto;display:block}#prt .ach{max-width:none}.leg{display:flex;gap:14px;font-size:15px;margin-top:4px}.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:middle}.evg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}.evg label{display:flex;flex-direction:column;font-size:15px;color:var(--ink2)}.evg input{width:100%}.phb{display:flex;gap:12px;align-items:center;margin:4px 0 8px}.phb img,.iph2{width:96px;height:120px;border-radius:8px;border:1px solid var(--ln);object-fit:cover;flex:none}.iph2{display:grid;place-items:center;color:var(--ink2);font-size:15px;background:#fafafa}.pho{display:flex;flex-direction:column;gap:8px;align-items:flex-start}.phl{cursor:pointer;display:inline-flex;align-items:center}.spw{border-left:4px solid var(--red,#b42318);background:#fdf2f2;padding:8px 10px;border-radius:8px;margin-top:8px}
 .kpi.k5{grid-template-columns:repeat(5,minmax(0,1fr))}.kpi.k5 span{font-size:14px}
 .toast{position:fixed;left:50%;top:12px;transform:translate(-50%,-150%);visibility:hidden;opacity:0;background:#1F2A26;color:#fff;padding:10px 16px;border-radius:12px;font-size:15.5px;max-width:92vw;transition:transform .25s;z-index:9}
 .toast.on{transform:translate(-50%,0);visibility:visible;opacity:1}
@@ -741,7 +741,7 @@ const GR=[[80,'A+'],[70,'A'],[60,'A−'],[50,'B'],[40,'C'],[33,'D'],[0,'F']];
 const grade=p=>GR.find(g=>p>=g[0])[1];
 const QG=[[80,'মুমতাজ'],[60,'জায়্যিদ জিদ্দান'],[45,'জায়্যিদ'],[33,'মকবুল'],[0,'রাসিব']];
 const pct=(a,b)=>b?Math.round(a*100/b):0;
-const barH=(p,lbl)=>`<div class="bar"><i style="width:${Math.max(0,Math.min(100,p))}%" class="${p<50?'lo':''}"></i><span>${lbl!=null?lbl:bn(p)+'%'}</span></div>`;
+const barH=(p,lbl)=>`<div class="bar"><i style="width:${Math.max(0,Math.min(100,p))}%" class="${p<50?'lo':''}"></i><span>${lbl!=null?lbl:bn(p)+'%'}${p<50?' ▼':''}</span></div>`;
 const monthOpts=(v)=>{let o='';const d=new Date();for(let i=0;i<12;i++){const x=new Date(d.getFullYear(),d.getMonth()-i,1);const k=x.getFullYear()+'-'+pad2(x.getMonth()+1);o+=`<option value="${k}" ${v===k?'selected':''}>${GM[x.getMonth()]} ${bn(x.getFullYear())}</option>`}return o};
 const thisMonth=()=>today().slice(0,7);
 function daysIn(mo){const o=[];let k=mo+'-01';while(k.slice(0,7)===mo&&k<=today()){if(k>=DB.start&&isWork(k))o.push(k);k=addD(k,1)}return o}
@@ -1783,13 +1783,20 @@ function annData(s){const y=today().slice(0,4),E=exN().slice(0,3);let prev=y+'-0
   return E.map(ex=>{const pl=(DB.hplan||[]).find(p=>p.n===ex.n),end=pl?pl.xf:today(),r=exRes(ex,s.c).find(z=>z.s.id===s.id)||{};const days=[];for(let k=prev;k<=end&&k<=today();k=addD(k,1))if(k>=DB.start&&isWork(k))days.push(k);
     const a=stAtt(s,days);prev=addD(end,1);const rd=a.hasR||a.hasW?Math.round(((a.rd*(a.hasR?1:0))+(a.wr*(a.hasW?1:0)))/((a.hasR?1:0)+(a.hasW?1:0))):null;
     return {n:ex.n,avg:r.has?r.p:null,att:a.tot?a.rate:null,rd}})}
-function annChart(D){const W=560,H=230,gw=W/Math.max(D.length,1),bw=Math.min(34,gw/5),C=['#0F4446','#3B73B9','#C0912F'],L=['গড়','উপস্থিতি','পড়া'];
-  let g='';D.forEach((d,i)=>{[d.avg,d.att,d.rd].forEach((v,j)=>{const x=i*gw+gw/2-1.5*bw+j*bw+2,h=v==null?0:(H-50)*v/100,y=H-30-h;
-    g+=v==null?`<text x="${x+bw/2-2}" y="${H-34}" font-size="11" text-anchor="middle" fill="#888">—</text>`:`<rect x="${x}" y="${y}" width="${bw-4}" height="${h}" fill="${C[j]}" rx="2"/><text x="${x+(bw-4)/2}" y="${y-4}" font-size="11" text-anchor="middle" fill="${v<50?'#B42318':'#111'}" font-weight="700">${bn(v)}${v<50?'▼':''}</text>`});
-    g+=`<text x="${i*gw+gw/2}" y="${H-10}" font-size="12" text-anchor="middle" fill="#111">${esc(d.n.replace(/ \(নমুনা\)/,'').replace(' পরীক্ষা',''))}</text>`});
-  return `<svg viewBox="0 0 ${W} ${H}" class="ach"><line x1="0" y1="${H-30}" x2="${W}" y2="${H-30}" stroke="#999"/>${g}</svg><div class="leg">${L.map((l,j)=>`<span><i style="background:${C[j]}"></i>${l}</span>`).join('')}</div>`}
+function annChart(D){const W=560,H=270,X0=46,X1=W-16,Y0=16,Y1=H-44,n=Math.max(D.length,1),L=['গড়','উপস্থিতি','পড়া'],DA=['','7 4','1.6 3.4'],OX=[-15,0,15];
+  const xs=i=>X0+(i+0.5)*(X1-X0)/n,ys=v=>Y1-(Y1-Y0)*Math.max(0,Math.min(100,v))/100;
+  let g=`<rect x="${X0}" y="${Y0}" width="${X1-X0}" height="${Y1-Y0}" fill="#fff" stroke="#111" stroke-width="1.5"/>`;
+  [0,50,100].forEach(v=>{g+=`<text x="${X0-6}" y="${ys(v)+4}" font-size="12" text-anchor="end" fill="#111">${bn(v)}%</text>`});
+  g+=`<line x1="${X0}" y1="${ys(50)}" x2="${X1}" y2="${ys(50)}" stroke="#666" stroke-width="1" stroke-dasharray="4 3"/>`;
+  D.forEach((d,i)=>{g+=`<text x="${xs(i)}" y="${Y1+20}" font-size="13.5" text-anchor="middle" fill="#111">${esc(d.n.replace(/ \(নমুনা\)/,'').replace(' পরীক্ষা',''))}</text>`});
+  const mk=(j,x,y)=>j===0?`<circle cx="${x}" cy="${y}" r="4" fill="#111"/>`:j===1?`<rect x="${x-3.6}" y="${y-3.6}" width="7.2" height="7.2" fill="#fff" stroke="#111" stroke-width="1.6"/>`:`<circle cx="${x}" cy="${y}" r="3.8" fill="#fff" stroke="#111" stroke-width="1.6"/>`;
+  ['avg','att','rd'].forEach((k,j)=>{let path='',pen=false;D.forEach((d,i)=>{const v=d[k];if(v==null){pen=false;return}path+=(pen?'L':'M')+xs(i).toFixed(1)+' '+ys(v).toFixed(1)+' ';pen=true});
+    if(path)g+=`<path d="${path}" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"${DA[j]?` stroke-dasharray="${DA[j]}"`:''}/>`;
+    D.forEach((d,i)=>{const v=d[k];if(v==null)return;const x=xs(i),y=ys(v);g+=mk(j,x,y)+`<text x="${x+OX[j]}" y="${y-9}" font-size="13" text-anchor="middle" fill="#111" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">${bn(v)}${v<50?'▼':''}</text>`})});
+  const sw=j=>`<svg width="38" height="12" viewBox="0 0 38 12" style="vertical-align:middle;margin-right:4px"><line x1="2" y1="6" x2="36" y2="6" stroke="#111" stroke-width="2.2" stroke-linecap="round"${DA[j]?` stroke-dasharray="${DA[j]}"`:''}/>${mk(j,19,6)}</svg>`;
+  return `<svg viewBox="0 0 ${W} ${H}" class="ach">${g}</svg><div class="leg">${L.map((l,j)=>`<span>${sw(j)}${l}</span>`).join('')}<span>— — ৫০% সীমা</span></div>`}
 function annReason(D){const o=[];D.forEach(d=>{const low=[];if(d.avg!=null&&d.avg<50)low.push('গড়');if(d.att!=null&&d.att<50)low.push('উপস্থিতি');if(d.rd!=null&&d.rd<50)low.push('পড়া');if(low.length)o.push(`${d.n.replace(/ \(নমুনা\)/,'')}: ${low.join(', ')} ৫০%-এর নিচে${d.avg!=null&&d.avg<50&&d.att!=null&&d.att<70?` (সে সময় উপস্থিতি ছিল ${bn(d.att)}%)`:''}`)});return o.length?o.join(' · '):'তিন পরীক্ষাতেই গড়, উপস্থিতি ও পড়া ৫০% বা তার বেশি।'}
-function annView(c){const L=stOf(c);return `<div class="info">বছরের ৩টি পরীক্ষার গড়, প্রতিটি পরীক্ষার আগের সময়ের উপস্থিতি আর পড়া পারার হার পাশাপাশি দাগে। ৫০%-এর নিচে লাল ▼; কারণ নিচে নিজে লেখা হয়।</div>
+function annView(c){const L=stOf(c);return `<div class="info">বছরের ৩টি পরীক্ষার গড়, প্রতিটি পরীক্ষার আগের সময়ের উপস্থিতি আর পড়া পারার হার কালো রেখায় দেখানো হয়। ৫০%-এর নিচে নামলে ▼ চিহ্ন বসে; কারণ নিচে আপনা-আপনি লেখা হয়।</div>
   <button class="go" data-act="annpr:${c}">${cls(c).n} শ্রেণির সবার বার্ষিক ফলাফলপত্র প্রিন্ট</button>${L.slice(0,1).map(s=>{const D=annData(s);return `<div class="sub" style="margin-top:10px"><b>${esc(s.n)} (নমুনা দেখানো)</b>${annChart(D)}<div class="mut2">${annReason(D)}</div></div>`}).join('')}`}
 function annPrint(c){printHTML(stOf(c).map(s=>{const D=annData(s);return `<div class="pg">${prtHead('বার্ষিক ফলাফলপত্র · '+bn(today().slice(0,4)))}
   <table class="pk"><tr><td>নাম: <b>${esc(s.n)}</b></td><td>শ্রেণি: <b>${cls(s.c).n}</b></td><td>রোল: <b>${bn(s.roll||'')}</b></td></tr></table>
