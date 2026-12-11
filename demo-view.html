@@ -154,7 +154,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);bo
 .mb{display:flex;flex-direction:column;align-items:center}
 @media print{.hd .bk,.go,.dbar,.chips,.ft,.toast{display:none!important}.app{height:auto}body{overflow:visible}.body{overflow:visible}}
 .bar{position:relative;height:22px;background:#EEF2F0;border-radius:6px;min-width:90px;overflow:hidden}
-.bar i{position:absolute;left:0;top:0;bottom:0;background:#2F8A6B;border-radius:6px}.bar i.lo{background:#C0473A}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#9CCAC7,#7FB8B5);border-radius:6px}.bar i.lo{background:linear-gradient(90deg,#F2B7AE,#E9958A)}
 .bar span{position:relative;display:block;text-align:center;font-size:15px;font-weight:700;line-height:22px;color:var(--ink)}
 .br2{display:grid;grid-template-columns:minmax(120px,38%) 1fr;gap:10px;align-items:center;margin:6px 0;font-size:15.5px}.br2 em{font-style:normal;color:var(--ink2);font-size:15px}
 .br2.tt{border-top:1px solid var(--line);padding-top:8px;font-weight:700}
@@ -240,6 +240,7 @@ body{background:var(--bg)}
 .note.ok{background:#E8F5EE;border-color:#B5DCC3;border-left-color:var(--grn)}
 .pinc{border:1.5px solid #AECBCB;border-top:6px solid var(--teal);box-shadow:0 6px 22px rgba(10,50,52,.12)}
 .pinc .ic{background:linear-gradient(150deg,#175A5B,#0A3234);color:#fff;box-shadow:0 0 0 3px #fff,0 0 0 4.5px var(--gold)}
+.list .empty,.body>.empty,.body>div>.empty{background:#fff;border:1px dashed #A6C6C6;border-radius:12px;padding:14px;text-align:center;font-size:16.5px}
 .go{margin-top:10px;background:linear-gradient(150deg,#175A5B,#0A3234);box-shadow:0 2px 6px rgba(10,50,52,.2)}
 .go.out{background:var(--tint);color:var(--teal);border:1.5px solid var(--teal);box-shadow:none}
 .body h4{border-left:5px solid var(--gold);padding-left:10px;color:#0A3234}
@@ -539,7 +540,7 @@ const ihead=t=>`<div class="hd"><img class="lg" src="logo.webp" alt=""><div clas
 function dayBar(){const k=V.k,lo=minDay(),T=today();
   return `<div class="dbar"><button data-act="day:-1" ${k<=lo?'disabled':''}>‹ আগের দিন</button><b>${dBnW(k)}${k===T?' · আজ':''}</b><button data-act="day:1" ${k>=T?'disabled':''}>পরের দিন ›</button></div>${k<T?`<div class="info">পেছনের দিনের কাজ পূরণ করছেন। পূরণ করলে "দেরিতে পূরণ" হিসেবে প্রশাসনের কাছে দেখাবে। ৭ দিনের আগের কাজে প্রশাসনের অনুমতি লাগবে।</div>`:''}`}
 const wrap=(t,body)=>ihead(t)+`<div class="body">${body}</div>`+foot;
-const offNote=k=>{if(isWork(k))return '';const h=(DB.hol||[]).find(x=>k>=x.from&&k<=x.to);return `<div class="note ok"><b>${isFri(k)?'শুক্রবার, সাপ্তাহিক ছুটি':'ছুটির দিন'}${h&&!isFri(k)?' · '+esc(h.n):''}</b><br>এই দিনে ক্লাস নেই, তাই এখানে পূরণ করার কিছু নেই।</div>`};
+const offNote=(k,v)=>{if(isWork(k))return '';const h=(DB.hol||[]).find(x=>k>=x.from&&k<=x.to);return `<div class="note ok"><b>${isFri(k)?'শুক্রবার, সাপ্তাহিক ছুটি':'ছুটির দিন'}${h&&!isFri(k)?' · '+esc(h.n):''}</b><br>${v?'এই দিনে ক্লাস নেই।':'এই দিনে ক্লাস নেই, তাই এখানে পূরণ করার কিছু নেই।'}</div>`};
 let modal='';
 function showModal(h){modal=h;render()}
 
@@ -830,10 +831,10 @@ function stAtt(s,days){let P=0,A=0,L=0,ok=0,no=0,wok=0,wno=0;const sub=DB.subs.m
   const tot=P+A+L;return {P,A,L,tot,rate:pct(P,tot),rd:pct(ok,ok+no),wr:pct(wok,wok+wno),hasR:ok+no>0,hasW:wok+wno>0,sub}}
 function vStRep(){const mo=V.mo||thisMonth(),c=V.rc||DB.classes[0].id,days=daysIn(mo),X=(DB.srx=DB.srx||{})[mo]=DB.srx[mo]||{};
   if(V.rs)return vStOne(sid(V.rs),mo,days);
-  const rows=stOf(c).map(s=>{const a=stAtt(s,days),x=X[s.id]||{};return `<tr><td class="nm"><button class="lk2" data-act="rsone:${s.id}">${esc(s.n)}</button></td><td>${bn(a.P)}/${bn(a.tot)}</td><td>${barH(a.rate)}</td><td>${a.hasR?barH(a.rd):'—'}</td><td>${a.hasW?barH(a.wr):'—'}</td><td>${x.giv?'✓':''}</td><td>${x.ret?'✓':''}</td></tr>`}).join('');
+  const rows=stOf(c).map(s=>{const a=stAtt(s,days),x=X[s.id]||{};return `<tr><td class="nm"><button class="lk2" data-act="rsone:${s.id}">${esc(s.n)}</button></td><td>${bn(a.P)}/${bn(a.tot)}</td><td>${barH(a.rate)}</td><td>${a.hasR?barH(a.rd):'—'}</td><td>${a.hasW?barH(a.wr):'—'}</td><td>${x.giv?'✓':'<span class="mut2">না</span>'}</td><td>${x.ret?'✓':'<span class="mut2">না</span>'}</td></tr>`}).join('');
   return wrap('শিক্ষার্থীদের রিপোর্ট',`<div class="bar2"><label>মাস <select data-in="mo">${monthOpts(mo)}</select></label><span>কার্যদিবস ${bn(days.length)}</span></div>
    <div class="chips">${DB.classes.map(x=>`<button class="${c===x.id?'on':''}" data-act="rcls:${x.id}">${x.n}</button>`).join('')}</div>
-   <div class="tw"><table class="sheet sum"><thead><tr><th class="nm">শিক্ষার্থী</th><th>উপস্থিত</th><th>উপস্থিতির হার</th><th>পড়া পেরেছে</th><th>লেখা পেরেছে</th><th>দেওয়া</th><th>ফেরত</th></tr></thead><tbody>${rows}</tbody></table></div>
+   <div class="tw"><table class="sheet sum"><thead><tr><th class="nm">শিক্ষার্থী</th><th>উপস্থিত</th><th>উপস্থিতির হার</th><th>পড়া পেরেছে</th><th>লেখা পেরেছে</th><th>রিপোর্ট দেওয়া</th><th>রিপোর্ট ফেরত</th></tr></thead><tbody>${rows}</tbody></table></div>
    <div class="info">নামে চাপ দিলে সেই শিক্ষার্থীর পুরো মাসের রিপোর্ট খুলবে। সেখান থেকে প্রিন্ট ও WhatsApp করা যায়।</div>`)}
 function vStOne(s,mo,days){const a=stAtt(s,days),x=(DB.srx[mo]||{})[s.id]||{},ML=GM[+mo.slice(5)-1];
   return wrap('শিক্ষার্থীর মাসিক রিপোর্ট',`<div class="sub"><b>${esc(s.n)} · ${cls(s.c).n} শ্রেণি</b><div class="mut2">${ML} ${bn(mo.slice(0,4))} · কার্যদিবস ${bn(a.tot)}</div></div>
@@ -1459,7 +1460,7 @@ function dirKpi(){/*k5*/const u=urgentList().length,p=dirPendList().length,ta=DB
   return `<div class="kpi k5">
    <button data-act="open:ku"><b class="${u?'al':''}">${bn(u)}</b><span>জরুরি বিষয়</span></button>
    <button data-act="open:kp"><b class="${p?'al':''}">${bn(p)}</b><span>অসম্পন্ন কাজ</span></button>
-   <button data-act="open:kt"><b>${bn(tp)}/${bn(DB.teach.length)}</b><span>উস্তাদগণের উপস্থিতি</span></button>
+   <button data-act="open:kt"><b>${isWork(today())?bn(tp)+'/'+bn(DB.teach.length):'ছুটি'}</b><span>উস্তাদগণের উপস্থিতি</span></button>
    <button data-act="open:km"><b>${tkn(moneyToday())}৳</b><span>আজকের অর্থপ্রাপ্তি</span></button>${dckKpi()}</div>`}
 function vKU(){const L=urgentList(),A=(DB.alerts||[]).filter(a=>a.d>=addD(today(),-2));
   return wrap('জরুরি বিষয়',`<div class="list">${L.map(x=>`<div class="row rd"><div class="rn"><b>${esc(x.t)}</b>${x.s?`<span>${x.s}</span>`:''}</div></div>`).join('')||'<div class="empty">আলহামদুলিল্লাহ, এখন কোনো জরুরি বিষয় নেই</div>'}</div>
@@ -1467,7 +1468,7 @@ function vKU(){const L=urgentList(),A=(DB.alerts||[]).filter(a=>a.d>=addD(today(
    <h4>উস্তাদগণের জানানো খবর (শেষ ৩ দিন)</h4><div class="list">${A.map(a=>`<div class="row am"><div class="rn"><b>${esc(a.t)}</b><span>${dBn(a.d)} · ${tBn(a.at)}</span></div></div>`).join('')||'<div class="empty">কোনো খবর নেই</div>'}</div>`)}
 function vKP(){const L=dirPendList();return wrap('অসম্পন্ন কাজ',`<div class="list">${L.map(x=>`<div class="row ${x.k<today()?'rd':'am'}"><div class="rn"><b>${esc(x.t)}</b><span>${x.w} · ${x.k===today()?'আজ':dBnW(x.k)}</span></div></div>`).join('')||'<div class="empty">কোনো কাজ বাকি নেই</div>'}</div>`)}
 function vKT(){const T=today(),ta=DB.ta[T]||{};
-  return wrap('উস্তাদগণের উপস্থিতি',`<h4>নূরানী বিভাগ</h4><div class="list">${DB.teach.map(t=>{const a=ta[t.id]||{};const late=a.st==='P'&&a.in&&tMin(a.in)>tMin(DB.rt.s)+5?tMin(a.in)-tMin(DB.rt.s):0;
+  return wrap('উস্তাদগণের উপস্থিতি',`${offNote(T,1)}<h4>নূরানী বিভাগ</h4><div class="list">${DB.teach.map(t=>{const a=ta[t.id]||{};const late=a.st==='P'&&a.in&&tMin(a.in)>tMin(DB.rt.s)+5?tMin(a.in)-tMin(DB.rt.s):0;
     return `<div class="row ${!a.st?'':a.st==='P'?(late?'am':'gr'):a.st==='L'?'bl':'rd'}"><div class="rn"><b>${esc(t.n)}</b><span>${!a.st?'হাজিরা নেওয়া হয়নি':a.st==='P'?`উপস্থিত · ${tBn(a.in)}${late?` · দেরি ${bn(late)} মিনিট`:''}${a.out?' · প্রস্থান '+tBn(a.out):''}`:a.st==='L'?'ছুটি':'অনুপস্থিত'}</span></div></div>`}).join('')}</div>
    <h4>হিফয বিভাগ</h4><div class="list">${DB.hteach.map(t=>{const a=((DB.hta||{})[T]||{})[t.id];return `<div class="row ${a?'gr':''}"><div class="rn"><b>${esc(t.n)}</b><span>গ্রুপ ${t.g} · ${a?'উপস্থিত · '+tBn(a.in):'এখনো হাজিরা দেননি'}</span></div></div>`}).join('')}</div>
    <div class="info">হিফয উস্তাদ প্রতিদিন নিজের পাতায় "আমি উপস্থিত" চেপে হাজিরা দেন; সময় নিজে লেখা হয়।</div>`)}
@@ -1484,7 +1485,7 @@ function vDHz(){const T=today(),all=DB.hst,on=all.filter(s=>!awayOf(s.id,T)),sic
   const G=['ক','খ'],row=(l,f)=>`<tr><td class="nm">${l}</td>${G.map(g=>`<td style="text-align:left;white-space:normal">${f(g)}</td>`).join('')}</tr>`;
   const mq=g=>{const x=(DB.mashq[T]||{})[g]||{};return x.off?`<span class="am">হয়নি · ${esc(x.reason||'')}</span>`:x.end?'<span class="okt">হয়েছে</span>':x.start?'চলছে':'<span class="mut2">লেখা হয়নি</span>'};
   const tl=(g,m)=>{const R=DB.til[T]||{},L=hOf(g).filter(s=>!offNow(s.id,T)),y=L.filter(s=>(R[s.id]||{})[m]===1).length,n=L.filter(s=>(R[s.id]||{})[m]===0).length;return y+n?`<span class="okt">${bn(y)} জন</span>${n?` · <span class="not">${bn(n)} জন করেনি</span>`:''}`:'<span class="mut2">লেখা হয়নি</span>'};
-  const at=g=>{const sl=slotsFor(T).filter(([k,,t])=>nowT()>=t&&k!=='n');const last=sl.pop();if(!last)return '<span class="mut2">—</span>';const r=((DB.hat[T]||{})[last[0]]||{})[g];if(!r)return `<span class="not">${last[1]}-এর হাজিরা হয়নি</span>`;const a=Object.values(r.list).filter(x=>x.v==='A').length;return `${last[1]}: ${a?`<span class="not">অনুপস্থিত ${bn(a)}</span>`:'<span class="okt">সবাই উপস্থিত</span>'}`};
+  const at=g=>{const sl=slotsFor(T).filter(([k,,t])=>nowT()>=t&&k!=='n');const last=sl.pop();if(!last)return '<span class="mut2">—</span>';const r=((DB.hat[T]||{})[last[0]]||{})[g];if(!r)return `${last[1]}: <span class="not">হাজিরা হয়নি</span>`;const a=Object.values(r.list).filter(x=>x.v==='A').length;return `${last[1]}: ${a?`<span class="not">অনুপস্থিত ${bn(a)}</span>`:'<span class="okt">সবাই উপস্থিত</span>'}`};
   return wrap('হিফয বিভাগ · দৈনিক সারসংক্ষেপ',`${sick.length?`<div class="redbox"><b>অসুস্থ · ${bn(sick.length)} জন</b>${sick.map(a=>{const s=hs(a.sid);return `<div>${esc(s.n)} (গ্রুপ ${s.g}) · ${esc(a.ill)} · ${dBn(a.from)} থেকে${a.type==='hsick'?' · বাড়িতে':''}</div>`}).join('')}</div>`:''}
    <div class="okbar">হিফয বিভাগ মোট শিক্ষার্থী ${bn(all.length)} জন · মাদ্রাসায় আছে ${bn(on.length)} জন${lv.length?` · ছুটিতে ${bn(lv.length)} জন`:''}</div>
    <div class="tw"><table class="sheet sum dsum"><thead><tr><th class="nm"></th>${G.map(g=>`<th>গ্রুপ ${g} · ${bn(hOf(g).length)} জন</th>`).join('')}</tr></thead><tbody>
@@ -1493,13 +1494,15 @@ function vDHz(){const T=today(),all=DB.hst,on=all.filter(s=>!awayOf(s.id,T)),sic
    ${row('নামাজে তিলাওয়াত',g=>tl(g,'namaz'))}${row('তিলাওয়াত',g=>tl(g,'til'))}${row('সবকের নাজারা',g=>tl(g,'naz'))}${row('হাজিরা',at)}`}
    </tbody></table></div><button class="go out" data-act="hzfull" style="margin-top:10px">পুরোটা দেখুন</button>
    <div class="info">প্রতিটি পড়ার সময় শেষ হলে সেই পড়ার ফল এখানে আসে। সময় চলার মধ্যে "চলছে" লেখা থাকে।</div>`)}
-function vDHzFull(){const T=today(),K=['sabak','sat','amu'],mk=(s,q)=>{const k=hKinds(s,T).find(k=>winOf(k)===q||k===q);if(!k)return '—';const x=((DB.hl[T]||{})[s.id]||{})[k];return !x?'·':x.st===3?'বন্ধ':x.st===1?'চলছে':x.ok?'<span class="okt">✓</span>':'<span class="not">✗</span>'};
-  return wrap('হিফয বিভাগ · পুরোটা',['ক','খ'].map(g=>`<h4>গ্রুপ ${g}</h4><div class="tw"><table class="sheet sum"><thead><tr><th class="nm">শিক্ষার্থী</th>${K.map(q=>`<th>${HK[q]}</th>`).join('')}<th>নামাজে তিলাওয়াত</th></tr></thead><tbody>${hOf(g).map(s=>{const aw=offNow(s.id,T);return `<tr><td class="nm">${esc(s.n)}</td>${aw?`<td colspan="4">${awL(aw)}</td>`:K.map(q=>`<td>${mk(s,q)}</td>`).join('')+`<td>${((DB.til[T]||{})[s.id]||{}).namaz===1?'✓':((DB.til[T]||{})[s.id]||{}).namaz===0?'✗':'·'}</td>`}</tr>`}).join('')}</tbody></table></div>`).join('')+'<button class="lk" data-act="hzback">‹ সারসংক্ষেপে ফিরুন</button>')}
+function vDHzFull(){const T=today(),K=['sabak','sat','amu'],mk=(s,q)=>{const k=hKinds(s,T).find(k=>winOf(k)===q||k===q);if(!k)return '—';const x=((DB.hl[T]||{})[s.id]||{})[k];return !x?'<span class="mut2">বাকি</span>':x.st===3?'বন্ধ':x.st===1?'চলছে':x.ok?'<span class="okt">✓</span>':'<span class="not">✗</span>'};
+  if(!isWork(T))return wrap('হিফয বিভাগ · পুরোটা',offNote(T,1)+'<button class="lk" data-act="hzback">‹ সারসংক্ষেপে ফিরুন</button>');
+  return wrap('হিফয বিভাগ · পুরোটা',['ক','খ'].map(g=>`<h4>গ্রুপ ${g}</h4><div class="tw"><table class="sheet sum"><thead><tr><th class="nm">শিক্ষার্থী</th>${K.map(q=>`<th>${HK[q]}</th>`).join('')}<th>নামাজে তিলাওয়াত</th></tr></thead><tbody>${hOf(g).map(s=>{const aw=offNow(s.id,T);return `<tr><td class="nm">${esc(s.n)}</td>${aw?`<td colspan="4">${awL(aw)}</td>`:K.map(q=>`<td>${mk(s,q)}</td>`).join('')+`<td>${((DB.til[T]||{})[s.id]||{}).namaz===1?'✓':((DB.til[T]||{})[s.id]||{}).namaz===0?'✗':'<span class="mut2">বাকি</span>'}</td>`}</tr>`}).join('')}</tbody></table></div>`).join('')+'<button class="lk" data-act="hzback">‹ সারসংক্ষেপে ফিরুন</button>')}
 /* নূরানী বিভাগ · দৈনিক সারসংক্ষেপ */
 function vDNr(){const T=today(),C=DB.classes,ta=DB.ta[T]||{},r=DB.rep[T]||{},X=DB.xt[T]||{};
   const cell=(c,f)=>`<td>${f(c)}</td>`,L=c=>stOf(c.id),cnt=(c,v)=>L(c).filter(s=>attOf(s,T)===v).length;
   const rate=(c,t)=>{const x=sheet(T,c.id);let ok=0,all=0;if(x)L(c).forEach(s=>{const m=x.m[s.id]||{};Object.keys(m).forEach(q=>{if(q.endsWith(t)&&m[q]){all++;if(m[q]===1)ok++}})});return all?`${bn(pct(ok,all))}%`:'—'};
   const R=[['মোট',c=>bn(L(c).length)],['উপস্থিত',c=>bn(cnt(c,'P'))],['ছুটি',c=>bn(cnt(c,'L'))],['না বলে অনুপস্থিত',c=>{const n=cnt(c,'A');return n?`<span class="not">${bn(n)}</span>`:'০'}],['পড়া পেরেছে',c=>rate(c,'r')],['লেখা পেরেছে',c=>rate(c,'w')],['বাড়তি পাঠ',c=>{const n=L(c).filter(s=>X[s.id]).length;return n?bn(n)+' জন':'—'}],['শিট তোলা',c=>{const x=sheet(T,c.id);return x&&Object.keys(x.att).length?'<span class="okt">✓</span>':'<span class="not">বাকি</span>'}],['আগামীকালের পড়া',c=>{const S=r.sent||{},A=L(c).filter(s=>attOf(s,T)!=='L');return `${bn(A.filter(s=>S[s.id]).length)}/${bn(A.length)}`}]];
+  if(!isWork(T))return wrap('নূরানী বিভাগ · দৈনিক সারসংক্ষেপ',`<div class="okbar">নূরানী বিভাগ মোট শিক্ষার্থী ${bn(DB.st.length)} জন</div>`+offNote(T,1));
   return wrap('নূরানী বিভাগ · দৈনিক সারসংক্ষেপ',`<div class="okbar">নূরানী বিভাগ মোট শিক্ষার্থী ${bn(DB.st.length)} জন · উপস্থিত ${bn(DB.st.filter(s=>attOf(s,T)==='P').length)} জন</div>
    <div class="tw"><table class="sheet sum"><thead><tr><th class="nm"></th>${C.map(c=>`<th>${c.n}</th>`).join('')}</tr></thead><tbody>${R.map(([l,f])=>`<tr><td class="nm">${l}</td>${C.map(c=>cell(c,f)).join('')}</tr>`).join('')}</tbody></table></div>
    <h4>ক্লাস রুটিন</h4><div class="info">${rdLine(T)}</div>
@@ -1579,7 +1582,7 @@ function vDRp(){const tab=V.drt||'he',mo=V.mo||thisMonth();
      <div class="br2"><span>অ্যাপের কাজ (২০)</span>${barH(pct(e.app,20),bn(e.app))}</div>
      <div class="br2"><span>নিজের উপস্থিতি (৩০)</span>${barH(pct(e.att,30),bn(e.att)+' · '+bn(e.hp)+'/'+bn(e.days)+' দিন')}</div>
      <div class="br2 tt"><span>মোট (১০০)</span>${barH(tot,bn(tot))}</div>${tot<60&&e.days?'<div class="not">মোট ৬০-এর নিচে</div>':''}
-     <h4 style="margin-top:10px">ঘাটতি কোথায়</h4>${Object.keys(e.K).filter(q=>e.agg[q][1]).map(q=>`<div class="br2"><span>${e.K[q]}</span>${barH(pct(e.agg[q][0],e.agg[q][1]),`${bn(e.agg[q][0])}/${bn(e.agg[q][1])} দিন`)}</div>`).join('')||'<div class="mut2">এখনো হিসাব নেই</div>'}
+     <h4 style="margin-top:10px">ঘাটতি কোথায়</h4>${Object.keys(e.K).filter(q=>e.agg[q][1]).map(q=>`<div class="br2"><span>${e.K[q]}</span>${barH(pct(e.agg[q][0],e.agg[q][1]),`${bn(e.agg[q][0])}/${bn(e.agg[q][1])} বার`)}</div>`).join('')||'<div class="mut2">এখনো হিসাব নেই</div>'}
      ${e.worst?`<div class="mut2"><b>সবচেয়ে বড় ঘাটতি:</b> ${e.K[e.worst]}${e.low.length?' · '+e.low.map(esc).join(', '):''}</div>`:''}
      <label class="lbl">পরিচালকের মন্তব্য (ব্যক্তিগত ফাইলে যাবে)<textarea rows="2" data-in="dcm:${t.id}">${esc(C[t.id]||'')}</textarea></label></div>`}).join('')+'<div class="info">শিক্ষার্থী যেদিন উপস্থিত ও সুস্থ ছিল, শুধু সেই দিনগুলো গোনা হয়। বন্ধ রাখা পড়া আর "ক্লাস হয়নি" দিনগুলো গোনা হয় না।</div>')}
 function vDCal(){const T=today(),f=V.hf||(V.hf={n:'',dept:'b',from:addD(T,7),to:addD(T,9),back:'সকাল ৯টা'}),e=V.ef||(V.ef={n:'',dept:'n',full:'100',pf:addD(T,20),pt:addD(T,24),xf:addD(T,25),xt:addD(T,30)});
