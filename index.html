@@ -351,7 +351,7 @@ function vPin(){
   <button class="go" type="submit" ${left>0?'disabled':''}>ঢুকুন</button>
   <button class="lk" type="button" data-act="home">‹ প্রথম পাতায় ফিরুন</button>${LIVE?'':`<div class="tp">পরীক্ষার পিন: ${bn(r.pin)}${r.g?` · বদলি ক্লাস ${bn((DB.pins||{}).sub||SUBPIN)}`:''}</div>`}</form></div>`+foot;
 }
-const head=t=>`<div class="hd"><img class="lg" src="logo.webp" alt=""><div class="t"><b>${t}</b><span>${date2()}</span></div><button class="bk" data-act="logout">‹ ফিরুন</button></div>`;
+const head=t=>`<div class="hd"><img class="lg" src="logo.webp" alt=""><div class="t"><b>${t}</b><span>${date2()}</span></div><button class="bk" data-act="logout">বের হন</button></div>`;
 function vDash(){
   const r=ROLES[ses.role],T=TILES[r.g?'g':ses.role];let top='';
   if(ses.role==='dir')top=dirKpi();else if(0)top=`<div class="kpi"><div><b class="${DB.urgent.filter(u=>u.open).length?'al':''}">${bn(DB.urgent.filter(u=>u.open).length)}</b><span>জরুরি বিষয়</span></div><div><b class="${pending().length?'al':''}">${bn(pending().length)}</b><span>অসম্পন্ন কাজ</span></div><div><b>${bn(DB.teach.filter(t=>((DB.ta[today()]||{})[t.id]||{}).st==='P').length)}/${bn(DB.teach.length)}</b><span>উস্তাদ উপস্থিত</span></div><div><b>${tkn(moneyToday())}৳</b><span>আজকের অর্থপ্রাপ্তি</span></div></div>`;
@@ -410,7 +410,7 @@ function seed(){
   const C=[['pl','প্লে'],['sh','শিশু'],['s1','শিশু ১'],['c1','১ম'],['c2','২য়'],['c3','৩য়']].map(([id,n])=>({id,n}));
   const st=[];let i=1;if(!LIVE)C.forEach(c=>{for(let j=0;j<3;j++){st.push({id:'s'+i,n:'নমুনা শিক্ষার্থী '+bn(i),c:c.id,wa:''});i++}});
   return {v:1,start:today(),classes:C,
-    subs:[{n:'বাংলা ও সাধারণ জ্ঞান',r:1,w:1},{n:'আরবি লেখা',r:0,w:1},{n:'গণিত',r:1,w:1},{n:'ইংরেজি',r:1,w:1},{n:'কায়দা ও তাজবীদ',r:1,w:0},{n:'দ্বীন শিক্ষা',r:1,w:0}],
+    subs:[{n:'বাংলা ও সাধারণ জ্ঞান',r:1,w:1},{n:'আরবী লিখা',r:0,w:1},{n:'গণিত',r:1,w:1},{n:'ইংরেজি',r:1,w:1},{n:'কায়দা ও তাজবীদ',r:1,w:0},{n:'দ্বীন শিক্ষা',r:1,w:0}],
     st,teach:LIVE?[]:[1,2,3,4].map(k=>({id:'t'+k,n:'নমুনা উস্তাদ '+bn(k)})),rt:{s:'09:00',e:'12:30'},
     ta:{},sh:{},leave:[],app:{},xt:{},rep:{},money:[],late:{}};
 }
@@ -445,7 +445,8 @@ function applyRow(k,v,touched){const val=v==null?undefined:JSON.parse(v);
   if(val===undefined)delete DB[k];else DB[k]=val}
 function syncSave(){try{store.set('sync',SY.st)}catch(e){}}
 const busyInput=()=>{const a=document.activeElement;return a&&app.contains(a)&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)};
-function pulled(n){if(!n)return;persist();if(V.p==='pin'||V.p==='home')return;if(busyInput()){SY.dirty=true;return}render()}
+function dedupSubs(){if(!Array.isArray(DB.subs))return false;const seen={},keep=[];let ch=false;DB.subs.forEach(b=>{const k=SN(b.n).trim();if(seen[k]){ch=true;return}seen[k]=1;keep.push(b)});if(ch)DB.subs=keep;return ch}
+function pulled(n){if(dedupSubs()){save();n=n||1}if(!n)return;persist();if(V.p==='pin'||V.p==='home')return;if(busyInput()){SY.dirty=true;return}render()}
 document.addEventListener('focusout',()=>setTimeout(()=>{if(SY.dirty&&!busyInput()){SY.dirty=false;render()}},50));
 async function doPull(){const r=await api('pull',{since:SY.st.since});if(r.gen!==undefined){if(SY.st.gen===undefined){SY.st.gen=r.gen;syncSave()}else if(String(SY.st.gen)!==String(r.gen)){localReset(r.gen);return 0}}Object.keys(DB).forEach(K=>{if(Array.isArray(DB[K]))itemize(K,DB[K])});const touched={};let n=0;
   const R=r.rows.slice().sort((a,b)=>(a.v==null?0:1)-(b.v==null?0:1)||a.t-b.t);
@@ -469,6 +470,7 @@ function footSync(){const e=document.getElementById('sync');if(e)e.innerHTML=syn
 function syncTxt(){if(!LIVE||!ses)return '';if(SY.err==='net')return 'ইন্টারনেট নেই · তথ্য এই মোবাইলে রাখা আছে, ইন্টারনেট এলে আপনা-আপনি যাবে';if(SY.err)return 'তথ্য মেলাতে সমস্যা হচ্ছে';
   if(SY.busy&&SY.pend>0)return 'তথ্য পাঠানো হচ্ছে · বাকি '+bn(SY.pend)+'টি অংশ · অ্যাপ খোলা রাখুন';
   return SY.last?'সব তথ্য মেলানো হয়েছে · '+tBn(new Date(SY.last).toTimeString().slice(0,5)):'তথ্য মেলানো হচ্ছে…'}
+try{if(dedupSubs())save()}catch(e){}
 if(LIVE){dlog('অ্যাপ খোলা হলো · নূরানী '+((DB.st||[]).length)+' · হিফয '+((DB.hst||[]).length));setInterval(()=>{if(document.visibilityState==='visible')sync()},20000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')sync()});window.addEventListener('online',()=>sync());
   api('hello',{},'-').then(r=>{SY.setup=r.setup;if(V.p==='pin')render()}).catch(()=>{})}
 /* পিন: আসল অ্যাপে সার্ভারে যাচাই; ইন্টারনেট না থাকলে এই মোবাইলে আগে ঢোকা থাকলে স্থানীয়ভাবে */
@@ -975,7 +977,7 @@ function vHLes(){const g=myG(),T=today();V.k=T;
   const L=hOf(g),R=hDay(T);
   const rows=L.map(s=>{const ks=hKinds(s,T),r=R[s.id]||{};const done=ks.length&&hDone(s,T);
     const st=ks.map(q=>{const x=r[q];const v=!x?'':x.st===2?(x.ok?'<i class="okc">✓</i>':'<i class="noc">✗</i>'):x.st===3?'<i class="ofc">বন্ধ</i>':'<i class="onc">চলছে</i>';return `<span class="kc">${HK[q]} ${v}</span>`}).join('');
-    return `<button class="row lnk ${done?'gd':''}" data-act="hone:${s.id}"><div class="rn"><b>${esc(s.n)}${s.type==='takmil'?' <em class="tg">তাকমিল</em>':''}</b><span class="kcs">${st||'আজ পড়া নেই'}</span></div><span class="arr">${done?'✓':'›'}</span></button>`}).join('');
+    return `<button class="row lnk ${done?'gd':''}" data-act="hone:${s.id}"><div class="rn"><b>${esc(s.n)}${s.type==='takmil'?' <em class="tg">তাকমিল</em>':''}${s.weak?' <em class="tg y">দুর্বল</em>':''}</b><span class="kcs">${st||'আজ পড়া নেই'}</span></div><span class="arr">${done?'✓':'›'}</span></button>`}).join('');
   return wrap(`আজকের পাঠ গ্রহণ · গ্রুপ ${g}`,`${kD(T).getDay()===4?'<div class="info">আজ বৃহস্পতিবার: সবক ও সাতসবক, তারপর মাগরিব পর্যন্ত শবিনা। আমুখতা, কিতাব ও মশক আজ হয় না।</div>':''}${kD(T).getDay()===5?'<div class="info">আজ শুক্রবার, পড়া নেই।</div>':''}
    <div class="list">${rows}</div><div class="info">নামে চাপ দিয়ে পড়া লিখুন। কার কোন পড়া কতদিন বন্ধ, তা ঠিক হয় "পড়া সাজানো" ঘরে।</div>`)}
 function vHOne(s){const T=today(),ks=hKinds(s,T),r=hRec(T,s.id),L=hOf(s.g),i=L.indexOf(s);V.op=V.op||{};
@@ -1490,13 +1492,13 @@ function vDHz(){const T=today(),all=DB.hst,on=all.filter(s=>!awayOf(s.id,T)),sic
   return wrap('হিফয বিভাগ · দৈনিক সারসংক্ষেপ',`${sick.length?`<div class="redbox"><b>অসুস্থ · ${bn(sick.length)} জন</b>${sick.map(a=>{const s=hs(a.sid);return `<div>${esc(s.n)} (গ্রুপ ${s.g}) · ${esc(a.ill)} · ${dBn(a.from)} থেকে${a.type==='hsick'?' · বাড়িতে':''}</div>`}).join('')}</div>`:''}
    <div class="okbar">হিফয বিভাগ মোট শিক্ষার্থী ${bn(all.length)} জন · মাদ্রাসায় আছে ${bn(on.length)} জন${lv.length?` · ছুটিতে ${bn(lv.length)} জন`:''}</div>
    <div class="tw"><table class="sheet sum dsum"><thead><tr><th class="nm"></th>${G.map(g=>`<th>গ্রুপ ${g} · ${bn(hOf(g).length)} জন</th>`).join('')}</tr></thead><tbody>
-   ${!isWork(T)?row('পড়া',g=>`<span class="mut2">${isFri(T)?'শুক্রবার':'ছুটির দিন'}, আজ পড়া নেই</span>`)+row('হাজিরা',at):`${row('সবক',g=>hzLine(g,'sabak'))}${row('সাতসবক',g=>hzLine(g,'sat'))}${row('আমুখতা',g=>hzLine(g,'amu'))}
+   ${isFri(T)?row('পড়া',g=>`<span class="mut2">শুক্রবার, আজ পড়া নেই</span>`)+row('হাজিরা',at):`${row('সবক',g=>hzLine(g,'sabak'))}${row('সাতসবক',g=>hzLine(g,'sat'))}${row('আমুখতা',g=>hzLine(g,'amu'))}
    ${isThu(T)?row('শবিনার প্রশ্ন',g=>{const W=(DB.shab[T]||{}).st||{},L=hOf(g),d=L.filter(s=>(W[s.id]||{q:[]}).q.some(v=>v!==null)).length;return d?`${bn(d)} জন`:'<span class="mut2">এখনো হয়নি</span>'}):row('মশক',mq)}
    ${row('নামাজে তিলাওয়াত',g=>tl(g,'namaz'))}${row('তিলাওয়াত',g=>tl(g,'til'))}${row('সবকের নাজারা',g=>tl(g,'naz'))}${row('হাজিরা',at)}`}
    </tbody></table></div><button class="go out" data-act="hzfull" style="margin-top:10px">পুরোটা দেখুন</button>
    <div class="info">প্রতিটি পড়ার সময় শেষ হলে সেই পড়ার ফল এখানে আসে। সময় চলার মধ্যে "চলছে" লেখা থাকে।</div>`)}
 function vDHzFull(){const T=today(),K=['sabak','sat','amu'],mk=(s,q)=>{const k=hKinds(s,T).find(k=>winOf(k)===q||k===q);if(!k)return '—';const x=((DB.hl[T]||{})[s.id]||{})[k];return !x?'<span class="mut2">বাকি</span>':x.st===3?'বন্ধ':x.st===1?'চলছে':x.ok?'<span class="okt">✓</span>':'<span class="not">✗</span>'};
-  if(!isWork(T))return wrap('হিফয বিভাগ · পুরোটা',offNote(T,1)+'<button class="lk" data-act="hzback">‹ সারসংক্ষেপে ফিরুন</button>');
+  if(isFri(T))return wrap('হিফয বিভাগ · পুরোটা',offNote(T,1)+'<button class="lk" data-act="hzback">‹ সারসংক্ষেপে ফিরুন</button>');
   return wrap('হিফয বিভাগ · পুরোটা',['ক','খ'].map(g=>`<h4>গ্রুপ ${g}</h4><div class="tw"><table class="sheet sum"><thead><tr><th class="nm">শিক্ষার্থী</th>${K.map(q=>`<th>${HK[q]}</th>`).join('')}<th>নামাজে তিলাওয়াত</th></tr></thead><tbody>${hOf(g).map(s=>{const aw=offNow(s.id,T);return `<tr><td class="nm">${esc(s.n)}</td>${aw?`<td colspan="4">${awL(aw)}</td>`:K.map(q=>`<td>${mk(s,q)}</td>`).join('')+`<td>${((DB.til[T]||{})[s.id]||{}).namaz===1?'✓':((DB.til[T]||{})[s.id]||{}).namaz===0?'✗':'<span class="mut2">বাকি</span>'}</td>`}</tr>`}).join('')}</tbody></table></div>`).join('')+'<button class="lk" data-act="hzback">‹ সারসংক্ষেপে ফিরুন</button>')}
 /* নূরানী বিভাগ · দৈনিক সারসংক্ষেপ */
 function vDNr(){const T=today(),C=DB.classes,ta=DB.ta[T]||{},r=DB.rep[T]||{},X=DB.xt[T]||{};
@@ -2309,7 +2311,7 @@ function fit(){const g=app.querySelector('.grid');if(!g)return;
   const over=()=>[...g.children].some(c=>{const r=c.getBoundingClientRect();return [...c.children].some(e=>{const q=e.getBoundingClientRect();return q.top<r.top+4||q.bottom>r.bottom-4||q.right>r.right-4})});
   for(const st of g.classList.contains('stk')?['dense','tiny','mini']:['flat','dense','tiny','mini']){if(!over())break;g.classList.add(st)}}
 function render(){app.innerHTML=(DEMO?'<div class="test"><b>নমুনা কপি</b> · উপস্থাপনার জন্য, আসল তথ্য নয়</div>':'')+(VIEWS[V.p]||vHome)();fit();cardT();if(V.p==='pin'){const f=document.getElementById('p0');f&&!f.disabled&&f.focus()}}
-function cardT(){if(innerWidth>600)return;app.querySelectorAll('.tw').forEach(w=>{const t=w.querySelector('table');if(!t||w.closest('.dprev')||!t.tHead||!t.tBodies[0])return;const hr=t.tHead.rows;if(hr.length!==1)return;const H=[...hr[0].cells];if(H.some(c=>c.colSpan>1))return;if(w.scrollWidth<=w.clientWidth+4)return;const L=H.map(c=>c.textContent.trim());[...t.tBodies[0].rows].forEach(r=>{let i=0;[...r.cells].forEach(c=>{c.dataset.l=c.colSpan>1?'':(L[i]||'');i+=c.colSpan})});w.classList.add('cards')})}
+function cardT(){if(innerWidth>600)return;app.querySelectorAll('.tw').forEach(w=>{const t=w.querySelector('table');if(!t||w.closest('.dprev')||!t.tHead||!t.tBodies[0])return;const hr=t.tHead.rows;if(hr.length!==1)return;const H=[...hr[0].cells];if(H.some(c=>c.colSpan>1)||!H[0].textContent.trim()||t.classList.contains('dsum'))return;if(w.scrollWidth<=w.clientWidth+4)return;const L=H.map(c=>c.textContent.trim());[...t.tBodies[0].rows].forEach(r=>{let i=0;[...r.cells].forEach(c=>{c.dataset.l=c.colSpan>1?'':(L[i]||'');i+=c.colSpan})});w.classList.add('cards')})}
 function tryPin(){
   const v=en([0,1,2,3].map(i=>document.getElementById('p'+i).value).join('')),e=document.getElementById('perr');
   if(!/^\d{4}$/.test(v)){e.textContent='৪ অঙ্কের পিন দিন';return}
