@@ -109,7 +109,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);vertical-align:middle}
 .bar2{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:6px 0 8px;font-size:16.5px}
 .tw{overflow:auto;background:#fff;border:1px solid var(--line);border-radius:12px}
-@media (max-width:600px){.tw.cards{overflow:visible;background:none;border:0}.tw.cards table,.tw.cards tbody,.tw.cards tr,.tw.cards td{display:block;width:auto}.tw.cards thead{display:none}.tw.cards tr{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;padding:6px 12px}.tw.cards td{border:0;border-bottom:1px dashed #E3EAE7;text-align:right;white-space:normal;padding:5px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:16px}.tw.cards td:last-child{border-bottom:0}.tw.cards td::before{content:attr(data-l);color:var(--ink2);font-weight:600;text-align:left;flex:none;max-width:55%}.tw.cards td.nm{position:static;min-width:0;font-size:17.5px;padding:4px 0 6px}.tw.cards td.nm::before,.tw.cards td[data-l=""]::before{content:none}}
+@media (max-width:600px){.tw.cards{overflow:visible;background:none;border:0}.tw.cards table,.tw.cards tbody,.tw.cards td{display:block;width:100%!important;max-width:none;min-width:0;box-sizing:border-box}.tw.cards tr{display:block;width:100%;box-sizing:border-box}.tw.cards thead{display:none}.tw.cards tr{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;padding:6px 12px}.tw.cards td{border:0;border-bottom:1px dashed #E3EAE7;text-align:right;white-space:normal;padding:5px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:16px}.tw.cards td:last-child{border-bottom:0}.tw.cards td::before{content:attr(data-l);color:var(--ink2);font-weight:600;text-align:left;flex:none;max-width:55%}.tw.cards td.nm{position:static;min-width:0;font-size:17.5px;padding:4px 0 6px;grid-column:1/-1}.tw.cards td[colspan]{grid-column:1/-1}.tw.cards td.nm::before,.tw.cards td[data-l=""]::before{content:none}}
 table.sheet{border-collapse:separate;border-spacing:0;width:100%;font-size:15.5px}
 .sheet th,.sheet td{border-bottom:1px solid var(--line);border-left:1px solid #EEF2F0;padding:4px;text-align:center;white-space:nowrap}
 .sheet th{background:#F4F7F6;font-size:15.5px;color:var(--ink)}.sheet th.s{font-size:14.5px;color:var(--ink2)}
@@ -626,7 +626,7 @@ function officeBadge(key){if(key==='dap')return apprPend();if(key==='les')return
 function offAct(a){const p=a.split(':');
   switch(p[0]){
   case 'open':V={p:'o',k2:p[1],k:today()};modal='';render();return true;
-  case 'back':V={p:'dash'};modal='';render();return true;
+  case 'back':if(V.p==='o'&&V.k2==='docs'&&(V.dd||V.dret)){modal='';if(V.dret){V=V.dret}else{V.dd=null;V.df=null}render();return true}V={p:'dash'};modal='';render();return true;
   case 'day':{const n=addD(V.k,+p[1]);if(n>=minDay()&&n<=today())V.k=n;render();return true}
   case 'ta':taSet(p[1],'st',p[2]);render();return true;
   case 'talt':taSet(p[1],'lt',p[2]);render();return true;
