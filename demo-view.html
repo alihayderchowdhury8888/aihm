@@ -211,6 +211,55 @@ details.wk{margin-top:6px}details.wk summary{cursor:pointer;color:var(--teal);fo
 .kpi.k5{grid-template-columns:repeat(5,minmax(0,1fr))}.kpi.k5 span{font-size:14px}
 .toast{position:fixed;left:50%;top:12px;transform:translate(-50%,-150%);visibility:hidden;opacity:0;background:#1F2A26;color:#fff;padding:10px 16px;border-radius:12px;font-size:15.5px;max-width:92vw;transition:transform .25s;z-index:9}
 .toast.on{transform:translate(-50%,0);visibility:visible;opacity:1}
+/* নতুন নকশা: লোগোর গাঢ় সবুজ ও সোনালি; সব বোতাম হালকা রঙে ভরা */
+:root{--grn:#1E7A46;--bg:#E9F1ED;--tint:#E1EFE9;--teal2:#0B6652;--gold2:#E8C766;--line:#CADDD5}
+body{background:var(--bg)}
+.hd{background:linear-gradient(120deg,#063F33 0%,#085041 55%,#0B6652 100%);border-bottom:3px solid var(--gold);padding:9px 14px;box-shadow:0 2px 8px rgba(6,63,51,.18)}
+.hd .lg{width:42px;height:42px;object-fit:contain;background:#fff;border-radius:50%;padding:3px;flex:none;box-shadow:0 0 0 2px var(--gold)}
+.hd .t b{color:#fff}.hd .t span{color:#F3E3A6}
+.hd .bk{background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.75);color:#fff}
+.hd .bk:hover{background:rgba(255,255,255,.22)}
+.hero{background:linear-gradient(160deg,#063F33 0%,#085041 60%,#0B6652 100%);border-bottom:3px solid var(--gold);padding:16px 16px 6px;box-shadow:0 3px 10px rgba(6,63,51,.18)}
+.hero img{width:78px;height:78px;object-fit:contain;background:#fff;border-radius:50%;padding:6px;box-shadow:0 0 0 3px var(--gold),0 4px 12px rgba(0,0,0,.25);margin-bottom:10px}
+.hero h1{color:#fff;letter-spacing:.2px}
+.hero .dt{color:#F3E3A6}.hero .dt i{color:var(--gold2)}
+.ft{background:#063F33;color:#E3EFEA;border-top:3px solid var(--gold);padding:6px 12px 7px;font-size:14.5px}
+.ft #sync{color:#F3E3A6}
+.cd{background:linear-gradient(165deg,#F4FAF7 0%,#DCEDE5 100%);border:1.5px solid #B5D3C7;box-shadow:0 1px 2px rgba(6,63,51,.06),0 4px 12px rgba(6,63,51,.08)}
+.cd:hover{border-color:var(--teal);box-shadow:0 3px 16px rgba(6,63,51,.16)}
+.cd:active{background:#D3E8DF}
+.cd .ic{background:linear-gradient(150deg,#0B6652,#063F33);color:#fff;box-shadow:0 0 0 3px #F4FAF7,0 0 0 4.5px var(--gold)}
+.cd b{color:#0A1F19}.cd small{color:#24413A}
+.kpi{background:linear-gradient(120deg,#063F33 0%,#085041 60%,#0B6652 100%);border:0;box-shadow:0 3px 10px rgba(6,63,51,.18)}
+.kpi>div,.kpi button{border-left:1px solid rgba(255,255,255,.18)!important}
+.kpi>div:first-child,.kpi button:first-child{border-left:0!important}
+.kpi b{color:#fff}.kpi b.al{color:#FFB9AD}.kpi span{color:#E3EFEA}
+.kpi button:hover{background:rgba(255,255,255,.08)}
+.note{background:#FFF7E3;border:1.5px solid #EBD39C;border-left:6px solid var(--amb)}
+.note.r{background:#FDEEEB;border-color:#F0C3BB;border-left-color:var(--red)}
+.note.ok{background:#E8F5EE;border-color:#B5DCC3;border-left-color:var(--grn)}
+.pinc{border:1.5px solid #B5D3C7;border-top:6px solid var(--teal);box-shadow:0 6px 22px rgba(6,63,51,.12)}
+.pinc .ic{background:linear-gradient(150deg,#0B6652,#063F33);color:#fff;box-shadow:0 0 0 3px #fff,0 0 0 4.5px var(--gold)}
+.go{background:linear-gradient(150deg,#0B6652,#063F33);box-shadow:0 2px 6px rgba(6,63,51,.2)}
+.go.out{background:var(--tint);color:var(--teal);border:1.5px solid var(--teal);box-shadow:none}
+.body h4{border-left:5px solid var(--gold);padding-left:10px;color:#063F33}
+.info,.sub,.form,.tw,.dg,.kp3,.lc,.row,.dbar,.dl{border-color:var(--line);box-shadow:0 1px 3px rgba(6,63,51,.06)}
+.sub>b,.form>b{color:#063F33}
+.sm,.dbar button,.cb button,.chips button,.seg button,.p30 button,.lk2.sm{background:var(--tint);border-color:#A9CABE;color:#063F33}
+.sm:hover,.dbar button:hover,.chips button:hover{background:#D3E8DF}
+.sm.on,.chips button.on,.p30 button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.sm.rdt{background:#FDEEEB;border-color:#E7B1AA;color:var(--red)}
+.seg{border-color:#A9CABE}
+.seg.big2 button.on,.seg button.on:not(.P):not(.L):not(.A){background:var(--teal);color:#fff}
+.dl,.dg{background:linear-gradient(165deg,#F7FBF9 0%,#E3F0EA 100%)}
+.dl:hover,.dg:hover{border-color:var(--teal)}
+.dgrp{background:#F1F7F4;border-color:var(--line)}
+.sheet th,.sheet th.nm{background:#DCEDE5;color:#0A1F19}
+.tw.cards tr{border-color:#B5D3C7;box-shadow:0 1px 3px rgba(6,63,51,.07)}
+.tw.cards td.nm{color:#063F33;border-bottom:2px solid #E8D9A6}
+.tg{background:#D7EAE2;color:#063F33}
+.mdl{border-top:6px solid var(--teal)}
+.test{background:#F3E3A6;color:#3D3000;border-bottom:0}.test b{color:#2A2000}
 </style>
 </head>
 <body>
@@ -286,11 +335,11 @@ const card=(t,big,wide,act,sp)=>{const bd=t[5]?officeBadge(t[5]):t[3];return `<b
 const wideScr=()=>innerWidth>=900,landScr=()=>innerWidth>=560&&innerWidth>innerHeight*1.15;
 function vHome(){
   return `<div class="hero"><img src="logo.webp" alt="মাদ্রাসার লোগো"><div><h1>আলী ইন্টারন্যাশনাল হাফিজিয়া মাদ্রাসা</h1><div class="dt">${dateHTML()}</div></div></div>
-  <div class="main"><div class="grid" style="--c:${wideScr()||landScr()?4:2}">${Object.keys(ROLES).map(k=>{const r=ROLES[k];return card([r.n,r.g?r.s:'',r.ic],1,0,'pin:'+k)}).join('')}</div></div>`+foot;
+  <div class="main"><div class="grid" style="--c:${wideScr()||landScr()?4:2}">${Object.keys(ROLES).map(k=>{const r=ROLES[k];return card([r.n,r.s,r.ic],1,0,'pin:'+k)}).join('')}</div></div>`+foot;
 }
 function vPin(){
   const r=ROLES[V.role],lock=store.get('lock',{})[V.role]||0,left=Math.ceil((lock-Date.now())/1000);
-  return `<div class="hd"><div class="t"><b>আলী ইন্টারন্যাশনাল হাফিজিয়া মাদ্রাসা</b><span>${date2()}</span></div></div>
+  return `<div class="hd"><img class="lg" src="logo.webp" alt=""><div class="t"><b>আলী ইন্টারন্যাশনাল হাফিজিয়া মাদ্রাসা</b><span>${date2()}</span></div></div>
   <div class="pinw"><form class="pinc" id="pf" autocomplete="off"><div class="ic">${svg(r.ic)}</div><h2>${r.n}${r.g?' · '+r.s:''}</h2>
   <div class="lb">${LIVE&&SY.setup&&V.role==='dir'?(V.np?'নতুন পিনটি আবার লিখুন':'প্রথমবার: প্রশাসনের নতুন ৪ অঙ্কের পিন ঠিক করুন'):'আপনার পিন দিন'}</div>
   <div class="dots">${[0,1,2,3].map(i=>`<input id="p${i}" type="password" inputmode="numeric" maxlength="1" aria-label="পিনের ${bn(i+1)} নম্বর অঙ্ক" ${left>0?'disabled':''}>`).join('')}</div>
@@ -298,7 +347,7 @@ function vPin(){
   <button class="go" type="submit" ${left>0?'disabled':''}>ঢুকুন</button>
   <button class="lk" type="button" data-act="home">‹ প্রথম পাতায় ফিরুন</button>${LIVE?'':`<div class="tp">পরীক্ষার পিন: ${bn(r.pin)}${r.g?` · বদলি ক্লাস ${bn((DB.pins||{}).sub||SUBPIN)}`:''}</div>`}</form></div>`+foot;
 }
-const head=t=>`<div class="hd"><div class="t"><b>${t}</b><span>${date2()}</span></div><button class="bk" data-act="logout">‹ ফিরুন</button></div>`;
+const head=t=>`<div class="hd"><img class="lg" src="logo.webp" alt=""><div class="t"><b>${t}</b><span>${date2()}</span></div><button class="bk" data-act="logout">‹ ফিরুন</button></div>`;
 function vDash(){
   const r=ROLES[ses.role],T=TILES[r.g?'g':ses.role];let top='';
   if(ses.role==='dir')top=dirKpi();else if(0)top=`<div class="kpi"><div><b class="${DB.urgent.filter(u=>u.open).length?'al':''}">${bn(DB.urgent.filter(u=>u.open).length)}</b><span>জরুরি বিষয়</span></div><div><b class="${pending().length?'al':''}">${bn(pending().length)}</b><span>অসম্পন্ন কাজ</span></div><div><b>${bn(DB.teach.filter(t=>((DB.ta[today()]||{})[t.id]||{}).st==='P').length)}/${bn(DB.teach.length)}</b><span>উস্তাদ উপস্থিত</span></div><div><b>${tkn(moneyToday())}৳</b><span>আজকের অর্থপ্রাপ্তি</span></div></div>`;
@@ -484,10 +533,10 @@ const moneyToday=()=>DB.money.filter(m=>m.d===today()).reduce((a,m)=>a+Number(m.
 
 /* ---------- সাধারণ অংশ ---------- */
 const OT={tatt:'উস্তাদগণের হাজিরা',sheet:'দৈনিক পাঠ মূল্যায়ন',xt:'বাড়তি পাঠ সময়',rep:'দৈনিক প্রতিবেদন',leave:'ছুটি ও দরখাস্ত',money:'অর্থপ্রাপ্তি',pend:'বাকি কাজ'};
-const ihead=t=>`<div class="hd"><div class="t"><b>${t}</b><span>${date2()}</span></div><button class="bk" data-act="back">‹ ফিরুন</button></div>`;
+const ihead=t=>`<div class="hd"><img class="lg" src="logo.webp" alt=""><div class="t"><b>${t}</b><span>${date2()}</span></div><button class="bk" data-act="back">‹ ফিরুন</button></div>`;
 function dayBar(){const k=V.k,lo=minDay(),T=today();
   return `<div class="dbar"><button data-act="day:-1" ${k<=lo?'disabled':''}>‹ আগের দিন</button><b>${dBnW(k)}${k===T?' · আজ':''}</b><button data-act="day:1" ${k>=T?'disabled':''}>পরের দিন ›</button></div>${k<T?`<div class="info">পেছনের দিনের কাজ পূরণ করছেন। পূরণ করলে "দেরিতে পূরণ" হিসেবে প্রশাসনের কাছে দেখাবে। ৭ দিনের আগের কাজে প্রশাসনের অনুমতি লাগবে।</div>`:''}${isFri(k)?'<div class="info">শুক্রবার সাপ্তাহিক ছুটি।</div>':isHol(k)?'<div class="info">এই দিন মাদ্রাসা ছুটি।</div>':''}`}
-const wrap=(t,body)=>ihead(t)+`<div class="body">${body}</div>`;
+const wrap=(t,body)=>ihead(t)+`<div class="body">${body}</div>`+foot;
 const offNote=k=>{if(isWork(k))return '';const h=(DB.hol||[]).find(x=>k>=x.from&&k<=x.to);return `<div class="note ok"><b>${isFri(k)?'শুক্রবার, সাপ্তাহিক ছুটি':'ছুটির দিন'}${h&&!isFri(k)?' · '+esc(h.n):''}</b><br>এই দিনে ক্লাস নেই, তাই এখানে পূরণ করার কিছু নেই।</div>`};
 let modal='';
 function showModal(h){modal=h;render()}
