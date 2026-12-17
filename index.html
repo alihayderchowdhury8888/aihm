@@ -264,6 +264,10 @@ body{background:var(--bg)}
 .row,.lc{border-left-color:#7AAAAA}
 .mdl{border-top:6px solid var(--teal)}
 .test{background:#F3E3A6;color:#3D3000;border-bottom:0}.test b{color:#2A2000}
+.hm .hint{flex:none;margin:0;text-align:center;font-size:17px;font-weight:600;color:#111;line-height:1.3}
+.hm:has(.hm4){justify-content:center}
+.hm .grid.hm4{flex:0 1 300px;max-height:300px}
+.hm:has(.hm4) .hint{font-size:19px}
 </style>
 </head>
 <body>
@@ -320,7 +324,7 @@ const date2=()=>{const [a,b]=dates();return b?a+' · '+b:a};
 const dateHTML=()=>{const [a,b]=dates();return `<span>${a}</span>${b?`<i>·</i><span>${b}</span>`:''}`};
 const ROLES={
   dir:{n:'প্রশাসন',s:'পরিচালনা ও তত্ত্বাবধান',ic:'shield',pin:'1111'},
-  office:{n:'দাপ্তরিক কার্যক্রম',s:'অফিসের সব কাজ',ic:'office',pin:'2222'},
+  office:{n:'দাপ্তরিক কার্যক্রম',s:'অফিস ব্যবস্থাপনা',ic:'office',pin:'2222'},
   gk:{n:'গ্রুপ ক',s:'হিফয বিভাগ',ic:'book',pin:'3333',g:'ক'},
   gkh:{n:'গ্রুপ খ',s:'হিফয বিভাগ',ic:'book',pin:'4444',g:'খ'}
 };
@@ -334,12 +338,12 @@ const TILES={
 let V={p:'home'},ses=null;
 const app=document.getElementById('app'),toastEl=document.getElementById('toast');
 let tt;function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),2200)}
-const foot={toString(){return `<div class="ft">${LIVE&&ses?`<span id="sync">${syncTxt()}</span>`:'প্রতিষ্ঠিত ২০২২ · কায়স্থগ্রাম, হেতিমগঞ্জ, গোলাপগঞ্জ, সিলেট'}</div>`}};
+const foot={toString(){return `<div class="ft">${LIVE&&ses?`<span id="sync">${syncTxt()}</span>`:'স্থাপিত ২০২২ · কায়স্থগ্রাম, হেতিমগঞ্জ, গোলাপগঞ্জ, সিলেট'}</div>`}};
 const card=(t,big,wide,act,sp)=>{const bd=t[5]?officeBadge(t[5]):t[3];return `<button class="cd${big?' big':''}${wide?' wide':''}"${typeof sp==='string'?` style="grid-column:${sp}"`:sp>1?` style="grid-column:span ${sp}"`:''} data-act="${t[5]?'open:'+t[5]:act||'soon'}"><span class="ic">${svg(t[2])}</span><span><b>${t[0]}</b>${t[1]?`<small>${t[1]}</small>`:''}${bd?`<span class="bd">${bn(bd)}টি বাকি</span>`:''}</span></button>`};
 const wideScr=()=>innerWidth>=900,landScr=()=>innerWidth>=560&&innerWidth>innerHeight*1.15;
 function vHome(){
   return `<div class="hero"><img src="logo.webp" alt="মাদ্রাসার লোগো"><div><h1>আলী ইন্টারন্যাশনাল হাফিজিয়া মাদ্রাসা</h1><div class="dt">${dateHTML()}</div></div></div>
-  <div class="main"><div class="grid" style="--c:${wideScr()||landScr()?4:2}">${Object.keys(ROLES).map(k=>{const r=ROLES[k];return card([r.n,r.s,r.ic],1,0,'pin:'+k)}).join('')}</div></div>`+foot;
+  <div class="main hm"><p class="hint">প্রবেশ করতে আপনার বিভাগ বেছে নিন</p><div class="grid${wideScr()||landScr()?' hm4':''}" style="--c:${wideScr()||landScr()?4:2}">${Object.keys(ROLES).map(k=>{const r=ROLES[k];return card([r.n,r.s,r.ic],1,0,'pin:'+k)}).join('')}</div></div>`+foot;
 }
 function vPin(){
   const r=ROLES[V.role],lock=store.get('lock',{})[V.role]||0,left=Math.ceil((lock-Date.now())/1000);
