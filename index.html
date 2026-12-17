@@ -223,7 +223,7 @@ body{background:var(--bg)}
 .hero img{width:78px;height:78px;object-fit:contain;background:#fff;border-radius:50%;padding:6px;box-shadow:0 0 0 3px var(--gold),0 4px 12px rgba(0,0,0,.25);margin-bottom:10px}
 .hero h1{color:#fff;letter-spacing:.2px}
 .hero .dt{color:#F3E3A6}.hero .dt i{color:var(--gold2)}
-.ft{background:#0A3234;color:#E2EEEE;border-top:3px solid var(--gold);padding:6px 12px 7px;font-size:14.5px}
+.ft{background:linear-gradient(100deg,#0A3234 0%,#0F4446 60%,#175A5B 100%);color:#E2EEEE;border-top:3px solid var(--gold);padding:6px 12px 7px;font-size:14.5px}
 .ft #sync{color:#F3E3A6}
 .cd{background:linear-gradient(165deg,#EEF6F6 0%,#D2E5E5 100%);border:1.5px solid #A6C6C6;box-shadow:0 1px 2px rgba(10,50,52,.06),0 4px 12px rgba(10,50,52,.08)}
 .cd:hover{border-color:var(--teal);box-shadow:0 3px 16px rgba(10,50,52,.16)}
@@ -2318,10 +2318,11 @@ function demoAct(a){switch(a){
   return false}
 
 const VIEWS={home:vHome,pin:vPin,dash:vDash,o:vOff};
+function fitDt(){app.querySelectorAll('.hero .dt').forEach(d=>{d.style.fontSize='';d.style.whiteSpace='nowrap';let f=parseFloat(getComputedStyle(d).fontSize);while(d.scrollWidth>d.clientWidth+1&&f>11){f-=.5;d.style.fontSize=f+'px'}})}
 function fit(){const g=app.querySelector('.grid');if(!g)return;
   const over=()=>[...g.children].some(c=>{const r=c.getBoundingClientRect();return [...c.children].some(e=>{const q=e.getBoundingClientRect();return q.top<r.top+4||q.bottom>r.bottom-4||q.right>r.right-4})});
   for(const st of g.classList.contains('stk')?['dense','tiny','mini']:['flat','dense','tiny','mini']){if(!over())break;g.classList.add(st)}}
-function render(){app.innerHTML=(DEMO?'<div class="test"><b>নমুনা কপি</b> · উপস্থাপনার জন্য, আসল তথ্য নয়</div>':'')+(VIEWS[V.p]||vHome)();fit();cardT();if(V.p==='pin'){const f=document.getElementById('p0');f&&!f.disabled&&f.focus()}}
+function render(){app.innerHTML=(DEMO?'<div class="test"><b>নমুনা কপি</b> · উপস্থাপনার জন্য, আসল তথ্য নয়</div>':'')+(VIEWS[V.p]||vHome)();fitDt();fit();cardT();if(V.p==='pin'){const f=document.getElementById('p0');f&&!f.disabled&&f.focus()}}
 function cardT(){if(innerWidth>600)return;app.querySelectorAll('.tw').forEach(w=>{const t=w.querySelector('table');if(!t||w.closest('.dprev')||!t.tHead||!t.tBodies[0])return;const hr=t.tHead.rows;if(hr.length!==1)return;const H=[...hr[0].cells];if(H.some(c=>c.colSpan>1)||!H[0].textContent.trim()||t.classList.contains('dsum'))return;if(w.scrollWidth<=w.clientWidth+4)return;const L=H.map(c=>c.textContent.trim());[...t.tBodies[0].rows].forEach(r=>{let i=0;[...r.cells].forEach(c=>{c.dataset.l=c.colSpan>1?'':(L[i]||'');i+=c.colSpan})});w.classList.add('cards')})}
 function tryPin(){
   const v=en([0,1,2,3].map(i=>document.getElementById('p'+i).value).join('')),e=document.getElementById('perr');
