@@ -316,7 +316,15 @@ body{background:var(--bg)}
 .trow .ted{display:flex;flex-direction:column;gap:8px;background:#F1F7F7;border-radius:10px;padding:10px}.trow .ted>div:not(.tb){display:flex;flex-wrap:wrap;align-items:center;gap:6px}.trow .ted b{flex:1 0 100%;font-size:16px}
 .dbar+.sbx,.info+.sbx{margin-top:10px}.sbx+.note{margin-bottom:0}
 .tinfo{font-size:15.5px;line-height:1.4;color:#111;margin:10px 2px}.rdb{margin-top:14px}
-@media (min-width:900px){.trow{grid-template-columns:minmax(0,1.1fr) 330px minmax(0,1fr) 270px;align-items:center;gap:8px 16px}.trow .ti{flex-direction:column}.trow .ted{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;gap:10px 26px;align-items:center}.trow .ted .tb{grid-template-columns:repeat(2,130px)}.trow .tb{grid-column:4}.trow .ted .tb{grid-column:auto}.trow .ted b{flex:0 0 auto}}
+@media (min-width:900px){.trow{grid-template-columns:minmax(0,1fr) 300px 320px 170px;align-items:center;gap:8px 16px}.trow .ti{flex-direction:column}.trow .ted{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;gap:10px 26px;align-items:center}.trow .ted .tb{grid-template-columns:repeat(2,130px)}.trow .tb{grid-column:4}.trow .ted .tb{grid-column:auto}.trow .ted b{flex:0 0 auto}}
+.rq{display:inline-grid;place-items:center;width:30px;height:30px;margin-left:10px;border-radius:50%;background:#fff;border:2px solid var(--gold);color:#0A3234;font-size:18px;font-weight:800;line-height:1;vertical-align:middle;padding:0;cursor:pointer}
+.mdl.rul{max-width:560px;max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px)}.rus{overflow-y:auto;min-height:0;overscroll-behavior:contain}
+.rus h5{margin:12px 0 4px;font-size:17px;color:#0A3234}.rus h5:first-child{margin-top:0}.rus ul{margin:0;padding-left:20px}.rus li{font-size:16px;line-height:1.5;color:#111;margin:3px 0}
+.rad{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mdl .rad label{display:block}.rad input{position:absolute;opacity:0}.rad span{display:block;text-align:center;padding:10px 6px;border-radius:10px;border:1.5px solid #A3C3C3;background:var(--tint);font-weight:700;color:#0A3234;cursor:pointer}.rad input:checked+span{background:var(--teal);border-color:var(--teal);color:#fff}.rad input:focus-visible+span{outline:3px solid var(--gold)}
+.mdl .yl{font-size:15.5px;color:#111;background:#F1F7F7;border-radius:10px;padding:8px 10px}
+.trow .tgm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.trow .tgm>div{background:#F4F8F8;border:1px solid #D5E4E4;border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}
+.trow .tgm span{font-size:15px;color:#243F40}.trow .tgm b{font-size:18px;color:#111;line-height:1.25}.trow .tgm i{font-style:normal;font-size:15px;font-weight:700}.trow .tgm .lt{color:#8A4B00}.trow .tgm .ot{color:#1E7A46}.trow .tgm .sm{margin-top:3px;padding:9px 4px;font-size:16px}
+.trow .ti.lv{flex-direction:column;background:#EEF4FC;border-radius:10px;padding:8px 10px}.trow .ti.lv b{font-size:16.5px;color:#1D4E89}
 </style>
 </head>
 <body>
@@ -406,7 +414,7 @@ function vPin(){
   <button class="go" type="submit" ${left>0?'disabled':''}>ঢুকুন</button>
   <button class="lk" type="button" data-act="home">‹ প্রথম পাতায় ফিরুন</button>${LIVE?'':`<div class="tp">পরীক্ষার পিন: ${bn(r.pin)}${r.g?` · বদলি ক্লাস ${bn((DB.pins||{}).sub||SUBPIN)}`:''}</div>`}</form></div>`+foot;
 }
-const head=t=>`<div class="hd"><div class="t"><b>${t}</b><span>${date2()}</span></div>${ses&&ses.role==='dir'?`<button class="ib" data-act="open:dpin" aria-label="সেটিংস" title="সেটিংস">${svg('cog')}</button>`:''}<button class="ib" data-act="logout" aria-label="প্রস্থান" title="প্রস্থান">${svg('door')}</button></div>`;
+const head=t=>`<div class="hd"><div class="t"><b>${t}${ses&&ses.role==='office'?ruleBtn('dash'):''}</b><span>${date2()}</span></div>${ses&&ses.role==='dir'?`<button class="ib" data-act="open:dpin" aria-label="সেটিংস" title="সেটিংস">${svg('cog')}</button>`:''}<button class="ib" data-act="logout" aria-label="প্রস্থান" title="প্রস্থান">${svg('door')}</button></div>`;
 function vDash(){
   const r=ROLES[ses.role];let T=TILES[r.g?'g':ses.role],top='';
   if(ses.role==='dir')top=dirKpi();else if(0)top=`<div class="kpi"><div><b class="${DB.urgent.filter(u=>u.open).length?'al':''}">${bn(DB.urgent.filter(u=>u.open).length)}</b><span>জরুরি বিষয়</span></div><div><b class="${pending().length?'al':''}">${bn(pending().length)}</b><span>অসম্পন্ন কাজ</span></div><div><b>${bn(DB.teach.filter(t=>((DB.ta[today()]||{})[t.id]||{}).st==='P').length)}/${bn(DB.teach.length)}</b><span>উস্তাদ উপস্থিত</span></div><div><b>${tkn(moneyToday())}৳</b><span>আজকের অর্থপ্রাপ্তি</span></div></div>`;
@@ -594,7 +602,12 @@ const moneyToday=()=>DB.money.filter(m=>m.d===today()).reduce((a,m)=>a+Number(m.
 
 /* ---------- সাধারণ অংশ ---------- */
 const OT={tatt:'উস্তাদগণের হাজিরা',sheet:'দৈনিক পাঠ মূল্যায়ন',xt:'অতিরিক্ত পাঠদান',rep:'দৈনিক প্রতিবেদন',leave:'ছুটি ও দরখাস্ত',money:'অর্থপ্রাপ্তি',pend:'বাকি কাজ'};
-const ihead=t=>`<div class="hd"><button class="ib bkl" data-act="back" aria-label="পেছনে" title="পেছনে"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H6M12 5l-7 7 7 7"/></svg></button><div class="t"><b>${t}</b></div><button class="ib" data-act="logout" aria-label="প্রস্থান" title="প্রস্থান">${svg('door')}</button></div>`;
+/* পাতার নামের পাশে গোল "?" চিহ্ন: চাপলে সেই পাতার নিয়ম খোলে */
+const RULES={dash:()=>['দাপ্তরিক কার্যক্রম',[['প্রতিদিন কী করবেন',['প্রথমে উপরের "আজকের ও বাকি কাজ" ঘরটি দেখুন। কোন কাজ বাকি, সেখানে লেখা থাকে।','তালিকার কোনো কাজে চাপলে সরাসরি সেই পাতা খোলে। কাজ শেষ হলে তালিকা থেকে সরে যায়।']],['ঘরের রং',['হলুদ: আজকের কাজ বাকি আছে।','লাল: আগের দিনের কাজ বাকি আছে।','সবুজ: সব কাজ সম্পন্ন।']],['আগের দিনের কাজ',['৭ দিন পর্যন্ত আগের কাজ পূরণ করা যায়। তার আগের কাজে প্রশাসনের অনুমতি লাগবে।','দেরিতে পূরণ করলে প্রশাসন তা দেখতে পান।']]]],
+ tatt:()=>{const R=DB.rt,g=tMin(R.s)+5,hm=m=>pad2(Math.floor(m/60))+':'+pad2(m%60);return ['উস্তাদগণের হাজিরা',[['কোনটা চাপলে কী হয়',['উপস্থিত: উস্তাদ আসার সাথে সাথে চাপুন। তখনকার সময় আগমন হিসেবে বসে।','প্রস্থান দিন: উস্তাদ যাওয়ার সময় চাপুন। তখনকার সময় প্রস্থান হিসেবে বসে।','সময় বদলান: ভুল হলে বা পরে হাজিরা তুললে আসল সময় বসান।','ছুটি: ধরন, কত দিন ও কারণ লিখুন। ছুটির বাকি দিনগুলোতে নিজে "ছুটি" বসে।','ছুটির মাঝে উস্তাদ ফিরে এলে সেদিন "উপস্থিত" চাপুন; পরের দিনের ছুটি নিজে উঠে যায়।']],['দেরি ও আগাম প্রস্থান',[`ক্লাস শুরু ${tBn(R.s)}। ${tBn(hm(g))} পর্যন্ত এলে সময়মতো।`,`এর পরে এলে দেরি। মিনিট গোনা হয় ${tBn(R.s)} থেকে।`,`${tBn(R.e)}-এর আগে গেলে আগাম প্রস্থান।`]],['তথ্য কোথায় যায়',['প্রশাসনের "উপস্থিত উস্তাদ" ও নূরানী বিভাগের দৈনিক রিপোর্টে, সেদিনই।','উস্তাদগণের মাসিক ও বার্ষিক মূল্যায়নে।','কারও হাজিরা না নিলে "আজকের ও বাকি কাজ"-এ ওঠে।']],['মাসিক মূল্যায়ন (উপস্থিতির ৩০ নম্বর)',['দেরি বা আগাম প্রস্থান হলে সেদিনের অর্ধেক নম্বর কাটে।','ছুটি বা অনুপস্থিত থাকলে সেদিনের পুরো নম্বর কাটে।']]]]}};
+const ruleBtn=k=>RULES[k]?`<button class="rq" data-act="rule" aria-label="নিয়ম দেখুন" title="নিয়ম দেখুন">?</button>`:'';
+function ruleBox(k){const [t,S]=RULES[k]();return `<div class="mdl rul"><h3>নিয়ম · ${t}</h3><div class="rus">${S.map(([h,L])=>`<h5>${h}</h5><ul>${L.map(x=>`<li>${x}</li>`).join('')}</ul>`).join('')}</div><button class="go" data-act="mclose">বন্ধ করুন</button></div>`}
+const ihead=t=>`<div class="hd"><button class="ib bkl" data-act="back" aria-label="পেছনে" title="পেছনে"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H6M12 5l-7 7 7 7"/></svg></button><div class="t"><b>${t}${V.p==='o'?ruleBtn(V.k2):''}</b></div><button class="ib" data-act="logout" aria-label="প্রস্থান" title="প্রস্থান">${svg('door')}</button></div>`;
 function dayBar(){const k=V.k,lo=minDay(),T=today();
   return `<div class="dbar"><button data-act="day:-1" ${k<=lo?'disabled':''}>‹ আগের দিন</button><b>${dBnW(k)}${k===T?' · আজ':''}</b><button data-act="day:1" ${k>=T?'disabled':''}>পরের দিন ›</button></div>${k<T?`<div class="info">পেছনের দিনের কাজ পূরণ করছেন। পূরণ করলে "দেরিতে পূরণ" হিসেবে প্রশাসনের কাছে দেখাবে। ৭ দিনের আগের কাজে প্রশাসনের অনুমতি লাগবে।</div>`:''}`}
 const wrap=(t,body)=>ihead(t)+`<div class="body">${body}</div>`+foot;
@@ -616,15 +629,32 @@ function vTatt(){const k=V.k,ta=DB.ta[k]||{},R=DB.rt;
   const rows=DB.teach.map(t=>{const a=ta[t.id]||{},here=a.st==='P',ed=here&&V.te===t.id;const late=here&&a.in&&tMin(a.in)>tMin(R.s)+5?tMin(a.in)-tMin(R.s):0;
     const early=here&&a.out&&tMin(a.out)<tMin(R.e)?tMin(R.e)-tMin(a.out):0;
     const cl=!a.st?'':a.st==='L'?'bl':a.st==='A'?'rd':(late||early)?'am':'gr';
-    const info=!a.st?'<span class="mut2">হাজিরা নেওয়া হয়নি</span>':here?`<span>আগমন ${a.in?tBn(a.in):'—'}${late?` · <i class="lt">দেরি ${bn(late)} মিনিট</i>`:''}</span>${a.out?`<span>প্রস্থান ${tBn(a.out)}${early?` · <i class="lt">${bn(early)} মিনিট আগে</i>`:''}</span>`:''}`:'';
+    const info=!a.st?'<div class="ti"><span class="mut2">হাজিরা নেওয়া হয়নি</span></div>':here?`<div class="tgm"><div><span>আগমন</span><b>${a.in?tBn(a.in):'—'}</b>${a.in?(late?`<i class="lt">দেরি ${bn(late)} মিনিট</i>`:'<i class="ot">সময়মতো</i>'):''}</div>
+      <div><span>প্রস্থান</span>${a.out?`<b>${tBn(a.out)}</b>${early?`<i class="lt">${bn(early)} মিনিট আগে</i>`:'<i class="ot">সময়মতো</i>'}`:`<button class="sm on" data-act="tago:${t.id}">প্রস্থান দিন</button>`}</div></div>`
+      :a.st==='L'?`<div class="ti lv"><b>${a.lt==='s'?'অসুস্থতার ছুটি':'নৈমিত্তিক ছুটি'}${a.ld?` · ${bn(a.ld)} দিন`:''}</b>${a.ld>1?`<span>${dBn(a.lf)} থেকে ${dBn(addD(a.lf,a.ld-1))}</span>`:''}<span>${a.why?'কারণ: '+esc(a.why):'কারণ লেখা হয়নি'}</span></div>`:'';
     const act=here?(ed?`<div class="ted"><div><b>আগমন</b>${tSel('tain:'+t.id,a.in)}<button class="sm" data-act="taon:${t.id}">সময়মতো</button></div><div><b>প্রস্থান</b>${tSel('taout:'+t.id,a.out)}<button class="sm" data-act="taoff:${t.id}">সময়মতো</button></div><div class="tb"><button class="sm on" data-act="te:">ঠিক আছে</button>${a.out?`<button class="sm rdt" data-act="taclr:${t.id}">প্রস্থান মুছুন</button>`:''}</div></div>`
-      :`<div class="tb">${a.out?'':`<button class="sm on" data-act="tago:${t.id}">প্রস্থান দিন</button>`}<button class="sm" data-act="te:${t.id}">সময় বদলান</button></div>`)
-      :a.st==='L'?`<div class="tb"><button class="sm ${a.lt!=='s'?'on':''}" data-act="talt:${t.id}:o">নৈমিত্তিক</button><button class="sm ${a.lt==='s'?'on':''}" data-act="talt:${t.id}:s">অসুস্থতা</button></div>`:'';
-    return `<div class="row trow ${cl}"><b class="tn">${esc(t.n)}</b><div class="seg">${[['P','উপস্থিত'],['L','ছুটি'],['A','অনুপস্থিত']].map(([v,l])=>`<button class="${a.st===v?'on '+v:''}" data-act="ta:${t.id}:${v}">${l}</button>`).join('')}</div>${info?`<div class="ti">${info}</div>`:''}${act}</div>`}).join('');
+      :`<div class="tb"><button class="sm" data-act="te:${t.id}">সময় বদলান</button></div>`)
+      :a.st==='L'?`<div class="tb"><button class="sm" data-act="tlv:${t.id}">ছুটির তথ্য বদলান</button></div>`:'';
+    return `<div class="row trow ${cl}"><b class="tn">${esc(t.n)}</b><div class="seg">${[['P','উপস্থিত'],['L','ছুটি'],['A','অনুপস্থিত']].map(([v,l])=>`<button class="${a.st===v?'on '+v:''}" data-act="${v==='L'?'tlv:'+t.id:`ta:${t.id}:${v}`}">${l}</button>`).join('')}</div>${info}${act}</div>`}).join('');
   return wrap(OT.tatt,dayBar()+sbox([[bn(DB.teach.length),'মোট উস্তাদ'],[bn(P),'উপস্থিত',un?'':'ok'],[bn(Lv),'ছুটিতে'],[bn(A),'অনুপস্থিত',A?'al':'']])
    +(un?`<div class="note r">${bn(un)} জনের হাজিরা নেওয়া বাকি</div>`:'')+`<div class="tinfo">ক্লাসের সময়: ${tBn(R.s)} থেকে ${tBn(R.e)} · ৫ মিনিট পর্যন্ত দেরি ধরা হয় না</div><div class="list">${rows}</div><div class="rdb">${rdBox(k)}</div>`)}
 function taSet(id,f,v){const k=V.k;DB.ta[k]=DB.ta[k]||{};const a=DB.ta[k][id]=DB.ta[k][id]||{};
-  if(f==='st'){a.st=v;if(v==='P'){a.in=a.in||(k===today()?nowT():DB.rt.s)}else{delete a.in;delete a.out}}else a[f]=v;markLate(k,'tatt');save()}
+  if(f==='st'){const lf=a.lf;['lt','why','lf','ld'].forEach(q=>delete a[q]);if(v==='P'&&lf)tlvClear(id,lf,addD(k,1));
+    a.st=v;if(v==='P'){a.in=a.in||(k===today()?nowT():DB.rt.s)}else{delete a.in;delete a.out}}else a[f]=v;markLate(k,'tatt');save()}
+/* উস্তাদের ছুটি: ধরন, কত দিন, কারণ; একবার লিখলে ছুটির সব কাজের দিনে নিজে বসে */
+function tlvClear(id,lf,from){Object.keys(DB.ta).forEach(k=>{const x=(DB.ta[k]||{})[id];if(x&&x.st==='L'&&x.lf===lf&&k>=from){delete DB.ta[k][id];if(!Object.keys(DB.ta[k]).length)delete DB.ta[k]}})}
+function tlvYear(id,y,skip){let c=0,s=0;Object.keys(DB.ta).forEach(k=>{if(k.slice(0,4)!==y)return;const x=(DB.ta[k]||{})[id];if(!x||x.st!=='L'||(skip&&x.lf===skip)||(skip===k))return;x.lt==='s'?s++:c++});return {c,s}}
+function tlvForm(id){const t=DB.teach.find(x=>x.id===id),a=((DB.ta[V.k]||{})[id])||{},L=a.st==='L',lf=L&&a.lf||V.k,Y=tlvYear(id,V.k.slice(0,4),lf);
+  return `<div class="mdl"><h3>${esc(t.n)} · ছুটি</h3><div class="rad"><label><input type="radio" name="tlt" value="o" ${L&&a.lt==='s'?'':'checked'}><span>নৈমিত্তিক</span></label><label><input type="radio" name="tlt" value="s" ${L&&a.lt==='s'?'checked':''}><span>অসুস্থতা</span></label></div>
+  <label>কত দিন (${dBn(lf)} থেকে)<input type="text" id="tld" inputmode="numeric" value="${bn(L&&a.ld||1)}"></label>
+  <label>ছুটির কারণ<input type="text" id="tlw" value="${esc(L&&a.why||'')}" placeholder="যেমন: বাড়িতে জরুরি কাজ"></label>
+  <p class="yl">এ বছর আগে নিয়েছেন: নৈমিত্তিক ${bn(Y.c)} দিন (বছরে ১০) · অসুস্থতা ${bn(Y.s)} দিন (বছরে ১৪)</p><div class="err" id="tle"></div>
+  <div class="mb"><button class="go" data-act="tlvok:${id}">ছুটি লিখুন</button><button class="lk" data-act="mclose">বাতিল</button></div></div>`}
+function tlvOk(id){const d=parseInt(en(document.getElementById('tld').value),10),w=document.getElementById('tlw').value.trim(),lt=(document.querySelector('[name=tlt]:checked')||{}).value||'o',e=document.getElementById('tle');
+  if(!(d>=1&&d<=60)){e.textContent='কত দিনের ছুটি, লিখুন';return}if(!w){e.textContent='ছুটির কারণ লিখুন';return}
+  const a=((DB.ta[V.k]||{})[id])||{},lf=a.st==='L'&&a.lf||V.k;if(a.st==='L'&&a.lf)tlvClear(id,a.lf,a.lf);
+  for(let i=0;i<d;i++){const k=addD(lf,i);if(!isWork(k)&&k!==V.k)continue;const x=((DB.ta[k]||{})[id])||{};if(k>V.k&&x.st==='P')continue;DB.ta[k]=DB.ta[k]||{};DB.ta[k][id]={st:'L',lt,why:w,lf,ld:d}}
+  markLate(V.k,'tatt');save();modal='';render();toast('ছুটি লেখা হয়েছে')}
 
 /* ২. দৈনিক পাঠ মূল্যায়ন */
 function vSheet(){const k=V.k,c=V.c||DB.classes[0].id,L=stOf(c),x=sheet(k,c)||{att:{},m:{},early:{}};
@@ -747,6 +777,9 @@ function offAct(a){const p=a.split(':');
   case 'day':{const n=addD(V.k,+p[1]);if(n>=minDay()&&n<=today())V.k=n;render();return true}
   case 'ta':taSet(p[1],'st',p[2]);render();return true;
   case 'talt':taSet(p[1],'lt',p[2]);render();return true;
+  case 'tlv':showModal(tlvForm(p[1]));return true;
+  case 'tlvok':tlvOk(p[1]);return true;
+  case 'rule':showModal(ruleBox(V.p==='dash'?'dash':V.k2));return true;
   case 'te':V.te=p[1]||null;render();return true;
   case 'tago':taSet(p[1],'out',V.k===today()?nowT():DB.rt.e);render();toast('প্রস্থান লেখা হয়েছে');return true;
   case 'taclr':taSet(p[1],'out','');render();return true;
@@ -1541,7 +1574,7 @@ function vKU(){const L=urgentList(),A=(DB.alerts||[]).filter(a=>a.d>=addD(today(
 function vKP(){const L=dirPendList();return wrap('উস্তাদ ও অফিসের বাকি কাজ',`<div class="list">${L.map(x=>`<div class="row ${x.k<today()?'rd':'am'}"><div class="rn"><b>${esc(x.t)}</b><span>${x.w} · ${x.k===today()?'আজ':dBnW(x.k)}</span></div></div>`).join('')||'<div class="empty">কোনো কাজ বাকি নেই</div>'}</div>`)}
 function vKT(){const T=today(),ta=DB.ta[T]||{};
   return wrap('উপস্থিত উস্তাদ',`${offNote(T,1)}<h4>নূরানী বিভাগ</h4><div class="list">${DB.teach.map(t=>{const a=ta[t.id]||{};const late=a.st==='P'&&a.in&&tMin(a.in)>tMin(DB.rt.s)+5?tMin(a.in)-tMin(DB.rt.s):0;
-    return `<div class="row ${!a.st?'':a.st==='P'?(late?'am':'gr'):a.st==='L'?'bl':'rd'}"><div class="rn"><b>${esc(t.n)}</b><span>${!a.st?'হাজিরা নেওয়া হয়নি':a.st==='P'?`উপস্থিত · ${tBn(a.in)}${late?` · দেরি ${bn(late)} মিনিট`:''}${a.out?' · প্রস্থান '+tBn(a.out):''}`:a.st==='L'?'ছুটি':'অনুপস্থিত'}</span></div></div>`}).join('')}</div>
+    return `<div class="row ${!a.st?'':a.st==='P'?(late?'am':'gr'):a.st==='L'?'bl':'rd'}"><div class="rn"><b>${esc(t.n)}</b><span>${!a.st?'হাজিরা নেওয়া হয়নি':a.st==='P'?`উপস্থিত · ${tBn(a.in)}${late?` · দেরি ${bn(late)} মিনিট`:''}${a.out?' · প্রস্থান '+tBn(a.out):''}`:a.st==='L'?`${a.lt==='s'?'অসুস্থতার ছুটি':'নৈমিত্তিক ছুটি'}${a.ld?` · ${bn(a.ld)} দিন`:''}${a.why?' · কারণ: '+esc(a.why):''}`:'অনুপস্থিত'}</span></div></div>`}).join('')}</div>
    <h4>হিফয বিভাগ</h4><div class="list">${DB.hteach.map(t=>{const a=((DB.hta||{})[T]||{})[t.id]||{},f=v=>v===1?'উপস্থিত':v===0?'অনুপস্থিত':'হাজিরা হয়নি',ok=hTP(a,T);return `<div class="row ${a.z===0||a.n===0?'rd':ok?'gr':''}"><div class="rn"><b>${esc(t.n)}</b><span>গ্রুপ ${t.g} · জোহর: ${f(a.z!==undefined?a.z:a.in?1:undefined)}${a.in?' ('+tBn(a.in)+')':''} · রাত: ${f(a.n)}</span></div></div>`}).join('')}</div>
    `)}
 function vKM(){const L=DB.money.filter(m=>m.d===today());return wrap('আজকের জমা',`<div class="okbar">মোট ${tkn(moneyToday())} টাকা</div><div class="list">${L.map(m=>{const s=m.sid&&sid(m.sid);return `<div class="row"><div class="rn"><b>${tkn(m.a)} টাকা · ${m.t}</b><span>${s?esc(s.n)+' · '+cls(s.c).n+' শ্রেণি':esc(m.who)}${m.r?' · রসিদ '+esc(m.r):''}</span></div></div>`}).join('')||'<div class="empty">আজ কোনো জমা নেই</div>'}</div><div class="info">টাকার হিসাব অফিস লেখে, "অর্থপ্রাপ্তি" ঘরে।</div>`)}
@@ -2478,7 +2511,7 @@ function demoAct(a){switch(a){
   case 'demo2':if(LIVE)return true;modal='';dlog('নমুনা তথ্য বসানো শুরু');try{demoFill();persistNow();dlog('নমুনা তথ্য বসানো হলো · নূরানী '+DB.st.length+' · হিফয '+DB.hst.length);if(LIVE){clearTimeout(SY.tm);sync()}}catch(e){dlog('নমুনা তথ্যে সমস্যা: '+e.message);showModal(`<div class="mdl"><h3>নমুনা তথ্য বসানো যায়নি</h3><p>${esc(String(e.message))}</p><div class="mb"><button class="go" data-act="mclose">ঠিক আছে</button></div></div>`)}return true}
   return false}
 
-const VIEWS={home:vHome,pin:vPin,dash:vDash,o:vOff};
+const VIEWS={home:vHome,pin:vPin,dash:()=>vDash()+(modal?`<div class="mbg">${modal}</div>`:''),o:vOff};
 function fitDt(){app.querySelectorAll('.hero .dt,.hd .t span').forEach(d=>{d.style.fontSize='';d.style.whiteSpace='nowrap';let f=parseFloat(getComputedStyle(d).fontSize);while(d.scrollWidth>d.clientWidth+1&&f>11){f-=.5;d.style.fontSize=f+'px'}})}
 function fit(){const g=app.querySelector('.grid');if(!g)return;
   const over=()=>[...g.children].some(c=>{const r=c.getBoundingClientRect();return [...c.children].some(e=>{const q=e.getBoundingClientRect();return q.top<r.top+4||q.bottom>r.bottom-4||q.right>r.right-4})});
