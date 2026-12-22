@@ -308,6 +308,15 @@ body{background:var(--bg)}
 @media (max-width:640px){.sbx b{font-size:21px}.sbx span{font-size:13.5px}}
 .note.nb>span:first-child:not(.arr){flex:1;min-width:0}
 .main:has(.grid.grow){overflow-y:auto;padding:8px 10px;gap:7px}.grid.grow{gap:6px;grid-auto-rows:minmax(min-content,1fr)}.grid.grow .cd{overflow:visible;padding-top:3px;padding-bottom:3px}
+.trow{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.trow .tn{font-size:18px;line-height:1.3;color:#0A1D1E}
+.trow .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.trow .seg button{padding:10px 4px;font-size:16px}
+.trow .ti{font-size:16px;line-height:1.4;color:#111;display:flex;flex-wrap:wrap;gap:2px 16px}.trow .ti .lt{font-style:normal;font-weight:700;color:#8A4B00}
+.trow .tb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.trow .tb .sm{padding:9px 6px;font-size:16px}.trow .tb .sm:only-child{grid-column:1/-1}
+.trow .ted{display:flex;flex-direction:column;gap:8px;background:#F1F7F7;border-radius:10px;padding:10px}.trow .ted>div:not(.tb){display:flex;flex-wrap:wrap;align-items:center;gap:6px}.trow .ted b{flex:1 0 100%;font-size:16px}
+.dbar+.sbx,.info+.sbx{margin-top:10px}.sbx+.note{margin-bottom:0}
+.tinfo{font-size:15.5px;line-height:1.4;color:#111;margin:10px 2px}.rdb{margin-top:14px}
+@media (min-width:900px){.trow{grid-template-columns:minmax(0,1.1fr) 330px minmax(0,1fr) 270px;align-items:center;gap:8px 16px}.trow .ti{flex-direction:column}.trow .ted{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;gap:10px 26px;align-items:center}.trow .ted .tb{grid-template-columns:repeat(2,130px)}.trow .tb{grid-column:4}.trow .ted .tb{grid-column:auto}.trow .ted b{flex:0 0 auto}}
 </style>
 </head>
 <body>
@@ -602,16 +611,18 @@ function dSel(key,v,n){let o='';for(let i=0;i<n;i++){const k=addD(today(),-i);o+
 
 /* ১. উস্তাদগণের হাজিরা */
 function vTatt(){const k=V.k,ta=DB.ta[k]||{},R=DB.rt;
-  const rows=DB.teach.map(t=>{const a=ta[t.id]||{};const late=a.st==='P'&&a.in&&tMin(a.in)>tMin(R.s)+5?tMin(a.in)-tMin(R.s):0;
-    const early=a.st==='P'&&a.out&&tMin(a.out)<tMin(R.e)?tMin(R.e)-tMin(a.out):0;
-    const cl=!a.st?'':a.st==='L'?'bl':a.st==='A'?'rd':(late||early)?'am':'gr';
-    return `<div class="row ${cl}"><div class="rn"><b>${esc(t.n)}</b><span>${!a.st?'হাজিরা নেওয়া হয়নি':a.st==='L'?'ছুটি':a.st==='A'?'অনুপস্থিত':'উপস্থিত'}${late?` · দেরি ${bn(late)} মিনিট`:''}${early?` · আগাম প্রস্থান ${bn(early)} মিনিট`:''}</span></div>
-    <div class="ops"><div class="seg">${[['P','উপস্থিত'],['L','ছুটি'],['A','অনুপস্থিত']].map(([v,l])=>`<button class="${a.st===v?'on '+v:''}" data-act="ta:${t.id}:${v}">${l}</button>`).join('')}</div>
-    ${a.st==='L'?`<div class="tm"><span class="mut2">ছুটির ধরন:</span><button class="sm ${a.lt!=='s'?'on':''}" data-act="talt:${t.id}:o">নৈমিত্তিক</button><button class="sm ${a.lt==='s'?'on':''}" data-act="talt:${t.id}:s">অসুস্থতা</button></div>`:''}
-    ${a.st==='P'?`<div class="tm"><label>আগমন ${tSel('tain:'+t.id,a.in)}</label><button class="sm" data-act="taon:${t.id}">সময়মতো</button>
-    <label>প্রস্থান ${tSel('taout:'+t.id,a.out)}</label><button class="sm" data-act="taoff:${t.id}">সময়মতো</button></div>`:''}</div></div>`}).join('');
   if(!isWork(k))return wrap(OT.tatt,dayBar()+offNote(k));
-  return wrap(OT.tatt,dayBar()+`<div class="info">রুটিনের সময়: ${tBn(R.s)} থেকে ${tBn(R.e)} · ৫ মিনিট পর্যন্ত দেরি ধরা হয় না</div>${rdBox(k)}<div class="list">${rows}</div>`)}
+  const n=v=>DB.teach.filter(t=>(ta[t.id]||{}).st===v).length,P=n('P'),Lv=n('L'),A=n('A'),un=DB.teach.length-P-Lv-A;
+  const rows=DB.teach.map(t=>{const a=ta[t.id]||{},here=a.st==='P',ed=here&&V.te===t.id;const late=here&&a.in&&tMin(a.in)>tMin(R.s)+5?tMin(a.in)-tMin(R.s):0;
+    const early=here&&a.out&&tMin(a.out)<tMin(R.e)?tMin(R.e)-tMin(a.out):0;
+    const cl=!a.st?'':a.st==='L'?'bl':a.st==='A'?'rd':(late||early)?'am':'gr';
+    const info=!a.st?'<span class="mut2">হাজিরা নেওয়া হয়নি</span>':here?`<span>আগমন ${a.in?tBn(a.in):'—'}${late?` · <i class="lt">দেরি ${bn(late)} মিনিট</i>`:''}</span>${a.out?`<span>প্রস্থান ${tBn(a.out)}${early?` · <i class="lt">${bn(early)} মিনিট আগে</i>`:''}</span>`:''}`:'';
+    const act=here?(ed?`<div class="ted"><div><b>আগমন</b>${tSel('tain:'+t.id,a.in)}<button class="sm" data-act="taon:${t.id}">সময়মতো</button></div><div><b>প্রস্থান</b>${tSel('taout:'+t.id,a.out)}<button class="sm" data-act="taoff:${t.id}">সময়মতো</button></div><div class="tb"><button class="sm on" data-act="te:">ঠিক আছে</button>${a.out?`<button class="sm rdt" data-act="taclr:${t.id}">প্রস্থান মুছুন</button>`:''}</div></div>`
+      :`<div class="tb">${a.out?'':`<button class="sm on" data-act="tago:${t.id}">প্রস্থান দিন</button>`}<button class="sm" data-act="te:${t.id}">সময় বদলান</button></div>`)
+      :a.st==='L'?`<div class="tb"><button class="sm ${a.lt!=='s'?'on':''}" data-act="talt:${t.id}:o">নৈমিত্তিক</button><button class="sm ${a.lt==='s'?'on':''}" data-act="talt:${t.id}:s">অসুস্থতা</button></div>`:'';
+    return `<div class="row trow ${cl}"><b class="tn">${esc(t.n)}</b><div class="seg">${[['P','উপস্থিত'],['L','ছুটি'],['A','অনুপস্থিত']].map(([v,l])=>`<button class="${a.st===v?'on '+v:''}" data-act="ta:${t.id}:${v}">${l}</button>`).join('')}</div>${info?`<div class="ti">${info}</div>`:''}${act}</div>`}).join('');
+  return wrap(OT.tatt,dayBar()+sbox([[bn(DB.teach.length),'মোট উস্তাদ'],[bn(P),'উপস্থিত',un?'':'ok'],[bn(Lv),'ছুটিতে'],[bn(A),'অনুপস্থিত',A?'al':'']])
+   +(un?`<div class="note r">${bn(un)} জনের হাজিরা নেওয়া বাকি</div>`:'')+`<div class="tinfo">ক্লাসের সময়: ${tBn(R.s)} থেকে ${tBn(R.e)} · ৫ মিনিট পর্যন্ত দেরি ধরা হয় না</div><div class="list">${rows}</div><div class="rdb">${rdBox(k)}</div>`)}
 function taSet(id,f,v){const k=V.k;DB.ta[k]=DB.ta[k]||{};const a=DB.ta[k][id]=DB.ta[k][id]||{};
   if(f==='st'){a.st=v;if(v==='P'){a.in=a.in||(k===today()?nowT():DB.rt.s)}else{delete a.in;delete a.out}}else a[f]=v;markLate(k,'tatt');save()}
 
@@ -736,6 +747,9 @@ function offAct(a){const p=a.split(':');
   case 'day':{const n=addD(V.k,+p[1]);if(n>=minDay()&&n<=today())V.k=n;render();return true}
   case 'ta':taSet(p[1],'st',p[2]);render();return true;
   case 'talt':taSet(p[1],'lt',p[2]);render();return true;
+  case 'te':V.te=p[1]||null;render();return true;
+  case 'tago':taSet(p[1],'out',V.k===today()?nowT():DB.rt.e);render();toast('প্রস্থান লেখা হয়েছে');return true;
+  case 'taclr':taSet(p[1],'out','');render();return true;
   case 'taon':taSet(p[1],'in',DB.rt.s);render();return true;
   case 'taoff':taSet(p[1],'out',DB.rt.e);render();return true;
   case 'cls':V.c=p[1];render();return true;
@@ -2471,7 +2485,9 @@ function fit(){const g=app.querySelector('.grid');if(!g)return;
   for(const st of g.classList.contains('stk')?['dense','tiny','mini']:['flat','dense','tiny','mini']){if(!over())break;g.classList.add(st)}if(over())g.classList.add('grow')}
 let H0=innerHeight;
 function kbFix(){const on=V.p==='pin'&&innerWidth<560;if(on){if(!typing())H0=innerHeight;app.style.height=H0+'px';app.classList.add('kbfix')}else{app.style.height='';app.classList.remove('kbfix')}}
-function render(){kbFix();app.innerHTML=(DEMO?'<div class="test"><b>নমুনা কপি</b> · উপস্থাপনার জন্য, আসল তথ্য নয়</div>':'')+(VIEWS[V.p]||vHome)();fitDt();fit();cardT();if(V.p==='pin'){const f=document.getElementById('p0');f&&!f.disabled&&f.focus()}}
+/* তালিকার পাতায় চাপ দিলে পাতা উপরে লাফায় না: আগের জায়গা ধরে রাখে */
+let scK='';const scKey=()=>V.p==='o'&&['tatt','sheet','xt','rep','hat'].includes(V.k2)?[V.k2,V.k,V.c||'',V.slot||''].join('|'):'';
+function render(){kbFix();const k1=scKey(),b0=k1&&k1===scK?app.querySelector('.body'):null,y0=b0?b0.scrollTop:0,x0=b0?[...b0.querySelectorAll('.tw')].map(e=>e.scrollLeft):[];scK=k1;app.innerHTML=(DEMO?'<div class="test"><b>নমুনা কপি</b> · উপস্থাপনার জন্য, আসল তথ্য নয়</div>':'')+(VIEWS[V.p]||vHome)();fitDt();fit();cardT();if(b0){const b1=app.querySelector('.body');if(b1){b1.scrollTop=y0;b1.querySelectorAll('.tw').forEach((e,i)=>{if(x0[i])e.scrollLeft=x0[i]})}}if(V.p==='pin'){const f=document.getElementById('p0');f&&!f.disabled&&f.focus()}}
 function cardT(){app.querySelectorAll('.tw').forEach(w=>w.classList.toggle('sx',w.scrollWidth>w.clientWidth+4));return;/* ১৭ ডিসেম্বর ২০২৬: চওড়া সারণি মোবাইলে কার্ডে ভাঙে না, পাশে টেনে দেখা যায় (পরিচালকের সিদ্ধান্ত) */if(innerWidth>600)return;app.querySelectorAll('.tw').forEach(w=>{const t=w.querySelector('table');if(!t||w.closest('.dprev')||!t.tHead||!t.tBodies[0])return;const hr=t.tHead.rows;if(hr.length!==1)return;const H=[...hr[0].cells];if(H.some(c=>c.colSpan>1)||!H[0].textContent.trim()||t.classList.contains('dsum'))return;if(w.scrollWidth<=w.clientWidth+4)return;const L=H.map(c=>c.textContent.trim());[...t.tBodies[0].rows].forEach(r=>{let i=0;[...r.cells].forEach(c=>{c.dataset.l=c.colSpan>1?'':(L[i]||'');i+=c.colSpan})});w.classList.add('cards')})}
 function tryPin(){
   const v=en([0,1,2,3].map(i=>document.getElementById('p'+i).value).join('')),e=document.getElementById('perr');
