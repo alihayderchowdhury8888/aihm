@@ -1081,7 +1081,7 @@ function vAdmEdit(){const s=V.edit,I=(k,l,t,ph)=>`<label><span>${esc(l)}</span><
    ${I('roll','রোল',1,'নিজে বসবে')}${I('idno','আইডি নং',0,'নিজে বসবে')}
    ${sfOn().map(f=>I(f.k,f.l,f.t)).join('')}</div>
    <div class="sph">${s.ph?`<img src="${s.ph}" alt="">`:'<div class="sidp">ছবি নেই</div>'}<label class="sm phl">${s.ph?'ছবি বদলান':'ছবি দিন'}<input type="file" accept="image/*" data-ph="n" hidden></label>${s.ph?'<button class="sm rdt" data-act="phdel:n">ছবি বাদ দিন</button>':''}</div>
-   ${s.id?'':`<h4>কাগজ জমা</h4>${ckG(s,k=>'edk:'+k)}<h4>কাগজ প্রিন্ট</h4>${prG(k=>'edp:'+k)}`}
+   ${s.id?'':`<h4>কাগজ জমা</h4>${ckG(s,k=>'edk:'+k)}`}
    <div class="sbar"><div class="err" id="see"></div><button class="go" data-act="adsave">${s.id?'সংরক্ষণ করুন':'ভর্তি করুন'}</button></div>`)}
 const ASET={cl:['শ্রেণি','layers','এখানে শ্রেণির নাম বদলানো, নতুন শ্রেণি যোগ করা বা বাদ দেওয়া যায়।','নতুন শ্রেণির নাম'],f:['যে তথ্য লেখা হবে','pen','ভর্তির সময় যে তথ্যগুলো লিখতে হয়: পিতা, মাতা, গ্রাম, মোবাইল।','নতুন তথ্যের নাম, যেমন: পিতার পেশা'],d:['যে কাগজ জমা হবে','folder','অভিভাবকের কাছ থেকে যে কাগজগুলো হাতে নিতে হয়। এগুলো লিখতে হয় না, পেলে শুধু টিক দিতে হয়।','নতুন কাগজের নাম, যেমন: টিকার কার্ড'],x:['বাদ দেওয়া শিক্ষার্থী','door']};
 function vAdmSet(){const k=V.sset,A=ASET[k];
@@ -1221,7 +1221,6 @@ function offAct2(a){const p=a.split(':');
   case 'sdk':{const x=sidA(p[1]);x.doc=Object.assign({},x.doc);if(x.doc[p[2]])delete x.doc[p[2]];else x.doc[p[2]]=1;save();render();return true}
   case 'sbk':{const L=own2(p[1]),R=p[1]==='d'?DB.sfdr:DB.sfmr,i=(R||[]).findIndex(z=>z.k===p[2]);if(i>=0)L.push(R.splice(i,1)[0]);save();render();return true}
   case 'edk':{const e=V.edit;e.doc=Object.assign({},e.doc);if(e.doc[p[1]])delete e.doc[p[1]];else e.doc[p[1]]=1;render();return true}
-  case 'edp':{if(adSave())offAct('dstu:'+p[1]+':'+V.sv);return true}
   case 'ssa':{const e=document.getElementById('ssn_'+p[1]),t=e.value.trim();if(!t){e.focus();return true}if(p[1]==='cl')DB.classes.push({id:'k'+Date.now(),n:t});else own2(p[1]).push({k:'x'+Date.now(),l:t});save();render();toast('যোগ হয়েছে');return true}
   case 'ssd':{const i=+p[2];if(p[1]==='cl'){const c=DB.classes[i];if(DB.st.concat(DB.nadm.filter(z=>z.dept==='n')).some(z=>z.c===c.id)){toast('এই শ্রেণিতে শিক্ষার্থী আছে, আগে তাদের অন্য শ্রেণিতে নিন');return true}if(TCL().some(z=>z.c===c.id)){toast('ক্লাস রুটিনে এই শ্রেণির ক্লাস আছে, আগে সেগুলো বাদ দিন');return true}if(DB.classes.length<2)return true;DB.classes.splice(i,1)}else{const x=own2(p[1]).splice(i,1)[0],q=p[1]==='d'?'sfdr':'sfmr';(DB[q]=DB[q]||[]).push(x)}save();render();toast('বাদ দেওয়া হয়েছে');return true}
   case 'sgo':{const x=sidA(p[1]);showModal(`<div class="mdl"><h3>${esc(x.n)}</h3><p>তালিকা থেকে বাদ দেবেন? তাঁর আগের হিসাব থাকবে, আর চাইলে "ভর্তির পাতা সাজান" থেকে ফিরিয়ে আনা যাবে।</p><div class="mb"><button class="go rdo out" data-act="sgo2:${x.id}">বাদ দিন</button><button class="lk" data-act="mclose">না, থাক</button></div></div>`);return true}
