@@ -1,4 +1,4 @@
-const C='aihm-v2-live-45';
+const C='aihm-v2-live-46';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./logo.webp','./pad_top.svg','./pad_foot.svg'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
