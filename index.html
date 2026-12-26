@@ -418,7 +418,7 @@ const TILES={
 let V={p:'home'},ses=null;
 const app=document.getElementById('app'),toastEl=document.getElementById('toast');
 let tt;function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),2200)}
-const VER=48;/* sw.js-এর সংখ্যার সাথে একসাথে বাড়ে */
+const VER=49;/* sw.js-এর সংখ্যার সাথে একসাথে বাড়ে */
 const foot={toString(){return `<div class="ft">${LIVE&&ses?`<span id="sync">${syncTxt()}</span>`:'স্থাপিত ২০২২ · কায়স্থগ্রাম, হেতিমগঞ্জ, গোলাপগঞ্জ, সিলেট'}</div>`}};
 const card=(t,big,wide,act,sp)=>{const bd=t[5]?officeBadge(t[5]):t[3];return `<button class="cd${big?' big':''}${wide?' wide':''}"${typeof sp==='string'?` style="grid-column:${sp}"`:sp>1?` style="grid-column:span ${sp}"`:''} data-act="${t[5]?'open:'+t[5]:act||'soon'}"><span class="ic">${svg(t[2])}</span><span><b>${t[0]}</b>${t[1]?`<small>${t[1]}</small>`:''}${bd?`<span class="bd">${bn(bd)}টি বাকি</span>`:''}</span></button>`};
 const wideScr=()=>innerWidth>=900,landScr=()=>innerWidth>=560&&innerWidth>innerHeight*1.15;
@@ -2621,7 +2621,7 @@ function vDocs(){const q=(V.dq||'').trim();
    <input type="text" class="srch" placeholder="কাগজের নাম লিখে খুঁজুন" value="${esc(V.dq||'')}" data-in="dq">
    ${G.map(([g,i],gn)=>{const open=grpOpen(i),rq=(DB.req||[]).find(r=>r.g===i&&r.d===today()&&!r.res);const list=g.filter(k=>!q||DG[i][0].includes(q)||dName(k).includes(q));
      return `<div class="sub"><div class="bar2" style="margin:0"><b>${bn(gn+1)}. ${DG[i][0]}</b>${DG[i][1]?`<em class="lock">${svg('lock')} ${roleIs('dir')?'তালাবন্ধ ভাগ (অফিসের জন্য)':open?'আজকের জন্য অনুমতি আছে':'প্রশাসনের অনুমতি লাগবে'}</em>`:''}</div>
-     ${!open&&!list.some(k=>DOCS.D[k]&&DOCS.D[k].ul)?`<div class="ops" style="margin-top:6px"><button class="sm" data-act="dreq:${i}" ${rq?'disabled':''}>${rq?'অনুমতি চাওয়া হয়েছে':'অনুমতি চান'}</button></div>`:''}
+     ${!open&&list.some(k=>!(DOCS.D[k]?docOpen(k):0))?`<div class="ops" style="margin-top:6px"><button class="sm" data-act="dreq:${i}" ${rq?'disabled':''}>${rq?'অনুমতি চাওয়া হয়েছে':'অনুমতি চান'}</button></div>`:''}
      <div class="dlist">${list.map(k=>{const d=DOCS.D[k]||{n:dName(k),g:i},ok=DOCS.D[k]?docOpen(k):grpOpen(i);if(d.it&&!DB.dfile[k])return `<div class="dgrp"><span>${esc(d.n)}${d.lk&&!roleIs('dir')?' · তালাবন্ধ':''}</span>${d.it.map((x,j)=>`<button class="dl ${ok?'':'off'}" data-act="${ok?'dopen:'+k+':'+j:'dlock'}">${esc(x[0])}</button>`).join('')}</div>`;
        const tg=DB.dfile[k]||!DOCS.D[k]?'':d.who==='m'?'নাম বসিয়ে, একসাথে অনেক':d.who?'নাম বসিয়ে':d.pf?'লেখার ঘরসহ':'';
        return `<button class="dl ${ok?'':'off'}" data-act="${ok?'dopen:'+k:'dlock'}">${tg?`<em class="tg">${tg}</em> `:''}${!DOCS.D[k]?'<em class="tg">নতুন</em> ':''}${esc(d.n)}${d.lk&&!roleIs('dir')?' · তালাবন্ধ':''}</button>`}).join('')}</div></div>`}).join('')}
