@@ -418,7 +418,7 @@ const TILES={
 let V={p:'home'},ses=null;
 const app=document.getElementById('app'),toastEl=document.getElementById('toast');
 let tt;function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),2200)}
-const VER=49;/* sw.js-এর সংখ্যার সাথে একসাথে বাড়ে */
+const VER=50;/* sw.js-এর সংখ্যার সাথে একসাথে বাড়ে */
 const foot={toString(){return `<div class="ft">${LIVE&&ses?`<span id="sync">${syncTxt()}</span>`:'স্থাপিত ২০২২ · কায়স্থগ্রাম, হেতিমগঞ্জ, গোলাপগঞ্জ, সিলেট'}</div>`}};
 const card=(t,big,wide,act,sp)=>{const bd=t[5]?officeBadge(t[5]):t[3];return `<button class="cd${big?' big':''}${wide?' wide':''}"${typeof sp==='string'?` style="grid-column:${sp}"`:sp>1?` style="grid-column:span ${sp}"`:''} data-act="${t[5]?'open:'+t[5]:act||'soon'}"><span class="ic">${svg(t[2])}</span><span><b>${t[0]}</b>${t[1]?`<small>${t[1]}</small>`:''}${bd?`<span class="bd">${bn(bd)}টি বাকি</span>`:''}</span></button>`};
 const wideScr=()=>innerWidth>=900,landScr=()=>innerWidth>=560&&innerWidth>innerHeight*1.15;
@@ -3095,7 +3095,9 @@ const dnOf=k=>DB.dnew.find(x=>x.id===k);
 const dName=k=>DOCS.D[k]?DOCS.D[k].n:(dnOf(k)||{}).n||'';
 const dGroup=k=>DOCS.D[k]?DOCS.D[k].g:(dnOf(k)||{}).g;
 const dFile=k=>DB.dfile[k]||(dnOf(k)&&dnOf(k).fid?dnOf(k):null);
-const isDel=k=>!!DB.ddel[k];
+/* বাতিল কাগজ: তালিকায় আসে না, শুধু প্রশাসনের "মোছা কাগজ"-এ দেখা যায় */
+const RJ={d02:'২৭ ডিসেম্বর ২০২৬'};for(const k in RJ)if(DOCS.D[k])DOCS.D[k].n='বাতিল: আগের '+DOCS.D[k].n;
+const isDel=k=>!!DB.ddel[k]||!!RJ[k];
 const extOf=n=>(String(n||'').match(/\.([a-z0-9]+)$/i)||[,''])[1].toLowerCase();
 function readB64(file){return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]||'');r.onerror=no;r.readAsDataURL(file)})}
 async function upDoc(file){if(!LIVE)throw new Error('test');if(file.size>15*1024*1024)throw new Error('big');const b64=await readB64(file);const r=await api('fput',{name:file.name,mime:file.type||'application/octet-stream',b64});return {fid:r.id,mime:file.type||'',fname:file.name,at:today()}}
@@ -3113,8 +3115,9 @@ function vDocNew(){const f=V.dnf||(V.dnf={g:'1',n:''});
    <label>কাগজের নাম<input type="text" value="${esc(f.n)}" data-in="dnf:n"></label>
    <span class="lb">ফাইল (Word, PDF বা ছবি)</span><label class="go out phl">${f.file?esc(f.file.name):'ফাইল বেছে নিন'}<input type="file" accept=".pdf,.doc,.docx,image/*" data-dnew="1" hidden></label>
    <div class="err" id="dnerr"></div><button class="go" data-act="dnsave">যোগ করুন</button><button class="lk" data-act="dnx">‹ বাতিল</button></div>`)}
-function vDel(){const L=Object.keys(DB.ddel).filter(k=>DOCS.D[k]||dnOf(k));
-  return `<div class="list">${L.map(k=>`<div class="row"><div class="rn"><b>${esc(dName(k))}</b><span>${DG[dGroup(k)]?DG[dGroup(k)][0]:''} · মোছা হয়েছে ${dBn(DB.ddel[k])}</span></div><div class="ops"><button class="sm" data-act="dres:${k}">ফিরিয়ে আনুন</button></div></div>`).join('')||'<div class="empty">কোনো মোছা কাগজ নেই</div>'}</div>`}
+function vDel(){const L=Object.keys(DB.ddel).filter(k=>!RJ[k]&&(DOCS.D[k]||dnOf(k)));
+  const rj=Object.keys(RJ).filter(k=>DOCS.D[k]).map(k=>`<div class="row"><div class="rn"><b style="color:var(--red)">${esc(dName(k))}</b><span>বাতিল করা হয়েছে ${RJ[k]} · ব্যবহার করবেন না</span></div><div class="ops"><button class="sm" data-act="dopen:${k}">দেখুন</button></div></div>`).join('');
+  return `<div class="list">${rj}${L.map(k=>`<div class="row"><div class="rn"><b>${esc(dName(k))}</b><span>${DG[dGroup(k)]?DG[dGroup(k)][0]:''} · মোছা হয়েছে ${dBn(DB.ddel[k])}</span></div><div class="ops"><button class="sm" data-act="dres:${k}">ফিরিয়ে আনুন</button></div></div>`).join('')||(rj?'':'<div class="empty">কোনো মোছা কাগজ নেই</div>')}</div>`}
 document.addEventListener('change',async e=>{const el=e.target;if(!el.dataset||!el.files||!el.files[0])return;
   if(el.dataset.dnew){V.dnf.file=el.files[0];render();return}
   if(!el.dataset.dfile)return;const k=el.dataset.dfile,er=document.getElementById('dferr');er&&(er.textContent='ফাইল পাঠানো হচ্ছে…');
