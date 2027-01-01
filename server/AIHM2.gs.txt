@@ -14,6 +14,11 @@ function has(vp,o,r){var x=oldPin(o,r);return !!(vp[r]||(x&&x.length))}
 function match(vp,o,r,pin){if(vp[r])return vp[r]===hash(pin);var x=oldPin(o,r);return Array.isArray(x)?x.indexOf(pin)>=0:(!!x&&x===pin)}
 function sheet(){var ss=SpreadsheetApp.getActiveSpreadsheet(),s=ss.getSheetByName(SH);if(!s){s=ss.insertSheet(SH);s.getRange(1,1,1,5).setValues([['k','t','by','n','v']])}return s}
 function tok(t){if(!t)throw new Error('auth');var v=P().getProperty('v2tk_'+t);if(!v)throw new Error('auth');return JSON.parse(v)}
+/* নূরানী উস্তাদ: পিন "nt:আইডি" নামে; তাঁদের মোবাইলে শুধু দরকারি অংশ যায়, আর শুধু হাজিরা-পড়ার ঘর (sh) লেখা যায় */
+function isNt(r){return /^nt:[^|]{1,60}$/.test(r||'')}
+function ntWho(vp,pin){var h=hash(pin);for(var k in vp)if(isNt(k)&&vp[k]===h)return k;return ''}
+function ntRow(r,lim){if(!/^(st|classes|teach|hteach|tcl|tclh|rt|hol|hy|sh|leave|start|subs|yN|v|imp1)([#¦]|$)/.test(r.k))return null;if(r.k.indexOf('sh¦')===0&&r.k.split('¦')[1]<lim)return null;
+  if(r.v&&r.k.indexOf('st#')===0){try{var o=JSON.parse(r.v),x={};['id','n','c','roll','_i','_o'].forEach(function(f){if(o[f]!==undefined)x[f]=o[f]});r.v=JSON.stringify(x)}catch(e){return null}}return r}
 function newTok(role,sub){var t=Utilities.getUuid();P().setProperty('v2tk_'+t,JSON.stringify({role:role,sub:!!sub,at:Date.now()}));return t}
 function dropToks(role){var p=P(),all=p.getProperties();for(var k in all){if(k.indexOf('v2tk_')===0){try{if(JSON.parse(all[k]).role===role)p.deleteProperty(k)}catch(x){}}}}
 function lockCheck(role,ok){var p=P(),k='v2try_'+role,o=JSON.parse(p.getProperty(k)||'{"n":0,"u":0}');
@@ -23,17 +28,20 @@ function lockCheck(role,ok){var p=P(),k='v2try_'+role,o=JSON.parse(p.getProperty
 function route(b){var a=b.args||{},fn=b.fn;
   if(fn==='hello'){return {setup:!has(vpins(),old(),'dir'),now:Date.now()}}
   if(fn==='setup'){var L=LockService.getScriptLock();L.waitLock(20000);try{var vp=vpins();if(has(vp,old(),'dir'))throw new Error('already');if(!/^\d{4}$/.test(a.pin||''))throw new Error('pin');vp.dir=hash(a.pin);saveV(vp);return {token:newTok('dir'),role:'dir'}}finally{L.releaseLock()}}
-  if(fn==='login'){var vp=vpins(),o=old(),r=a.role,pin=String(a.pin||'');if(ROLES.indexOf(r)<0||r==='sub')throw new Error('role');
+  if(fn==='login'){var vp=vpins(),o=old(),r=a.role,pin=String(a.pin||'');
+    if(r==='nt'){var any=false;for(var q in vp)if(isNt(q))any=true;if(!any)throw new Error('nopin');var w=ntWho(vp,pin);lockCheck('nt',!!w);return {token:newTok(w),role:'nt',tid:w.slice(3)}}
+    if(ROLES.indexOf(r)<0||r==='sub')throw new Error('role');
     var gk=(r==='gk'||r==='gkh');if(!has(vp,o,r)&&!(gk&&has(vp,o,'sub')))throw new Error('nopin');
     var own=has(vp,o,r)&&match(vp,o,r,pin),sub=!own&&gk&&has(vp,o,'sub')&&match(vp,o,'sub',pin),asDir=!own&&r==='office'&&has(vp,o,'dir')&&match(vp,o,'dir',pin);lockCheck(r,own||sub||asDir);return {token:newTok(asDir?'dir':r,sub),role:r,sub:sub,dir:asDir}}
   var me=tok(b.token);
-  if(fn==='pull'){var r=pull(+a.since||0);r.gen=gen();return r}
-  if(fn==='push'){if(a.gen!=null&&String(a.gen)!==String(gen()))throw new Error('gen');return push(a.rows||[],me.role+(me.sub?'*':''))}
+  if(fn==='pull'){var r=pull(+a.since||0);if(isNt(me.role)){var lim=Utilities.formatDate(new Date(Date.now()-10*864e5),'Asia/Dhaka','yyyy-MM-dd'),mx=0;r.rows.forEach(function(x){mx=Math.max(mx,x.t)});r.rows=r.rows.map(function(x){return ntRow(x,lim)}).filter(Boolean);r.max=mx}r.gen=gen();return r}
+  if(fn==='push'){if(a.gen!=null&&String(a.gen)!==String(gen()))throw new Error('gen');var W=a.rows||[];if(isNt(me.role))W=W.filter(function(x){return String(x.k).indexOf('sh¦')===0&&x.v!=null});return push(W,me.role+(me.sub?'*':''),a.since)}
   if(fn==='wipe'){if(me.role!=='dir')throw new Error('deny');return wipe()}
-  if(fn==='pinset'){if(me.role!=='dir')throw new Error('deny');var vp=vpins(),o=old(),res={};ROLES.forEach(function(r){res[r]=has(vp,o,r)});return res}
-  if(fn==='setpin'){if(me.role!=='dir')throw new Error('deny');if(ROLES.indexOf(a.role)<0||!/^\d{4}$/.test(a.pin||''))throw new Error('pin');
-    var vp=vpins(),o=old();for(var i=0;i<ROLES.length;i++){var r=ROLES[i];if(r!==a.role&&has(vp,o,r)&&match(vp,o,r,a.pin))throw new Error('dup')}
+  if(fn==='pinset'){if(me.role!=='dir')throw new Error('deny');var vp=vpins(),o=old(),res={};ROLES.forEach(function(r){res[r]=has(vp,o,r)});for(var q in vp)if(isNt(q))res[q]=true;return res}
+  if(fn==='setpin'){if(me.role!=='dir')throw new Error('deny');if((ROLES.indexOf(a.role)<0&&!isNt(a.role))||!/^\d{4}$/.test(a.pin||''))throw new Error('pin');
+    var vp=vpins(),o=old(),w=ntWho(vp,a.pin);if(w&&w!==a.role)throw new Error('dup');for(var i=0;i<ROLES.length;i++){var r=ROLES[i];if(r!==a.role&&has(vp,o,r)&&match(vp,o,r,a.pin))throw new Error('dup')}
     vp[a.role]=hash(a.pin);saveV(vp);if(a.role!=='dir'&&a.role!=='sub')dropToks(a.role);return {ok:1}}
+  if(fn==='delpin'){if(me.role!=='dir'||!isNt(a.role))throw new Error('deny');var vp=vpins();delete vp[a.role];saveV(vp);dropToks(a.role);return {ok:1}}
   if(fn==='oldrows'){if(me.role!=='dir'&&me.role!=='office')throw new Error('deny');return loadSince_(0)}
   if(fn==='fput'){if(me.role!=='dir')throw new Error('deny');var f=dfolder(),bl=Utilities.newBlob(Utilities.base64Decode(a.b64),a.mime||'application/octet-stream',a.name||'file'),x=f.createFile(bl);return {id:x.getId()}}
   if(fn==='fget'){var x=DriveApp.getFileById(String(a.id||'')),ok=false,ps=x.getParents(),fid=dfolder().getId();while(ps.hasNext()){if(ps.next().getId()===fid)ok=true}if(!ok)throw new Error('deny');var bl=x.getBlob();return {name:x.getName(),mime:bl.getContentType(),b64:Utilities.base64Encode(bl.getBytes())}}
@@ -49,8 +57,10 @@ function pull(since){var s=sheet(),n=s.getLastRow()-1,now=Date.now();if(n<1)retu
   var W=Math.max(1,s.getLastColumn()-4),V=idx.length>40?s.getRange(2,5,n,W).getValues():null;
   idx.forEach(function(i){var c=+meta[i][3]||0,v=null;if(c>0){var arr=V?V[i]:s.getRange(i+2,5,1,W).getValues()[0];v=arr.slice(0,c).join('')}rows.push({k:String(meta[i][0]),t:+meta[i][1],v:v})});
   rows.sort(function(x,y){return x.t-y.t});return {rows:rows,now:now}}
-function push(rows,by){var L=LockService.getScriptLock();L.waitLock(25000);try{var s=sheet(),n=s.getLastRow()-1,keys=n>0?s.getRange(2,1,n,2).getValues():[],map={},last=0;
+function push(rows,by,since){var L=LockService.getScriptLock();L.waitLock(25000);try{var s=sheet(),n=s.getLastRow()-1,keys=n>0?s.getRange(2,1,n,2).getValues():[],map={},last=0;
   for(var i=0;i<keys.length;i++){map[String(keys[i][0])]=i+2;last=Math.max(last,+keys[i][1]||0)}
+  /* একই ঘরে অন্য মোবাইল এর মধ্যে লিখে থাকলে আগে মিলিয়ে আসতে বলা হয় */
+  if(since!=null)rows.forEach(function(r){if(r.c&&map[r.k]&&+keys[map[r.k]-2][1]>+since)throw new Error('stale')});
   var t=Math.max(Date.now(),last+1),app=[];
   rows.forEach(function(r){var v=r.v==null?null:String(r.v),parts=[];if(v!==null){for(var j=0;j<v.length;j+=MAXC)parts.push("'"+v.substr(j,MAXC));if(!parts.length)parts=["'"]}
     var line=["'"+String(r.k),t++,by,parts.length].concat(parts),row=map[r.k];
