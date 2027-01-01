@@ -9,7 +9,7 @@ function hash(pin){return Utilities.base64Encode(Utilities.computeDigest(Utiliti
 function vpins(){return JSON.parse(P().getProperty('v2pins')||'{}')}
 function saveV(o){P().setProperty('v2pins',JSON.stringify(o))}
 function old(){try{var x=pins_();return {P:x.P||{},T:x.T||[]}}catch(e){return {P:{},T:[]}}}
-function oldPin(o,r){if(r==='dir'||r==='office'||r==='sub')return String(o.P[r]||'');var g=r==='gk'?'ক':'খ';var t=o.T.filter(function(t){return t.active&&t.group===g&&t.pin});return t.length?t.map(function(t){return String(t.pin)}):''}
+function oldPin(o,r){if(r==='tal'||r==='qr')return '';if(r==='dir'||r==='office'||r==='sub')return String(o.P[r]||'');var g=r==='gk'?'ক':'খ';var t=o.T.filter(function(t){return t.active&&t.group===g&&t.pin});return t.length?t.map(function(t){return String(t.pin)}):''}
 function has(vp,o,r){var x=oldPin(o,r);return !!(vp[r]||(x&&x.length))}
 function match(vp,o,r,pin){if(vp[r])return vp[r]===hash(pin);var x=oldPin(o,r);return Array.isArray(x)?x.indexOf(pin)>=0:(!!x&&x===pin)}
 function sheet(){var ss=SpreadsheetApp.getActiveSpreadsheet(),s=ss.getSheetByName(SH);if(!s){s=ss.insertSheet(SH);s.getRange(1,1,1,5).setValues([['k','t','by','n','v']])}return s}
