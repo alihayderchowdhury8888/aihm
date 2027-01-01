@@ -1,7 +1,7 @@
 /* AIHM নতুন অ্যাপ (সংস্করণ ২)-এর সংযোগ। পুরোনো অ্যাপের কোড যেমন ছিল তেমনই আছে; নতুন অ্যাপ v:2 লিখে পাঠালে এখানে আসে।
    তথ্য থাকে এই Sheet-এর "নতুন অ্যাপের তথ্য" পাতায়। পিন: আগের পিনই চলবে; প্রশাসন নতুন পিন দিলে সেটা চলবে। */
 var AIHM2=(function(){
-var SH='নতুন অ্যাপের তথ্য',MAXC=45000,ROLES=['dir','office','gk','gkh','sub'];
+var SH='নতুন অ্যাপের তথ্য',MAXC=45000,ROLES=['dir','office','gk','gkh','sub','tal','qr'];
 function out(o){return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON)}
 function P(){return PropertiesService.getScriptProperties()}
 function salt(){var p=P(),s=p.getProperty('v2salt');if(!s){s=Utilities.getUuid();p.setProperty('v2salt',s)}return s}
