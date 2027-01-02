@@ -32,6 +32,12 @@
 .phc .pair{flex:1 1 0;min-width:0;margin:0!important;display:flex;gap:10px}.fmb{position:sticky;bottom:-18px;background:#fff;padding:8px 0 18px;margin:0 0 -18px!important}@media(max-width:330px){.fml{font-size:16px!important;line-height:1.4!important;padding:6px 10px!important}.mdl .fmb .go{padding:6px 4px;font-size:17px;min-height:0}.phc .go{font-size:16px;padding:5px 2px}}
 @media(max-width:520px){.row.clr{flex-wrap:wrap}.row.clr input{flex:1 1 100%}.row.clr .sm{flex:1 1 0}}
 .aca{display:flex;gap:8px;margin-top:10px}.aca input{flex:1;min-width:0}.aca .go{flex:none;width:auto;margin:0;padding:8px 14px}.chips.acs{margin-top:10px}.chips.acs button{white-space:normal;text-align:left}@media(max-width:330px){.aca{flex-wrap:wrap}.aca input{flex:1 1 100%}.aca .go{flex:1}}
+.pts{margin:0}.pts .xsel{flex:1 1 0;min-width:0;margin:0;width:auto}.spg button[disabled]{opacity:.45}.note.am.tall .ptn{display:block}.note.am.tall{background:#FFF6DC;border-color:#E3CC86;color:#111}
+.grid.slim .cd{flex-direction:column!important;justify-content:center;align-items:center;text-align:center!important;gap:6px!important;padding:6px 5px!important}.grid.slim .cd>span:last-child{text-align:center;width:100%}.grid.slim .cd .ic{width:44px!important;height:44px!important;min-width:0!important;flex:none!important;margin:0!important}.grid.slim .cd .ic svg{width:22px!important;height:22px!important}.grid.slim .cd b{font-size:17px!important;line-height:1.25!important}.grid.slim .cd em{font-size:15px!important;line-height:1.25!important}.grid.slim .cd .bd{white-space:nowrap;font-size:13.5px}.grid.slim2 .cd{gap:3px!important;padding:4px!important}.grid.slim2 .cd .ic{width:32px!important;height:32px!important}.grid.slim2 .cd .ic svg{width:17px!important;height:17px!important}.grid.slim2 .cd b{font-size:16px!important;line-height:1.2!important}.grid.slim2 .cd em{font-size:14px!important}
+@media(max-width:340px){.stu4 .sbx{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+.spg.pp button:last-child:nth-child(odd){grid-column:span 2}@media(min-width:760px){.spg.pp button:last-child:nth-child(odd){grid-column:auto}.spg.pp button:last-child:nth-child(4n+3){grid-column:span 2}}
+.tlk .rn span{display:flex!important;flex-wrap:nowrap!important;justify-content:space-between;gap:10px;align-items:baseline;width:100%}.tlk .rn span i{flex:none!important;white-space:nowrap;width:auto!important;display:inline!important}.tlk .rn{width:100%}
+@media(max-height:480px) and (min-width:560px){.note.am.tall{grid-column:1/-1;max-width:none;flex-direction:row;align-items:center;padding:5px 12px}.note.am.tall .ptn{display:none}.note.am.tall .sm{width:auto;flex:none}}
 .fml{font-size:17px;line-height:1.55;color:#111;background:#FFF6DC;border:1.5px solid #E3CC86;border-radius:10px;padding:8px 12px}.fml b{display:block;color:#8A1F17}
 .phg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.phb1{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:136px;padding:12px 8px;border:1.5px solid #7FA9A6;border-radius:14px;background:#F2F8F7;color:#111;font:inherit;font-size:18px;line-height:1.35;text-align:center;cursor:pointer}.phb1 b{font-weight:700}.phb1 svg{width:46px;height:46px;color:#0F4A4D}.phb1:active{background:#DDEDEB}.phn{font-size:17px;line-height:1.5;color:#111}
 /* পিনের পাতা */
@@ -411,7 +417,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script>
 {
 const DEMO=/[?&]demo=1/.test(location.search),PFX=DEMO?'aihm2demo-':'aihm2-';
-const IC={camx:'<path d="M4 8h3l1.6-2.5h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/>',galx:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 17l5.5-5.5 4 4L16 12l5 5"/><circle cx="16" cy="8.5" r="1.3"/>',pstx:'<rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 5V3.5h6V5M12 10v6M9 13l3 3 3-3"/>',
+const IC={prn:'<path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="8" rx="1.5"/><path d="M7 14h10v6H7z"/>',camx:'<path d="M4 8h3l1.6-2.5h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/>',galx:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 17l5.5-5.5 4 4L16 12l5 5"/><circle cx="16" cy="8.5" r="1.3"/>',pstx:'<rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 5V3.5h6V5M12 10v6M9 13l3 3 3-3"/>',
   qr:'<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2.5v2.5H14zM17.5 17.5H20V20h-2.5z"/>',
 cog:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
 alert:'<path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5M12 17.6v.1"/>',
@@ -477,12 +483,13 @@ const SUBPIN='5555';
 const TILES={
   dir:[['দৈনিক রিপোর্ট','হিফয বিভাগ','book',0,0,'dhz'],['দৈনিক রিপোর্ট','নূরানী বিভাগ','layers',0,0,'dnr'],['অনুমোদন','','check',0,0,'dap'],['বার্তা ও নির্দেশ','','bell',0,0,'dms'],['রিপোর্ট','','chart',0,0,'drp'],['শিক্ষাপঞ্জি','ছুটি ও পরীক্ষা','clock',0,0,'dcal']],
   office:[['নূরানী ব্যবস্থাপনা','','book',0,0,'hub:n'],['হিফয ব্যবস্থাপনা','','layers',0,0,'hub:h'],['উস্তাদ ব্যবস্থাপনা','','list',0,0,'tatt'],['অফিস ব্যবস্থাপনা','','folder',0,0,'hub:o']],
+  tal:[['ক্লাস রুটিন','','clock',0,0,'routine:n'],['পাঠদানের খোঁজ','','chart',0,0,'tlk'],['ছুটি ও অনুপস্থিতি','','door',0,0,'leave'],['পরীক্ষা','','award',0,0,'exam:n'],['বার্ষিক পঞ্জিকা','','list',0,0,'cal'],['নোটিশ','','bell',0,0,'notice']],
   g:[['আজকের পাঠ গ্রহণ','সবক, সাতসবক, আমুখতা ও সবকের পারা','book',0,1,'les'],['হাজিরা ও ছুটি','হাজিরা, ছুটি ও অসুস্থতা','list',0,0,'hat'],['মশক, তিলাওয়াত ও কিতাব','নামাজে তিলাওয়াতসহ','pen',0,0,'mtk'],['শবিনা','বৃহস্পতিবার, বাদ মাগরিব','moon',0,0,'shab'],['অভিভাবকের সাথে যোগাযোগ','বার্তা, মাসিক রিপোর্ট ও নোটিশ','send',0,0,'grd'],['মাসিক লক্ষ্য','সবক ও আমুখতার লক্ষ্য','target',0,0,'tgt'],['পড়া সাজানো','বন্ধ, কাঁচা পারা, পড়ার সময়','sliders',0,0,'plan'],['ক্লাস স্থগিত ও বদলি ক্লাস','কোন পড়া হয়নি, কারণসহ','swap',0,0,'noc'],['পরীক্ষা ও ফলাফল','প্রস্তুতির প্রশ্ন, ফল দেখা','award',0,0,'hexam'],['আচরণ','ভালো ও মন্দ আচরণ','star',0,0,'beh'],['জরিমানা','ছুটি শেষে না ফেরা','coin',0,0,'fine']]
 };
 let V={p:'home'},ses=null;
 const app=document.getElementById('app'),toastEl=document.getElementById('toast');
 let tt;function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),2200)}
-const VER=69;/* sw.js-এর সংখ্যার সাথে একসাথে বাড়ে */
+const VER=70;/* sw.js-এর সংখ্যার সাথে একসাথে বাড়ে */
 const foot={toString(){return `<div class="ft">${LIVE&&ses?`<span id="sync">${syncTxt()}</span>`:'স্থাপিত ২০২২ · কায়স্থগ্রাম, হেতিমগঞ্জ, গোলাপগঞ্জ, সিলেট'}</div>`}};
 const card=(t,big,wide,act,sp)=>{const bd=t[5]?officeBadge(t[5]):t[3];return `<button class="cd${big?' big':''}${wide?' wide':''}"${typeof sp==='string'?` style="grid-column:${sp}"`:sp>1?` style="grid-column:span ${sp}"`:''} data-act="${t[5]?'open:'+t[5]:act||'soon'}"><span class="ic">${svg(t[2])}</span><span><b>${t[0]}</b>${t[1]?`<small>${t[1]}</small>`:''}${bd?`<span class="bd">${bn(bd)}টি বাকি</span>`:''}</span></button>`};
 const wideScr=()=>innerWidth>=900,landScr=()=>innerWidth>=560&&innerWidth>innerHeight*1.15;
@@ -502,13 +509,13 @@ function vPin(){
 }
 const head=t=>`<div class="hd"><div class="t"><b>${t}${ses&&ses.role==='office'?ruleBtn('dash'):''}</b><span>${date2()}</span></div>${ses&&ses.role==='dir'?`<button class="ib" data-act="open:dpin" aria-label="সেটিংস" title="সেটিংস">${svg('cog')}</button>`:''}<button class="ib" data-act="logout" aria-label="প্রস্থান" title="প্রস্থান">${svg('door')}</button></div>`;
 function vDash(){
-  if(ses.role==='nt')return vNtHome();if(ses.role==='qr')return vQrHome();if(ses.role==='tal')return head(ROLES.tal.n)+`<div class="main"><div class="qhm"><div class="qi">তালিমাত বিভাগের কাজ এখনো ঠিক করা হয়নি<span>পরিচালক ঠিক করে দিলে কাজের বোতাম এখানে আসবে</span></div></div></div>`+foot;
+  if(ses.role==='nt')return vNtHome();if(ses.role==='qr')return vQrHome();
   const r=ROLES[ses.role];let T=TILES[r.g?'g':ses.role],top='';
   if(ses.role==='dir')top=dirKpi();else if(0)top=`<div class="kpi"><div><b class="${DB.urgent.filter(u=>u.open).length?'al':''}">${bn(DB.urgent.filter(u=>u.open).length)}</b><span>জরুরি বিষয়</span></div><div><b class="${pending().length?'al':''}">${bn(pending().length)}</b><span>অসম্পন্ন কাজ</span></div><div><b>${bn(DB.teach.filter(t=>((DB.ta[today()]||{})[t.id]||{}).st==='P').length)}/${bn(DB.teach.length)}</b><span>উস্তাদ উপস্থিত</span></div><div><b>${tkn(moneyToday())}৳</b><span>আজকের অর্থপ্রাপ্তি</span></div></div>`;
   else if(ses.role==='office')top=officeTop();
-  else top=hSelfNote()+inboxNote()+hzTop();
+  else if(ses.role!=='tal')top=hSelfNote()+inboxNote()+hzTop();
   const W=wideScr(),L=landScr(),n=T.reduce((a,t)=>a+(t[4]?2:1),0),maxC=Math.max(2,Math.floor((innerWidth-24)/165)),pick=o=>{o=o.filter(k=>k<=maxC);const gp=k=>n%k?k-n%k:0;o.sort((a,b)=>gp(a)-gp(b)||b-a);return o[0]||maxC};
-  let c=(W||L)?(n<=6?Math.min(3,maxC):pick(W?[6,7,5,4,3]:[7,4,5,3])):2;if(c<2)c=2;const four=ses.role==='office';if(four)c=landScr()&&innerHeight<520?4:2;
+  let c=(W||L)?(n<=6?Math.min(3,maxC):pick(W?[6,7,5,4,3]:[7,4,5,3])):2;if(c<2)c=2;const four=ses.role==='office'||ses.role==='tal';if(ses.role==='office')c=landScr()&&innerHeight<520?4:2;
   const stk=(W||L)&&c>=3?' stk':'',pre=!W&&!L&&Math.ceil(n/c)>=5?' flat dense':'',gap=n%c?c-n%c:0;
   const title=r.g?`${r.n} · ${r.s}${ses.sub?' · বদলি ক্লাস':''}`:r.n;
   const eq=(W||L)&&n>6&&!T.some(t=>t[4]);
@@ -739,7 +746,7 @@ function pending(){
   {const O=CLO().filter(c=>c.d<=T).length,Y=Object.keys(DB.calld||{}).filter(i=>sid(i)&&clYes(sid(i))).length;if(Y)out.push({k:T,w:'call',m:'need',t:`অভিভাবক তলব · পরিচালক ${bn(Y)} জনকে ডাকতে বলেছেন`});if(O)out.push({k:T,w:'call',m:'done',t:`অভিভাবক তলব · ${bn(O)} জন এসেছেন কি না লেখা বাকি`})}
   const cp=(DB.contact||[]).filter(c=>!c.printed).length;if(cp)out.push({k:T,w:'cprint',t:`অভিভাবক পত্র প্রিন্ট · ${bn(cp)}টি`});
   hlN().forEach(h=>{if(h.from>T&&h.from<=addD(T,3)){const n=hnL(h);if(n)out.push({k:T,w:'notice',t:`ছুটির নোটিশ · ${bn(n)} জন অভিভাবককে পাঠানো বাকি`})}});
-  return out}
+  return ses&&ses.role==='office'?out.filter(z=>z.w!=='routine'):ses&&ses.role==='tal'?out.filter(z=>z.w==='routine'||z.w==='notice'):out}
 /* [হাজিরা বাকি, পড়ার ঘর খালি] কতজনের */
 function shLeft(k,c){const L=stOf(c),x=sheet(k,c),K=colK(colsOf(k,c));return [L.filter(s=>!attOf(s,k)).length,L.filter(s=>attOf(s,k)==='P'&&!((x&&x.early)||{})[s.id]&&K.some(q=>!((x&&x.m[s.id])||{})[q])).length]}
 const pendOf=w=>pending().filter(p=>p.w===w).length;
@@ -749,7 +756,7 @@ const moneyToday=()=>DB.money.filter(m=>m.d===today()).reduce((a,m)=>a+Number(m.
 const OT={gnw:'অভিভাবকদের খবর',tatt:'উস্তাদগণের হাজিরা',sheet:'দৈনিক পাঠ মূল্যায়ন',xt:'অতিরিক্ত পাঠদান',rep:'দৈনিক প্রতিবেদন',leave:'ছুটি ও অনুপস্থিতি',call:'অভিভাবক তলব',money:'অর্থপ্রাপ্তি',pend:'বাকি কাজ'};
 /* পাতার নামের পাশে গোল "?" চিহ্ন: চাপলে সেই পাতার নিয়ম খোলে */
 const RULES={dash:()=>['দাপ্তরিক বিভাগ',[['চার বোতাম',['নূরানীর সব কাজ নূরানী ব্যবস্থাপনায়, হিফযের সব কাজ হিফয ব্যবস্থাপনায়, উস্তাদগণের সব কাজ উস্তাদ ব্যবস্থাপনায়।','কাগজ প্রিন্ট, অর্থপ্রাপ্তি ও ব্যাকআপ অফিস ব্যবস্থাপনায়।']],['প্রতিদিন কী করবেন',['প্রথমে উপরের "আজকের ও বাকি কাজ" ঘরটি দেখুন। কোন কাজ বাকি, সেখানে লেখা থাকে।','তালিকার কোনো কাজে চাপলে সরাসরি সেই পাতা খোলে। কাজ শেষ হলে তালিকা থেকে সরে যায়।']],['ঘরের রং',['হলুদ: আজকের কাজ বাকি আছে।','লাল: আগের দিনের কাজ বাকি আছে।','সবুজ: সব কাজ সম্পন্ন।']],['আগের দিনের কাজ',['৭ দিন পর্যন্ত আগের কাজ পূরণ করা যায়। তার আগের কাজে প্রশাসনের অনুমতি লাগবে।','দেরিতে পূরণ করলে প্রশাসন তা দেখতে পান।']]]],
- hub:()=>{const [t,T]=HUB[V.h]||HUB.n,D={sheet:'প্রতিদিনের হাজিরা, পড়া ও লেখা',adm:'নতুন ভর্তি, শিক্ষার্থীর তথ্য, কাগজ জমা ও প্রিন্ট',leave:'ছুটি লেখা ও বদলানো, অনুপস্থিতির খবর, দরখাস্ত',call:'কোন অভিভাবককে ডাকা দরকার, কাকে ডাকা হলো',xt:'ছুটির পর যাদের রাখা হলো',gnw:'মূল্যায়নের পর পড়া ও লেখার খবর WhatsApp-এ পাঠানো',exam:'পরীক্ষার ফলাফল ও বোর্ড পরীক্ষা',routine:'সব শ্রেণির কিতাব, উস্তাদ ও সময়',notice:'ছুটির আগে অভিভাবকদের নোটিশ পাঠানো ও প্রিন্ট',srep:'মাসিক রিপোর্ট',hifz:'হিফয বিভাগের শিক্ষার্থীদের জন্য',docs:'সব কাগজ দেখা ও প্রিন্ট',money:'দান ও ফি জমা',mng:'তথ্যের কপি নামানো'};return [t,[['কোন বোতামে কী আছে',T.map(x=>`${x[0]}: ${x[2]==='open:routine:h'?'সবক, সাতসবক ও আমুখতার সময়':D[x[2].split(':')[1]]}।`)]]]},
+ hub:()=>{const [t,T]=HUB[V.h]||HUB.n,D={sheet:'প্রতিদিনের হাজিরা, পড়া ও লেখা',adm:'এক শিক্ষার্থীর সব তথ্য, ফলাফল, রিপোর্ট ও কাগজ',ptg:'পুরো শ্রেণির বা বাছাই করা কয়েকজনের কাগজ একবারে',hub:'মূল্যায়ন, অভিভাবকদের খবর, তলব ও দরখাস্ত জমা',lapp:'কে দরখাস্ত জমা দিয়েছে, টিক দেওয়া',sret:'কার রিপোর্ট স্বাক্ষরসহ ফেরত আসা বাকি',leave:'ছুটি লেখা ও বদলানো, অনুপস্থিতির খবর, দরখাস্ত',call:'কোন অভিভাবককে ডাকা দরকার, কাকে ডাকা হলো',xt:'ছুটির পর যাদের রাখা হলো',gnw:'মূল্যায়নের পর পড়া ও লেখার খবর WhatsApp-এ পাঠানো',exam:'পরীক্ষার ফলাফল ও বোর্ড পরীক্ষা',routine:'সব শ্রেণির কিতাব, উস্তাদ ও সময়',notice:'ছুটির আগে অভিভাবকদের নোটিশ পাঠানো ও প্রিন্ট',srep:'মাসিক রিপোর্ট',hifz:'হিফয বিভাগের শিক্ষার্থীদের জন্য',docs:'সব কাগজ দেখা ও প্রিন্ট',money:'দান ও ফি জমা',mng:'তথ্যের কপি নামানো'};return [t,[['কোন বোতামে কী আছে',T.map(x=>`${x[0]}: ${x[2]==='open:adm:n'?'নতুন ভর্তি, কাগজ জমা ও ভর্তির পাতা সাজানো':x[2]==='open:routine:h'?'সবক, সাতসবক ও আমুখতার সময়':D[x[2].split(':')[1]]}।`)]]]},
  srep:()=>['শিক্ষার্থীদের রিপোর্ট',[['মাসিক রিপোর্ট',['হাজিরা ও পাঠ মূল্যায়ন থেকে নিজে তৈরি হয়, আলাদা কিছু লিখতে হয় না।','স্কেলে ৬০ থেকে ১০০ লেখা আছে। দাগ যেখানে থামে সেটাই শিশুর গড়।']],['বার্ষিক রিপোর্ট',['সারা বছরের হিসাব মাস ধরে এক পাতায়, সাথে পরীক্ষার ফলাফল।']],['ফেরত বাকি',['কার্ড বা রিপোর্ট দেওয়া হয়েছে কিন্তু স্বাক্ষরসহ ফেরত আসেনি, এমন নাম। ৭ দিন পার হলে লাল হয়।']]]],
  routine:()=>V.dp==='h'?['পড়ার সময়',[['হিফয বিভাগ',['এই সময়ে উস্তাদগণের পাঠ গ্রহণের ঘর খোলা থাকে।']]]]:['ক্লাস রুটিন',[['পুরো রুটিন',['+ ও − চেপে বা দুই আঙুলে রুটিন বড়-ছোট করা যায়। "পুরোটা দেখুন" চাপলে পুরো রুটিন পর্দায় ধরে যায়।','কোনো ক্লাসে চাপলে কিতাব, উস্তাদ ও সময় বদলানো যায়।']],['আজকের বদলি',['উস্তাদ ছুটিতে বা অনুপস্থিত থাকলে তাঁর ক্লাস এখানে নিজে ওঠে। ওই সময়ে যাঁরা খালি আছেন শুধু তাঁদের নাম দেখায়।','বদলি দিলে দৈনিক পাঠ মূল্যায়নেও নিজে বসে, আর ক্লাসটি বদলি উস্তাদের হিসাবে যায়।']],['বৃহস্পতিবারের রুটিন',['আলাদা রুটিন দিলে শুধু বৃহস্পতিবার সেটি চলে।']],['রুটিন সাজান',['ক্লাস যোগ, বদল ও বাদ দেওয়া। "ঘণ্টার সময়" থেকে ঘণ্টা বড়-ছোট করলে সব শ্রেণিতে একসাথে বদলায়।','কিতাবের নাম এখানে বদলালে মূল্যায়ন ও পরীক্ষার পাতাতেও সেটি যায়।']]]],
  exam:()=>V.dp==='h'?['পরীক্ষা ও ফলাফল',[['হিফয বিভাগ',['নম্বর তোলা, ফলাফল ও বোর্ড পরীক্ষা এখানে।']]]]:['পরীক্ষা ও ফলাফল',[['পরীক্ষার প্রস্তুতি',['পরীক্ষার নাম, তারিখ ও পূর্ণ নম্বর এখানে। প্রতি শ্রেণির কিতাব ক্লাস রুটিন থেকে নিজে আসে, বদলানোও যায়।']],['পরীক্ষার রুটিন',['প্রতি ঘরে চাপলে ওই শ্রেণির কিতাব আসে, টিক দিলেই তারিখে বসে। শুক্রবার ও ছুটির দিন নিজে বন্ধ থাকে।','সময় ও নির্দেশনা একবার লিখলে পরের পরীক্ষাতেও থেকে যায়।']],['প্রবেশপত্র',[`উপস্থিতি ${bn(XRU().min)}%-এর কম হলে নাম আলাদা থাকে, ফি জমার টিক দিলে প্রবেশপত্রে আসে।`]],['নম্বর তোলা',['উস্তাদের দেওয়া নম্বরের কার্ড দেখে কিতাব ধরে নম্বর লিখুন। মোট, গ্রেড ও স্থান নিজে হিসাব হয়।']],['রেজাল্ট কার্ড',['আগের পরীক্ষার পর থেকে হাজিরা ও পাঠের হিসাব কার্ডে নিজে বসে। পরামর্শের লেখা বদলানো যায়।','বার্ষিক পরীক্ষার কার্ডে বছরের সব পরীক্ষা পাশাপাশি থাকে।']]]],
@@ -788,13 +795,16 @@ function dSel(key,v,n){let o='';for(let i=0;i<n;i++){const k=addD(today(),-i);o+
 /* উস্তাদ ব্যবস্থাপনা: উস্তাদের সব কাজ এক বোতামে; আগে হাজিরা খোলে */
 const TM='উস্তাদ ব্যবস্থাপনা';
 /* অফিসের চার বোতামের ভেতর (২৪ ডিসেম্বর ২০২৬): নূরানী, হিফয, উস্তাদ, অফিস */
-const HUB={n:['নূরানী ব্যবস্থাপনা',[['দৈনিক পাঠ মূল্যায়ন','book','open:sheet','sheet'],['অভিভাবকদের খবর','send','open:gnw','gnw'],['ছুটি ও অনুপস্থিতি','door','open:leave'],['অভিভাবক তলব','mail','open:call','call'],['পরীক্ষা ও ফলাফল','award','open:exam:n'],['ক্লাস রুটিন','clock','open:routine:n','routine'],['শিক্ষার্থীদের রিপোর্ট','chart','open:srep'],['ভর্তি ও শিক্ষার্থী তথ্য','file','open:adm']]],
+/* নূরানীর চার বোতাম (২ জানুয়ারি ২০২৭, পরিচালকের কথায়): ভর্তি, একজনের সব, সবার কাগজ একসাথে, আর প্রতিদিনের কাজ।
+   রুটিন, শিক্ষার্থীর ছুটি, পরীক্ষা ও পঞ্জিকা এখন তালিমাত বিভাগে */
+const HUB={n:['নূরানী ব্যবস্থাপনা',[['ভর্তি','pen','open:adm:n'],['শ্রেণি ও শিক্ষার্থী','layers','open:adm'],['একসাথে প্রিন্ট','prn','open:ptg'],['দৈনিক কাজ','book','open:hub:nd','hub:nd']]],
+ nd:['দৈনিক কাজ',[['দৈনিক পাঠ মূল্যায়ন','book','open:sheet','sheet'],['অভিভাবকদের খবর','send','open:gnw','gnw'],['অভিভাবক তলব','mail','open:call','call'],['দরখাস্ত জমা','file','open:lapp','lapp'],['রিপোর্ট ফেরত','swap','open:sret','sret',1]]],
  h:['হিফয ব্যবস্থাপনা',[['ভর্তি ও শিক্ষার্থী তথ্য','file','open:hifz:adm'],['পড়ার সময়','clock','open:routine:h'],['পরীক্ষা ও ফলাফল','award','open:exam:h'],['শিক্ষার্থীদের রিপোর্ট','chart','open:hifz:rep']]],
  o:['অফিস ব্যবস্থাপনা',[['দাপ্তরিক কাগজপত্র','folder','open:docs'],['নোটিশ','bell','open:notice','notice'],['অর্থপ্রাপ্তি','coin','open:money'],['ব্যাকআপ ও মাদ্রাসার তথ্য','gear','open:mng']]]};
-const hubOf=()=>{if(!ses||ses.role!=='office')return '';const k=V.k2;if(k==='exam'||k==='routine')return V.dp||'n';return ({sheet:'n',adm:'n',leave:'n',call:'n',gnw:'n',xt:'n',rep:'n',srep:'n',hifz:'h',docs:'o',money:'o',mng:'o',notice:'o'})[k]||''};
-const hubN=h=>HUB[h][1].reduce((a,t)=>a+(t[3]?pendOf(t[3]):0),0);
-function hubGrid(T){const sh=landScr()&&innerHeight<520,n=T.reduce((a,t)=>a+(t[4]?2:1),0),c=sh||(wideScr()&&n>6)?4:2,b=n<=6||innerWidth>=560&&!sh;
-  return `<div class="main"><div class="grid${b?'':' stk'}" style="--c:${c}">${T.map(t=>card([t[0],'',t[1],t[3]?pendOf(t[3]):0,t[4]],b?1:0,0,t[2],t[4]?2:0)).join('')}</div></div>`}
+const hubOf=()=>{if(!ses||ses.role!=='office')return '';const k=V.k2;if(k==='exam'||k==='routine')return V.dp||'n';if(k==='hub')return V.h==='nd'?'n':'';return ({sheet:'nd',gnw:'nd',call:'nd',lapp:'nd',sret:'nd',adm:'n',ptg:'n',leave:'n',xt:'n',rep:'n',srep:'n',hifz:'h',docs:'o',money:'o',mng:'o',notice:'o'})[k]||''};
+const pB=w=>w.slice(0,4)==='hub:'?hubN(w.slice(4)):w==='lapp'?absL().length:w==='sret'?0:pendOf(w),hubN=h=>HUB[h][1].reduce((a,t)=>a+(t[3]?pB(t[3]):0),0);
+function hubGrid(T){const sh=landScr()&&innerHeight<520,n=T.reduce((a,t)=>a+(t[4]?2:1),0),c=sh?(n===6&&T.length===5?3:4):wideScr()&&n>6?4:2,b=n<=6||innerWidth>=560&&!sh;
+  return `<div class="main"><div class="grid${b?'':' stk'}" style="--c:${c}">${T.map(t=>card([t[0],'',t[1],t[3]?pB(t[3]):0,t[4]],b?1:0,0,t[2],t[4]?2:0)).join('')}</div></div>`}
 function vHub(){const [t,T]=HUB[V.h]||HUB.n;return ihead(t)+hubGrid(T)+foot}
 const TT={h:'উস্তাদগণের হাজিরা',lv:'উস্তাদগণের ছুটি',in:'উস্তাদগণের ফাইল',rp:'উস্তাদগণের রিপোর্ট'};
 function vTHub(){return ihead(TM)+hubGrid([['হাজিরা','list','tmt:h','tatt',1],['উস্তাদগণের ফাইল','file','tmt:in'],['মাসিক ও বার্ষিক রিপোর্ট','chart','tmt:rp']])+foot}
@@ -1131,7 +1141,7 @@ function vShCls(c){const k=V.k,ro=!isWork(k),x=sheet(k,c)||{att:{},m:{}},L=stOf(
 /* হাজিরার ঘর: খালি থাকলে এক চাপে উপস্থিত; দেওয়া থাকলে বাছাই আসে */
 function attTap(id){const k=V.k,s=sid(id);if(!isWork(k))return;if(attOf(s,k)===''){attSet(id,'P');return}showModal(attBox(id))}
 function attBox(id){const s=sid(id),k=V.k,a=atS(s,k),l=onLeave(s,k),x=(sheet(k,s.c)||{att:{}}).att[id];
-  return `<div class="mdl attm"><h3>${esc(s.n)}</h3>${l&&!x?`<p>${lvS(l)?'অসুস্থতার ছুটি':'ছুটি'} ${rgT(l.from,lvEnd(l))}</p><button class="go" data-act="ats:${id}:P">ফিরে এসেছে, উপস্থিত</button>`:`<div class="two2 hh"><button class="go ${a==='P'?'':'out'}" data-act="ats:${id}:P">${a==='P'?'✓ ':''}উপস্থিত</button><button class="go ${a==='A'||a==='E'?'':'out'}" data-act="ats:${id}:A">${a==='A'||a==='E'?'✓ ':''}অনুপস্থিত</button></div>`}<div class="two2 hh"><button class="go out" data-act="lvgo:${id}">${l&&!x?'ছুটির মেয়াদ বদলান':'ছুটি লিখুন'}</button><button class="go out" data-act="mclose">বন্ধ করুন</button></div></div>`}
+  return `<div class="mdl attm"><h3>${esc(s.n)}</h3>${l&&!x?`<p>${lvS(l)?'অসুস্থতার ছুটি':'ছুটি'} ${rgT(l.from,lvEnd(l))}</p><button class="go" data-act="ats:${id}:P">ফিরে এসেছে, উপস্থিত</button>`:`<div class="two2 hh"><button class="go ${a==='P'?'':'out'}" data-act="ats:${id}:P">${a==='P'?'✓ ':''}উপস্থিত</button><button class="go ${a==='A'||a==='E'?'':'out'}" data-act="ats:${id}:A">${a==='A'||a==='E'?'✓ ':''}অনুপস্থিত</button></div>`}<div class="two2 hh">${ses.role==='office'?'':`<button class="go out" data-act="lvgo:${id}">${l&&!x?'ছুটির মেয়াদ বদলান':'ছুটি লিখুন'}</button>`}<button class="go out" data-act="mclose">বন্ধ করুন</button></div></div>`}
 /* দরখাস্ত: না জানিয়ে অনুপস্থিত ছিল, বা ছুটির মেয়াদ শেষেও আসেনি, এমন কেউ ফিরলে */
 function askTx(id,d){const s=sid(id),r=absRun(s,d),l=r&&r.l||DB.leave.find(z=>z.sid===id&&lvBack(z)===d),t=l?`ছুটি শেষ হয়েছে ${dBn(lvEnd(l))} তারিখে, কিন্তু সময়মতো আসেনি।`:r&&r.n>1?`${rgT(r.f,r.k)}, ${bn(r.n)} দিন না জানিয়ে অনুপস্থিত ছিল।`:`${dBnW(d)} না জানিয়ে অনুপস্থিত ছিল।`;return t}
 function askApp(id,d){const s=sid(id),t=askTx(id,d);
@@ -1359,7 +1369,7 @@ function vLeave(){if(V.lm==='hl')return vCt();const T=today(),A=absL(),L=lvL(),S
   if(V.lm==='on'){const L1=L.filter(l=>l.from<=T),L2=L.filter(l=>l.from>T);
     return wrap('ছুটির মেয়াদ পরিবর্তন',(O.length?`<h4>ছুটি শেষ, এখনো আসেনি</h4>${ls(O.map(([s,r])=>lvRow(r.l,1)).join(''))}`:'')+(L1.length?`<h4>এখন ছুটিতে</h4>${ls(L1.map(l=>lvRow(l)).join(''))}`:'')+(L2.length?`<h4>আগাম ছুটি</h4>${ls(L2.map(l=>lvRow(l)).join(''))}`:'')+(O.length+L.length?'':none('এখন কেউ ছুটিতে নেই'))+(S.length?`<h4>আজ অসুস্থ</h4>${ls(S.map(s=>`<div class="row tir"><div class="tib"><b>${esc(s.n)}</b><span>${clN(s)}</span></div></div>`).join(''))}`:''))}
   const n=A.length,m=L.length+O.length,q=N.length,c=wideScr()||landScr()&&innerHeight<520?3:2;
-  return ihead(OT.leave)+`<div class="main adm"><div id="adb"><div class="grid" style="--c:${c}">${cdT('ছুটি লিখুন','আজ বা আগাম','lvp:new','pen')}${cdT('ছুটির মেয়াদ পরিবর্তন',m?bn(m)+' জন':'কেউ ছুটিতে নেই','lvp:on','swap','',m?'am2':'')}${cdT('অনুপস্থিতির খবর পাঠান',q?bn(q)+' জন বাকি':'বাকি নেই','lvp:nw','send','',q?'am2':'')}${cdT('দরখাস্ত জমা নিন',n?bn(n)+' জন বাকি':'বাকি নেই','lvp:ap','file','',n?'am2':'')}${cdT('ছুটির তালিকা','','lvp:hl','list','grid-column:span 2')}</div></div></div>`+foot}
+  return ihead(OT.leave)+`<div class="main adm"><div id="adb"><div class="grid" style="--c:${c}">${cdT('ছুটি লিখুন','আজ বা আগাম','lvp:new','pen')}${cdT('ছুটির মেয়াদ পরিবর্তন',m?bn(m)+' জন':'কেউ ছুটিতে নেই','lvp:on','swap','',m?'am2':'')}${cdT('অনুপস্থিতির খবর পাঠান',q?bn(q)+' জন বাকি':'বাকি নেই','lvp:nw','send','',q?'am2':'')}${cdT(ses.role==='tal'?'দরখাস্ত বাকি':'দরখাস্ত জমা নিন',n?bn(n)+' জন বাকি':'বাকি নেই','lvp:ap','file','',n?'am2':'')}${(ses.role==='tal'?'':cdT('ছুটির তালিকা','','lvp:hl','list','grid-column:span 2'))}</div></div></div>`+foot}
 function vLvNew(){const f=V.lf||(V.lf={c:'',sid:'',from:today(),d:'1',w:''}),o=[];for(let i=-7;i<60;i++){const k=addD(today(),i);if(isWork(k))o.push(k)}if(!o.includes(f.from))f.from=o.find(k=>k>=today())||o[0]||today();
   return wrap('ছুটি লিখুন',`<div class="form"><label>শ্রেণি<select data-in="lvf:c"><option value="">বেছে নিন</option>${DB.classes.map(c=>`<option value="${c.id}" ${f.c===c.id?'selected':''}>${esc(c.n)}</option>`).join('')}</select></label>
    <label>শিক্ষার্থী<select data-in="lvf:sid" ${f.c?'':'disabled'}><option value="">${f.c?'বেছে নিন':'আগে শ্রেণি বেছে নিন'}</option>${f.c?stOf(f.c).slice().sort(byRoll).map(s=>`<option value="${s.id}" ${f.sid===s.id?'selected':''}>${esc(s.n)}</option>`).join(''):''}</select></label>
@@ -1499,17 +1509,17 @@ function vPend(){const P=pending(),of=ses&&ses.role==='office',A=of?myMsgs().fil
   return wrap('আজকের ও বাকি কাজ',`<h4>প্রশাসনের দেওয়া কাজ</h4><div class="list">${A.map(msgRow).join('')||'<div class="empty">প্রশাসনের কোনো কাজ বাকি নেই</div>'}</div><button class="lk" data-act="open:inbox">প্রশাসনের আগের বার্তা ও কাজ দেখুন ›</button>
    <h4>বাকি কাজ</h4><div class="list">${rows||'<div class="empty">আলহামদুলিল্লাহ, কোনো কাজ বাকি নেই</div>'}</div>`)}
 
-const OVIEW={ntp:()=>vNtP(),gnw:()=>vGn(),hub:vHub,tatt:vTMng,sheet:vSheet,xt:vXt,leave:vLeave,call:vCall,money:vMoney,pend:vPend};
+const OVIEW={ptg:()=>vPtg(),tlk:()=>vTlk(),cal:()=>vCt(),lapp:()=>{V.lm='ap';return vLeave()},sret:()=>{V.sp='ret';return vSrN()},ntp:()=>vNtP(),gnw:()=>vGn(),hub:vHub,tatt:vTMng,sheet:vSheet,xt:vXt,leave:vLeave,call:vCall,money:vMoney,pend:vPend};
 function vOff(){return (OVIEW[V.k2]||vPend)()+(modal?`<div class="mbg">${modal}</div>`:'')}
 /* অফিসের প্রধান পাতা: এক ঘরে সব বাকি কাজ (২২ ডিসেম্বর ২০২৬) */
 function officeTop(){const P=pending().filter(p=>p.w!=='inbox'),T=today(),t=P.filter(p=>p.k===T).length,o=P.length-t,a=myMsgs().filter(msgOpen).length;
   const L=[a?`প্রশাসনের ${bn(a)}টি`:'',t?`আজকের ${bn(t)}টি`:'',o?`আগের দিনের ${bn(o)}টি`:''].filter(Boolean);
   return `<button class="note${o?' r':L.length?'':' ok'} nb" data-act="open:pend"><span><b>আজকের ও বাকি কাজ:</b> ${L.join(' · ')||'সব কাজ সম্পন্ন'}</span><span class="arr">›</span></button>`}
-function officeBadge(key){if(key.slice(0,4)==='hub:')return hubN(key.slice(4));if(key==='dap')return apprPend();if(key==='les')return hPend().length;if(key==='hat')return hatPend();if(key==='mtk')return mtkPend();if(key==='shab')return shPend();if(key==='grd')return grdPend();return ['tatt','sheet','rep','notice','gnw'].includes(key)?pendOf(key):0}
+function officeBadge(key){if(key.slice(0,4)==='hub:')return hubN(key.slice(4));if(key==='dap')return apprPend();if(key==='les')return hPend().length;if(key==='hat')return hatPend();if(key==='mtk')return mtkPend();if(key==='shab')return shPend();if(key==='grd')return grdPend();if(key==='routine:n')return pendOf('routine');if(key==='tlk')return isWork(today())?ntMiss(today()).length:0;return ['tatt','sheet','rep','notice','gnw'].includes(key)?pendOf(key):0}
 function offAct(a){const p=a.split(':');
   switch(p[0]){
-  case 'open':V={p:'o',k2:p[1],k:today()};if(p[2]){if(p[1]==='hub')V.h=p[2];else if(p[1]==='hifz')V.hft=V.hfx=p[2];else V.dp=p[2]}modal='';render();return true;
-  case 'back':if(V.p==='o'&&V.k2==='leave'&&V.lb&&!modal){V=V.lb;render();dgT();return true}if(V.p==='o'&&V.k2==='adm'&&V.sv&&!V.edit&&!modal&&V.dk&&V.dk.id===V.sv&&Object.keys(V.dk.m).length){showModal(`<div class="mdl"><h3>কাগজ জমা সংরক্ষণ হয়নি</h3><p>${Object.keys(V.dk.m).map(k=>esc((sfdL().find(d=>d.k===k)||{}).l)).join(', ')}</p><div class="two2 hh"><button class="go" data-act="sdok">সংরক্ষণ করুন</button><button class="go out" data-act="dkx">বাদ দিন</button></div></div>`);return true}if(V.p==='o'&&V.k2==='routine'&&V.rp==='tm'&&!V.cf){V.rp=V.rp0||'ed';V.tmw=null;modal='';render();dgT();return true}if(V.p==='o'&&V.kb&&((V.k2==='call'&&V.kf)||(V.k2==='exam'&&V.xs)||(V.k2==='srep'&&V.rs))){V=V.kb;modal='';render();return true}if(V.p==='o'&&V.k2==='docs'&&(V.dd||V.dret)){modal='';const sy=V.dret&&V.dret.sy;if(V.dret){V=V.dret}else{V.dd=null;V.df=null}render();if(sy){V.sy=0;const b=app.querySelector('.body');if(b)b.scrollTop=sy}return true}{const S={exam:V.dp==='h'?['xb']:['xe','xs','xk','xc','xq','xp'],sheet:V.fr?[]:['c','eod'],xt:['xm','c','xl'],leave:['ce','cm','lm'],call:V.fr?['kf']:['kf','kc','km'],adm:['edit','sset','sv','ac','ap'],srep:['rs','rc','sp'],hifz:['hed','hny','hrs'],routine:V.dp==='h'?['cf']:['cf','rk','ri','rn','rp'],docs:['dtab']}[V.k2];const q=ses&&ses.role==='office'&&S&&S.find(z=>V[z]);if(q){V[q]=q==='sset'&&V.sset!=='m'?'m':null;modal='';render();dgT();return true}}{const h=hubOf();V=V.fr?{p:'o',k2:'pend',k:today()}:h?{p:'o',k2:'hub',h,k:today()}:{p:'dash'}}modal='';render();return true;
+  case 'open':V={p:'o',k2:p[1],k:today()};if(p[2]){if(p[1]==='hub')V.h=p[2];else if(p[1]==='hifz')V.hft=V.hfx=p[2];else if(p[1]==='adm')V.av=p[2];else V.dp=p[2]}modal='';render();return true;
+  case 'back':if(V.p==='o'&&V.k2==='leave'&&V.lb&&!modal){V=V.lb;render();dgT();return true}if(V.p==='o'&&V.k2==='adm'&&V.sv&&!V.edit&&!modal&&V.dk&&V.dk.id===V.sv&&Object.keys(V.dk.m).length){showModal(`<div class="mdl"><h3>কাগজ জমা সংরক্ষণ হয়নি</h3><p>${Object.keys(V.dk.m).map(k=>esc((sfdL().find(d=>d.k===k)||{}).l)).join(', ')}</p><div class="two2 hh"><button class="go" data-act="sdok">সংরক্ষণ করুন</button><button class="go out" data-act="dkx">বাদ দিন</button></div></div>`);return true}if(V.p==='o'&&V.k2==='routine'&&V.rp==='tm'&&!V.cf){V.rp=V.rp0||'ed';V.tmw=null;modal='';render();dgT();return true}if(V.p==='o'&&V.kb&&((V.k2==='call'&&V.kf)||(V.k2==='exam'&&V.xs)||(V.k2==='srep'&&V.rs))){V=V.kb;modal='';render();return true}if(V.p==='o'&&V.k2==='docs'&&(V.dd||V.dret)){modal='';const sy=V.dret&&V.dret.sy;if(V.dret){V=V.dret}else{V.dd=null;V.df=null}render();if(sy){V.sy=0;const b=app.querySelector('.body');if(b)b.scrollTop=sy}return true}{const S={exam:V.dp==='h'?['xb']:['xe','xs','xk','xc','xq','xp'],sheet:V.fr?[]:['c','eod'],xt:['xm','c','xl'],leave:['ce','cm','lm'],call:V.fr?['kf']:['kf','kc','km'],adm:['edit','sset','sv','ac','ap','al1'],ptg:['c'],cal:['ce','cm'],srep:['rs','rc','sp'],hifz:['hed','hny','hrs'],routine:V.dp==='h'?['cf']:['cf','rk','ri','rn','rp'],docs:['dtab']}[V.k2];const q=ses&&(ses.role==='office'||ses.role==='tal')&&S&&S.find(z=>V[z]);if(q){V[q]=q==='sset'&&V.sset!=='m'?'m':null;modal='';render();dgT();return true}}{const h=hubOf();V=V.fr?{p:'o',k2:'pend',k:today()}:h?{p:'o',k2:'hub',h,k:today()}:{p:'dash'}}modal='';render();return true;
   case 'day':{const n=addD(V.k,+p[1]);if(n>=minDay()&&n<=today())V.k=n;render();return true}
   case 'tmt':V.tm=p[1]||'';V.bk=null;V.tid=V.tf=V.cf=V.al=null;V.gl=V.tse=V.tgo=V.tq=V.tqb=0;V.tp='';V.ox=V.te=null;modal='';render();return true;
   case 'tlvp':showModal(tLvPop(p[1]));return true;
@@ -1595,7 +1605,7 @@ function offAct(a){const p=a.split(':');
     Promise.race([LIVE?sync():Promise.resolve(),new Promise(q=>setTimeout(q,5000))]).catch(()=>{}).then(()=>{if(!ses||offLogout(1))return;ses=null;V={p:'home'};modal='';render()});return true}
   case 'outok':ses=null;V={p:'home'};modal='';render();return true;
   }
-  return tAct(a)||offAct2(a)||hAct(a)||hAct2(a)||hAct3(a)||hAct4(a)||hAct5(a)||hAct6(a)||hAct7(a)||hAct8(a)||dAct(a)||dAct2(a)||hoAct(a)||docAct(a)||exAct(a)||yAct(a)||p5Act(a)||nyAct(a)||dckAct(a)||syncAct(a)||docmAct(a)||moreAct(a)||demoAct(a)}
+  return ptAct(a)||tAct(a)||offAct2(a)||hAct(a)||hAct2(a)||hAct3(a)||hAct4(a)||hAct5(a)||hAct6(a)||hAct7(a)||hAct8(a)||dAct(a)||dAct2(a)||hoAct(a)||docAct(a)||exAct(a)||yAct(a)||p5Act(a)||nyAct(a)||dckAct(a)||syncAct(a)||docmAct(a)||moreAct(a)||demoAct(a)}
 function offIn(el){const [a,b]=el.dataset.in.split(':'),v=el.value;if(a==='lvq'){if(V.lx){V.lx.n=parseInt(en(v),10)||0;document.getElementById('lvp').innerHTML=lvPv();document.getElementById('lve').textContent=''}return}
   switch(a){
   case 'tain':case 'taout':{const f=a==='tain'?'in':'out',k=V.k,cur=(((DB.ta[k]||{})[b])||{})[f]||'',[h,m]=cur?cur.split(':'):['',''];
@@ -1732,13 +1742,57 @@ function admBody(){const q=(V.q||'').trim().replace(/\s+/g,' ');
   if(q){const L=DB.st.concat(nyL()).filter(s=>s.n.replace(/\s+/g,' ').includes(q)||(s.idno&&en(s.idno)===en(q)));return `<div class="adsr"><div class="list lg">${L.sort(byRoll).map(s=>admRow(s,1)).join('')||'<div class="empty">এই নামে কেউ নেই</div>'}</div></div>`}
   const n=DB.classes.length,c=landScr()&&innerHeight<520?Math.min(4,n):wideScr()&&n>4?4:2,gap=n%c;
   return `<div class="grid${n>6?' stk':''}" style="--c:${c}">${DB.classes.map((x,i)=>`<button class="cd${n<=6?' big':''} cn"${gap&&i===n-1?` style="grid-column:span ${c-gap+1}"`:''} data-act="acls:${x.id}"><span class="ic">${svg('layers')}</span><span><b>${esc(x.n)}</b><em>${bn(admL(x.id).length)} জন</em></span></button>`).join('')}</div>`}
-function vAdm(){const T='ভর্তি ও শিক্ষার্থী তথ্য';
+/* ---------- একসাথে প্রিন্ট (২ জানুয়ারি ২০২৭, পরিচালকের কথায়) ----------
+   পুরো শ্রেণির, বা নাম বেছে কয়েকজনের কাগজ এক জায়গা থেকে। কাকে দেওয়া যাবে সেই সিদ্ধান্ত তালিমাত বিভাগের:
+   উপস্থিতি কম বলে যাদের পরীক্ষা বাতিল ছিল, তারা অনুমতি পেলে (exX.fee) নাম নিজে এখানে আসে; প্রবেশপত্র বের হলে exX.pr বসে */
+const ptOk=ex=>ex?DB.classes.flatMap(c=>exSt(c.id)).filter(s=>{const x=exX(ex,s.id);return x.fee&&!x.pr}):[];
+const ptAll=()=>(V.c==='*'?DB.classes.flatMap(c=>stOf(c.id).slice().sort(byRoll)):stOf(V.c).slice().sort(byRoll)),ptSel=()=>V.pick?ptAll().filter(s=>V.pick[s.id]):ptAll();
+function vPtg(){const ex=exCur();
+  if(!V.c){const C=DB.classes.filter(c=>stOf(c.id).length),n=C.length+1,c=landScr()&&innerHeight<520?Math.min(4,n):wideScr()&&n>4?3:2,gap=n%c,w=ptOk(ex);
+    return ihead('একসাথে প্রিন্ট')+`<div class="main adm">${w.length?`<div class="note am tall"><span><b>তালিমাত বিভাগ অনুমতি দিয়েছে · ${bn(w.length)} জনের প্রবেশপত্র বাকি</b><span class="ptn">${w.map(s=>esc(s.n)).join(', ')}</span></span><button class="sm on" data-act="ptw">প্রিন্ট করুন</button></div>`:''}<div id="adb"><div class="grid${n>6?' stk':''}" style="--c:${c}">${C.map(z=>cdT(z.n,bn(stOf(z.id).length)+' জন','ptc:'+z.id,'layers')).join('')}${cdT('নাম বেছে নিন','সব শ্রেণি থেকে','ptc:*','check',gap?`grid-column:span ${c-gap+1}`:'')}</div></div></div>`+foot}
+  const L=ptAll(),S=ptSel(),n=S.length,one=V.c!=='*',K=[['d25','আইডি কার্ড'],['d13','অভিভাবক কার্ড'],['ad','প্রবেশপত্র'],['rc','রেজাল্ট কার্ড']].concat(one&&!V.pick?[['mr','মেধা তালিকা']]:[],[['mo','মাসিক রিপোর্ট'],['yr','বার্ষিক রিপোর্ট']]);
+  const tick=s=>{const on=!!V.pick[s.id];return `<button class="ck2 ${on?'on':''}" data-act="ptk:${s.id}" aria-pressed="${on}"><i>${on?'✓':''}</i><span>${esc(s.n)}</span></button>`};
+  return wrap(one?`${esc(cls(V.c).n)} · একসাথে প্রিন্ট`:'নাম বেছে প্রিন্ট',`${one?`<div class="seg big2"><button class="${V.pick?'':'on P'}" data-act="ptp:0">সবাই · ${bn(L.length)} জন</button><button class="${V.pick?'on P':''}" data-act="ptp:1">কয়েকজন${V.pick?' · '+bn(n)+' জন':''}</button></div>`:`<div class="shtop"><b>${n?bn(n)+' জন বাছা হয়েছে':'নামে চাপ দিয়ে বেছে নিন'}</b>${n?'<button class="sm" data-act="ptp:1">সব বাদ দিন</button>':''}</div>`}
+   ${V.pick?DB.classes.filter(c=>!one||c.id===V.c).map(c=>{const Q=L.filter(s=>s.c===c.id);return Q.length?`${one?'':`<h4>${esc(c.n)}</h4>`}<div class="stk2">${Q.map(tick).join('')}</div>`:''}).join(''):''}
+   <h4>কোন পরীক্ষা ও কোন মাস</h4><div class="two2 hh pts">${ex?`<select class="xsel" data-in="xsel" aria-label="কোন পরীক্ষা">${exS().map(e=>`<option value="${e.id}" ${e.id===ex.id?'selected':''}>${xNm(e)}</option>`).join('')}</select>`:''}<select class="xsel" data-in="mo" aria-label="মাস">${monthOpts(V.mo||thisMonth())}</select></div>
+   <h4>কী প্রিন্ট হবে</h4><div class="spg pp">${K.map(([k,l])=>`<button data-act="ptx:${k}" ${n?'':'disabled'}>${l}</button>`).join('')}</div>`)}
+function ptAd(ex,S){const ok=S.filter(s=>!exLow(ex,s)&&exSt(s.c).some(z=>z.id===s.id)),no=S.length-ok.length,I=new Set(ok.map(s=>s.id)),A=DB.classes.flatMap(c=>admitList(ex,'n',c.id,s=>I.has(s.id)));
+  if(!A.length){toast('এদের কারও প্রবেশপত্র দেওয়ার অনুমতি নেই');return}
+  let ch=0;ok.forEach(s=>{if(exX(ex,s.id).fee&&!exX(ex,s.id).pr){exXW(ex,s.id).pr=today();ch=1}});if(ch){save();render()}
+  printHTML('<style>@page{size:A4 portrait;margin:0}</style>'+admitPages(ex,A));if(no)toast(`${bn(no)} জন বাদ পড়েছে: পরীক্ষা নেই বা তালিমাত বিভাগের অনুমতি বাকি`)}
+function ptAct(a){const p=a.split(':');if(!/^pt[cpkxw]$/.test(p[0]))return false;
+  if(p[0]==='ptc'){V.c=p[1];V.pick=p[1]==='*'?{}:null;render();dgT();return true}
+  if(p[0]==='ptp'){V.pick=+p[1]?{}:null;render();return true}
+  if(p[0]==='ptk'){if(V.pick[p[1]])delete V.pick[p[1]];else V.pick[p[1]]=1;render();return true}
+  const ex=exCur();if(p[0]==='ptw'){ptAd(ex,ptOk(ex));return true}
+  const S=ptSel(),k=p[1],no=t=>{toast(t);return true};if(!S.length)return no('আগে নাম বেছে নিন');
+  if(k==='d25'||k==='d13'){const d=DOCS.D[k];if(!docOpen(k)){lockBox(d.g,k);return true}const f0=V.df,d0=V.dd;V.df=newDf(k);V.df.ids=S.map(s=>s.id);V.dd=k;printHTML(`<style>@page{size:A4 ${d.l?'landscape':'portrait'};margin:0}</style>`+docHTML(k,1));V.df=f0;V.dd=d0;return true}
+  if(k==='mo'){const mo=V.mo||thisMonth();printHTML(S.map(s=>srHTML(s,mo)).join(''));return true}
+  if(k==='yr'){const y=today().slice(0,4);printHTML(S.map(s=>srYr(s,y)).join(''));return true}
+  if(!ex)return no('কোনো পরীক্ষা যোগ করা হয়নি');
+  if(k==='ad'){ptAd(ex,S);return true}
+  if(k==='mr'){if(!exRes(ex,V.c).some(r=>r.has))return no('এই পরীক্ষার নম্বর এখনো ওঠেনি');printHTML(xMrP(ex,V.c));return true}
+  const I=new Set(S.map(s=>s.id)),H=DB.classes.flatMap(c=>exRes(ex,c.id).filter(r=>r.has&&I.has(r.s.id)).map(r=>exCard(ex,r.s)));if(!H.length)return no('এই পরীক্ষার নম্বর এখনো ওঠেনি');printHTML(H.join(''));return true}
+
+/* ---------- পাঠদানের খোঁজ (তালিমাত বিভাগ) ---------- */
+function vTlk(){const k=V.k,ro=!isWork(k),M=daysIn(thisMonth()),R=ntT().map(t=>[t,ntCols(t.id,k),ntAc(t.id,k)]).filter(z=>z[1].length+z[2].length);
+  const st=z=>{const o=ntSt(z,k);return !o.p?['mut2','হাজিরা ওঠেনি']:o.d&&!o.e?['okt','✓ জমা · '+tBn(o.d.at)]:!o.e?['okt','✓ দেওয়া হয়েছে']:o.e<o.p?['am2',bn(o.e)+' জনের বাকি']:['rdt','বাকি']};
+  const B=DB.classes.filter(c=>!LO(c)).map(c=>{let ok=0,all=0;stOf(c.id).forEach(s=>stAtt(s,M).sb.forEach(b=>{ok+=b.o;all+=b.a}));return [c,all?pct(ok,all):null]}).filter(z=>z[1]!==null).sort((a,b)=>b[1]-a[1]);
+  return wrap('পাঠদানের খোঁজ',dayBar()+(ro?roBar(k):R.length?`<h4>কোন উস্তাদের কী অবস্থা</h4><div class="list lg tlk">${R.map(([t,Z,A])=>{const w=Z.map(z=>[z,st(z)]).concat(A.map(z=>[z,acL(k,z.c.id).some(x=>x.by===t.id)?['okt','✓ লেখা হয়েছে']:['am2','লেখা বাকি']])),bad=w.some(x=>x[1][0]!=='okt');return `<div class="row ab ${bad?'':'gd'}"><div class="rn"><b>${esc(t.n)}</b>${w.map(([z,e])=>`<span>${esc(z.c.n)} · ${esc(SN(z.q.s))} <i class="${e[0]}">${e[1]}</i></span>`).join('')}</div></div>`}).join('')}</div>`:'<div class="empty">এই দিনে কোনো ক্লাস নেই</div>')
+   +(B.length?`<h4>এ মাসে কোন শ্রেণি কতটুকু পেরেছে</h4><div class="sub">${B.map(([c,v])=>`<div class="br2"><span>${esc(c.n)}</span>${barH(v)}</div>`).join('')}</div>`:''))}
+
+/* ভর্তির পাতা: শুধু ভর্তি */
+const adNew=()=>DB.st.concat(nyL()).filter(s=>(s.at||'')>=addD(today(),-60)).sort((a,b)=>a.at<b.at?1:-1),adDoc=()=>DB.st.concat(nyL()).filter(sMiss).sort((a,b)=>a.c<b.c?-1:a.c>b.c?1:byRoll(a,b));
+function vAdN(){if(V.al1){const L=V.al1==='doc'?adDoc():adNew();return wrap(V.al1==='doc'?'কাগজ জমা বাকি':'সম্প্রতি ভর্তি',L.length?`<div class="list lg">${L.map(s=>admRow(s,1)).join('')}</div>`:`<div class="empty">${V.al1==='doc'?'কারও কাগজ বাকি নেই':'গত ৬০ দিনে কেউ ভর্তি হয়নি'}</div>`)}
+  const n=adNew().length,m=adDoc().length,c=landScr()&&innerHeight<520?4:2;
+  return ihead('ভর্তি')+`<div class="main adm"><div id="adb"><div class="grid" style="--c:${c}">${cdT('নতুন ভর্তি','','adnew','pen')+cdT('সম্প্রতি ভর্তি',n?bn(n)+' জন':'কেউ নেই','adl:new','list')+cdT('কাগজ জমা বাকি',m?bn(m)+' জন':'বাকি নেই','adl:doc','folder','',m?'am2':'')+cdT('ভর্তির পাতা সাজান','','adset','sliders')}</div></div></div>`+foot}
+function vAdm(){const T='শ্রেণি ও শিক্ষার্থী';
   if(V.edit)return vAdmEdit();if(V.sset)return vAdmSet();if(V.sv&&sidA(V.sv))return vStu(sidA(V.sv));
+  if(V.av==='n')return vAdN();
   if(V.ap==='old')return wrap('আগের বছর',vOldN());
   const yr=lateY()||nyL().length?`<div class="seg big2 adyr">${[['c',DB.yN],['n',DB.yN+1]].map(([k,y])=>`<button class="${admNY()===(k==='n')?'on P':''}" data-act="adyr:${k}">শিক্ষাবর্ষ ${bn(y)}</button>`).join('')}</div>`:'';
-  if(V.ac){const L=admL(V.ac),c=cls(V.ac);return wrap(esc(c.n)+' · '+bn(L.length)+' জন',`<div class="list lg">${L.map(s=>admRow(s)).join('')||'<div class="empty">আগের পাতার "ভর্তি করুন" বোতাম থেকে ভর্তি করলে নাম এখানে আসবে</div>'}</div>`)}
-  return ihead(T)+`<div class="main adm"><input type="text" class="srch" placeholder="নাম লিখে খুঁজুন" value="${esc(V.q||'')}" data-in="aq" aria-label="নাম লিখে খুঁজুন">${yr}<div id="adb">${admBody()}</div>
-   <button class="go" data-act="adnew">ভর্তি করুন</button><button class="go out" data-act="adset">ভর্তির পাতা সাজান</button>${Object.keys(AR().n).length?'<button class="go out" data-act="apv2:old">আগের বছর</button>':''}</div>`+foot}
+  if(V.ac){const L=admL(V.ac),c=cls(V.ac);return wrap(esc(c.n)+' · '+bn(L.length)+' জন',`<div class="list lg">${L.map(s=>admRow(s)).join('')||'<div class="empty">"ভর্তি" বোতাম থেকে ভর্তি করলে নাম এখানে আসবে</div>'}</div>`)}
+  return ihead(T)+`<div class="main adm"><input type="text" class="srch" placeholder="নাম লিখে খুঁজুন" value="${esc(V.q||'')}" data-in="aq" aria-label="নাম লিখে খুঁজুন">${yr}<div id="adb">${admBody()}</div>${Object.keys(AR().n).length?'<button class="go out" data-act="apv2:old">আগের বছর</button>':''}</div>`+foot}
 /* এক শিক্ষার্থীর পাতা (১ জানুয়ারি ২০২৭, পরিচালকের কথায়): ঘর ছাড়া সাজানো তথ্য, কাগজ জমা, নিচে সব কাগজ এক জায়গায়।
    ভর্তি জমার পর তালা: অফিস আগের লেখা বা টিক বদলাতে চাইলে DB.appr-এ আবেদন যায় {k:'stu',sid,ch:[{k,o,n}]}; খালি ঘর পূরণ ও নতুন টিকে লাগে না */
 const ckG=(s,f,dr)=>`<div class="stk2">${sfdL().map(d=>{const on=!!(s.doc||{})[d.k]||!!(dr||{})[d.k];return `<button class="ck2 ${on?'on':''}" data-act="${f(d.k)}" aria-pressed="${on}"><i>${on?'✓':''}</i><span>${esc(d.l)}</span></button>`}).join('')}</div>`;
@@ -1774,10 +1828,11 @@ function vStu(s){const no=sfOn().filter(f=>!String(s[f.k]||'').trim()),n=waN(s.w
    ${w?`<div class="scb"><b>প্রশাসনের অনুমোদনের অপেক্ষায়</b>${scSt(w)}<button class="sm" data-act="scx:${s.id}">আবেদন ফিরিয়ে নিন</button></div>`:rj&&rj.res==='no'&&(rj.rd||rj.d)>=addD(today(),-3)?`<div class="scb no"><b>${dBn(rj.rd||rj.d)} তারিখে আবেদনটি প্রশাসন ফেরত দিয়েছেন</b>${scSt(rj)}</div>`:''}
    ${gone?'':`<div class="two2 hh stw"><button class="go" data-act="aded:${s.id}">তথ্য বদলান</button>${n?`<a class="go out" href="https://wa.me/${n}" target="_blank" rel="noopener">WhatsApp খুলুন</a>`:''}</div>`}
    <h4>কাগজ জমা${m?` · <span class="am2">${bn(m)}টি বাকি</span>`:' · সব জমা হয়েছে'}</h4>${ckG(s,k=>'sdk:'+s.id+':'+k,DK)}${nd?`<button class="go" data-act="sdok" style="margin-top:10px">${bn(nd)}টি কাগজ জমা সংরক্ষণ করুন</button>`:''}
+   ${s.ny||gone?'':(a=>a.tot?`<h4>এ বছরের হাজিরা</h4><div class="stu4">${sbox([[bn(a.P),'উপস্থিত','ok'],[bn(a.A),'অনুপস্থিত',a.A?'al':''],[bn(a.L+a.S),'ছুটি'],[bn(a.rate)+'%','হার']])}</div>`:'')(stAtt(s,srDays(today().slice(0,4))))}
    ${clHist(s)}
    <h4>সঙ্গে সঙ্গে প্রিন্ট</h4>${B(SQ,'spq')}
    <h4>লিখে প্রিন্ট</h4>${B(SW,'dstu')}
-   <h4>ফলাফল ও রিপোর্ট</h4>${B([['x1','রেজাল্ট কার্ড','xst:'+s.id],['x2','মাসিক রিপোর্ট','xsr:'+s.id]],'')}
+   <h4>ফলাফল ও রিপোর্ট</h4>${B([['x1','রেজাল্ট কার্ড','xst:'+s.id],['x2','মাসিক রিপোর্ট','xsr:'+s.id],['x3','বার্ষিক রিপোর্ট','xsy:'+s.id]].concat(gone||s.ny?[]:[['x4','অভিভাবক তলব করুন','skc:'+s.id]]),'')}
    ${gone||w&&w.k==='stux'?'':`<button class="lk rdt2" data-act="sgo:${s.id}">তালিকা থেকে বাদ দিন</button>`}`)}
 /* নতুন ভর্তি ও তথ্য বদল: ছোট ঘর, পাশাপাশি */
 function nxId(ny){const y=String(ny?DB.yN+1:DB.yN).slice(2);let m=0;DB.st.concat(DB.hst||[],DB.nadm,DB.sgone||[],Object.values(AR().n).flatMap(a=>a.st)).forEach(s=>{const z=/^(\d\d)-(\d+)$/.exec(en(s.idno||'').trim());if(z&&z[1]===y)m=Math.max(m,+z[2])});return y+'-'+String(m+1).padStart(3,'0')}
@@ -1823,7 +1878,7 @@ function adSave(){const s=V.edit,e=document.getElementById('see');s.n=(s.n||'').
     const w=scP(s.id);(w&&w.ch||[]).forEach(c=>{if(/^doc:/.test(c.k))ch.push(c)});if(ch.length||w&&w.k==='stu')scSend(o,ch);save();V.edit=null;V.sv=s.id;render();dgT();
     if(ch.length)showModal(`<div class="mdl"><h3>প্রশাসনের কাছে পাঠানো হয়েছে</h3><div class="scl">${ch.map(c=>scRow(o,c)).join('')}</div><p>অনুমোদন দিলে তবেই বদলাবে। ততক্ষণ আগের তথ্যই থাকবে।${fl?'<br>খালি ঘরে যা লিখেছেন, তা এখনই বসেছে।':''}</p><button class="go" data-act="mclose">ঠিক আছে</button></div>`);else toast(fl?'সংরক্ষণ করা হয়েছে':'কিছু বদলানো হয়নি');return true}
   if(s.ny){if(nw){s.id='s'+Date.now();s.at=today()}nySave(s,'n')}else{if(nw){s.id='s'+Date.now();s.at=today();DB.st.push(Object.assign({},s))}else{const o=sidA(s.id);Object.assign(o,s);if(!s.gp)delete o.gp;if(!s.ph)delete o.ph}save()}
-  V.yr=s.ny?'n':'c';V.ac=s.c;V.edit=null;V.sv=s.id;render();dgT();toast(nw?'ভর্তি জমা হয়েছে':'সংরক্ষণ করা হয়েছে');return true}
+  V.yr=s.ny?'n':'c';V.ac=V.av==='n'?null:s.c;V.edit=null;V.sv=s.id;render();dgT();toast(nw?'ভর্তি জমা হয়েছে':'সংরক্ষণ করা হয়েছে');return true}
 function cardHTML(s,g){const C=clP(s);
   return `<div class="idc"><div class="ich"><img src="logo.webp" alt=""><div><b>${MADRASA}</b><span>${g?'অভিভাবক কার্ড':'শিক্ষার্থী পরিচয়পত্র'} · নূরানী বিভাগ</span></div></div>
   <div class="icb">${g?`<p><i>শিক্ষার্থী</i>${esc(s.n)}</p><p><i>শ্রেণি · রোল</i>${C} · ${bn(s.roll||'')}</p><p><i>নিতে আসবেন</i>${esc(s.pn||'')}${s.pr?' ('+esc(s.pr)+')':''}</p><p><i>মোবাইল</i>${bn(s.pm||'')}</p>`
@@ -1875,7 +1930,7 @@ const hEn=(a,b)=>a===b?dBn(a):a.slice(0,7)===b.slice(0,7)?`${bn(kD(a).getDate())
 function vCt(){const y=ctY(),L=hlY(y),T=today(),Y=[+T.slice(0,4),+T.slice(0,4)+1].map(String).concat(HL().map(h=>h.from.slice(0,4))).filter((z,i,A)=>A.indexOf(z)===i).sort();
   if(V.ce)return vCtEd();if(V.cm)return vCtMn(L);
   const [a,b]=hSum(L),row=h=>`<button class="row lnk xkr ${h.to<T?'':hK(h)==='h'?'gd':'lvn'}" data-act="cto:${h.id}"><div class="rn"><b>${esc(h.n)}</b><span>${h.nd?csT(h):h.from===h.to?dBnW(h.from):hEn(h.from,h.to)}</span><span>${h.nd?'':hjT(h.from,h.to)}</span></div>${hK(h)==='s'?'':`<b class="ctd">${bn(hD(h.from,h.to).length)} দিন</b>`}</button>`,sec=(k,t)=>{const Q=L.filter(h=>hK(h)===k);return Q.length?`<h4>${t}</h4><div class="list lg">${Q.map(row).join('')}</div>`:''};
-  return wrap('ছুটির তালিকা',`<select class="xsel" data-in="cty" aria-label="কোন বছর">${Y.map(z=>`<option value="${z}" ${z===y?'selected':''}>${bn(z)} সাল</option>`).join('')}</select>
+  return wrap(V.k2==='cal'?'বার্ষিক পঞ্জিকা':'ছুটির তালিকা',`<select class="xsel" data-in="cty" aria-label="কোন বছর">${Y.map(z=>`<option value="${z}" ${z===y?'selected':''}>${bn(z)} সাল</option>`).join('')}</select>
    ${L.length?`<div class="xth"><b>মোট ছুটি ${bn(a)} দিন</b><span>শুক্রবার বাদে ${bn(b)} দিন</span></div>`:''}
    <div class="two2 xr2" style="margin:0 0 4px"><button class="go" data-act="ctn">নতুন যোগ করুন</button><button class="go out" data-act="ctm">চাঁদ দেখে মিলান</button></div>
    ${L.length?(hTop(L).length?`<h4>শিক্ষাবর্ষ</h4><div class="list lg">${hTop(L).map(row).join('')}</div>`:'')+sec('h','ছুটি')+sec('x','ক্লাস নেই, ছুটি হিসেবে গোনা হয় না')+sec('e','পরীক্ষা')+`<div class="mut2" style="margin:8px 0">প্রতি শুক্রবার নিজে বন্ধ থাকে। কোনো নামে চাপলে বদলানো, মোছা বা অভিভাবকদের জানানো যায়।</div><div class="two2 xr2" style="margin:0"><button class="go" data-act="ctp">প্রিন্ট করুন</button><button class="go" data-act="cts">অভিভাবকদের পাঠান</button></div>`:'<div class="empty">এই বছরের তালিকা এখনো লেখা হয়নি</div>'}`)}
@@ -2027,6 +2082,8 @@ function offAct2(a){const p=a.split(':');
   case 'adv':V.sv=p[1];render();dgT();return true;
   case 'adyr':V.yr=p[1];render();return true;
   case 'adgp':V.edit.gp=p[1];render();return true;
+  case 'adl':V.al1=p[1];render();dgT();return true;
+  case 'skc':V={p:'o',k2:'call',k:today(),kf:clForm(p[1]),kb:V};render();dgT();return true;
   case 'adset':V.sset=p[1]||'m';render();dgT();return true;
   case 'sdk':{const x=sidA(p[1]),k=p[2];if(!V.dk||V.dk.id!==x.id)V.dk={id:x.id,m:{}};const M=V.dk.m;
     if((x.doc||{})[k]){if(roleIs('dir')){scSet(x,'doc:'+k,0);save();render();return true}
@@ -3032,9 +3089,10 @@ let exN=()=>DB.exams.filter(e=>e.dept!=='h'),exH=()=>DB.exams.filter(e=>e.dept!=
 const QGr=p=>QG.find(g=>p>=g[0])[1];
 function admitPages(ex,list){const ti=/বার্ষিক/.test(ex.n)?'বার্ষিক':/দ্বিতীয়/.test(ex.n)?'দ্বিতীয় সাময়িক':/প্রথম/.test(ex.n)?'প্রথম সাময়িক':String(ex.n).replace(/\s*পরীক্ষা.*$/,''),o=[];
   for(let i=0;i<list.length;i+=4)o.push(LTR.d21({exam:ti},list.slice(i,i+4),0));return o.join('')}
-function admitList(ex,dept,c){const y=bn(today().slice(0,4));
+function xMrP(ex,c){return '<style>@page{size:A4 portrait;margin:9mm}</style>'+`<div class="xml ${exRes(ex,c).filter(r=>r.has).length>22?'t1':''}">${prtHead(`${esc(cls(c).n)} শ্রেণির মেধা তালিকা · ${xNm(ex)}`)}${xMrT(ex,c,1)}<div class="sg"><div><span>নাজিমে তালিমাত</span></div><div><span>পরিচালক</span></div></div></div>`}
+function admitList(ex,dept,c,F){const y=bn(today().slice(0,4));
   if(dept==='h')return hOf(c).map((s,i)=>({sess:y,name:s.n,father:s.fa||'',dept:'হিফয',cls:'গ্রুপ '+s.g,roll:bn(i+1),sid:bn(s.idno||'')}));
-  return exSt(c).filter(s=>!exLow(ex,s)).map(s=>({sess:y,name:s.n,father:s.fa||'',dept:'নূরানী',cls:clP(s),roll:bn(s.roll||''),sid:bn(s.idno||'')}))}
+  return exSt(c).filter(s=>!exLow(ex,s)&&(!F||F(s))).map(s=>({sess:y,name:s.n,father:s.fa||'',dept:'নূরানী',cls:clP(s),roll:bn(s.roll||''),sid:bn(s.idno||'')}))}
 function admView(ex,dept,c){const L=admitList(ex,dept,c);return `<div class="info">${dept==='h'?'গ্রুপ '+c:cls(c).n+' শ্রেণি'}-এর ${bn(L.length)} জনের প্রবেশপত্র · প্রতি পাতায় ৪টি · নাম, পিতার নাম, রোল ও আইডি আপনা-আপনি বসবে।</div><button class="go" data-act="admpr:${dept}:${c}">প্রবেশপত্র প্রিন্ট করুন</button><div class="dprev">${admitPages(ex,L.slice(0,4))}</div>`}
 /* বার্ষিক ফলাফলপত্র */
 function annData(s){return exS().slice(0,3).map(ex=>{const a=stAtt(s,exPer(ex).D),r=exRes(ex,s.c).find(z=>z.s.id===s.id)||{},rd=exRd(a);return {n:ex.n,avg:r.has?r.p:null,g:r.g,rank:r.rank,has:r.has,att:a.tot?a.rate:null,rd}})}
@@ -3224,7 +3282,7 @@ function xAct(p){const ex=exCur(),er=t=>{const e=document.getElementById('xer');
     const G0=GRL();for(let i=0;i<G0.length;i++){const t=document.getElementById('xg_'+i).value.trim(),n=i===G0.length-1?0:parseInt(en(document.getElementById('xp_'+i).value).trim(),10);if(!t||!(n>=0&&n<=100)||(i&&n>=g[i-1][0]))return er('গ্রেডের সংখ্যা বড় থেকে ছোট হতে হবে');g.push([n,t])}DB.xru=o;DB.xgr=g;V.xp='prep';save();toast('নিয়ম সংরক্ষণ হয়েছে');return go()}
   case 'xfe':{const x=exXW(ex,p[1]);if(x.fee)delete x.fee;else x.fee=today();save();render();return true}
   case 'xmd':{const b=app.querySelector('.xmk input.bad');if(b){b.focus();return er('লাল ঘরের নম্বর ঠিক করুন')}V.xk=null;save();toast('নম্বর জমা হয়েছে');return go()}
-  case 'xmp':printHTML('<style>@page{size:A4 portrait;margin:9mm}</style>'+`<div class="xml ${exRes(ex,V.xc).filter(r=>r.has).length>22?'t1':''}">${prtHead(`${esc(cls(V.xc).n)} শ্রেণির মেধা তালিকা · ${xNm(ex)}`)}${xMrT(ex,V.xc,1)}<div class="sg"><div><span>নাজিমে তালিমাত</span></div><div><span>পরিচালক</span></div></div></div>`);return true;
+  case 'xmp':printHTML(xMrP(ex,V.xc));return true;
   case 'xrp':printHTML(exRes(ex,V.xc).filter(r=>r.has).map(r=>exCard(ex,r.s)).join(''));return true;
   case 'xr1':printHTML(exCard(ex,sid(V.xs)),'',V.xs);return true;
   case 'xwp':xSend(ex,sid(V.xs));return true;
@@ -3233,6 +3291,7 @@ function xAct(p){const ex=exCur(),er=t=>{const e=document.getElementById('xer');
   case 'xst':{const s=sidA(p[1]),E=exS().filter(e=>(exRes(e,s.c).find(r=>r.s.id===s.id)||{}).has);V={p:'o',k2:'exam',dp:'n',k:today(),xp:'rc',xc:s.c,xs:s.id,ex:E.length?E[E.length-1].id:'',kb:V};return go()}
   case 'xrc':V={p:'o',k2:'exam',dp:'n',k:today(),xp:exCur()?'rc':null};return go();
   case 'xrb':printHTML(exBlank(sidA(V.xs)));return true;
+  case 'xsy':{const s=sidA(p[1]);V={p:'o',k2:'srep',k:today(),sp:'yr',rs:s.id,rc:s.c,kb:V};return go()}
   case 'xsr':{const s=sidA(p[1]);V={p:'o',k2:'srep',k:today(),sp:'mo',rs:s.id,rc:s.c,kb:V};return go()}
   }return false}
 function xInp(el,p){const v=el.value;if(p[0]==='xsel'){V.ex=v;V.xk=null;render();return true}
@@ -3243,7 +3302,7 @@ function xInp(el,p){const v=el.value;if(p[0]==='xsel'){V.ex=v;V.xk=null;render()
     const M=DB.mk[ex.id]=DB.mk[ex.id]||{};if(t===''){if(M[p[1]])delete M[p[1]][k.i]}else(M[p[1]]=M[p[1]]||{})[k.i]=+t;el.closest('.row').classList.toggle('gd',t!=='');save();return true}
   return false}
 OVIEW.exam=vExamAll;
-function exAct(a){const p=a.split(':');if(/^x(pg|cl|kt|s|ed|nm|sv|dl|dk|bk|wd|wa|rt|ws|rs|fe|md|mp|rp|r1|wp|wm|gv|st|sr|rb|rc|t[a-z])$/.test(p[0])&&(V.k2==='exam'||['xst','xsr','xrc'].includes(p[0])))return xAct(p);
+function exAct(a){const p=a.split(':');if(/^x(pg|cl|kt|s|ed|nm|sv|dl|dk|bk|wd|wa|rt|ws|rs|fe|md|mp|rp|r1|wp|wm|gv|st|sr|sy|rb|rc|t[a-z])$/.test(p[0])&&(V.k2==='exam'||['xst','xsr','xsy','xrc'].includes(p[0])))return xAct(p);
   switch(p[0]){
   case 'exb':V.xb=p[1];render();return true;
   case 'exd':V.exd=p[1];render();return true;
@@ -3794,7 +3853,10 @@ const VIEWS={home:vHome,pin:vPin,dash:()=>vDash()+(modal?`<div class="mbg">${mod
 function fitDt(){app.querySelectorAll('.hero .dt,.hd .t span').forEach(d=>{d.style.fontSize='';d.style.whiteSpace='nowrap';let f=parseFloat(getComputedStyle(d).fontSize);while(d.scrollWidth>d.clientWidth+1&&f>11){f-=.5;d.style.fontSize=f+'px'}})}
 function fit(){const g=app.querySelector('.grid');if(!g)return;
   const over=()=>[...g.children].some(c=>{const r=c.getBoundingClientRect();return [...c.children].some(e=>{const q=e.getBoundingClientRect();return q.top<r.top+4||q.bottom>r.bottom-4||q.right>r.right-4})});
-  for(const st of g.classList.contains('stk')?['dense','tiny','mini']:['flat','dense','tiny','mini']){if(!over())break;g.classList.add(st)}if(over())g.classList.add('grow')}
+  /* লেখা বোতামের বাইরে গেলেও ছোট হয়; সরু মোবাইলে চিহ্ন উপরে, নাম নিচে */
+  const txt=()=>[...g.querySelectorAll('.cd b')].some(e=>e.scrollWidth>e.clientWidth+2||e.parentElement.scrollWidth>e.parentElement.clientWidth+2),sl=innerWidth<=340&&!g.closest('.hm')&&!g.classList.contains('nth');
+  if(sl&&(over()||txt()||g.querySelector('.cd.big'))){g.classList.add('slim');if(!over()&&!txt())return;g.classList.add('slim2');if(!over()&&!txt())return;g.classList.remove('slim','slim2')}
+  for(const st of g.classList.contains('stk')?['dense','tiny','mini']:['flat','dense','tiny','mini']){if(!over()&&!txt())break;g.classList.add(st)}if(over())g.classList.add('grow')}
 let H0=innerHeight;
 function kbFix(){const on=V.p==='pin'&&innerWidth<560;if(on){if(!typing())H0=innerHeight;app.style.height=H0+'px';app.classList.add('kbfix')}else{app.style.height='';app.classList.remove('kbfix')}}
 /* তালিকার পাতায় চাপ দিলে পাতা উপরে লাফায় না: আগের জায়গা ধরে রাখে */
