@@ -502,7 +502,7 @@ const TILES={
 let V={p:'home'},ses=null;
 const app=document.getElementById('app'),toastEl=document.getElementById('toast');
 let tt;function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),2200)}
-const VER=71;/* sw.js-এর সংখ্যার সাথে একসাথে বাড়ে */
+const VER=72;/* sw.js-এর সংখ্যার সাথে একসাথে বাড়ে */
 const foot={toString(){return `<div class="ft">${LIVE&&ses?`<span id="sync">${syncTxt()}</span>`:'স্থাপিত ২০২২ · কায়স্থগ্রাম, হেতিমগঞ্জ, গোলাপগঞ্জ, সিলেট'}</div>`}};
 const card=(t,big,wide,act,sp)=>{const bd=t[5]?officeBadge(t[5]):t[3];return `<button class="cd${big?' big':''}${wide?' wide':''}"${typeof sp==='string'?` style="grid-column:${sp}"`:sp>1?` style="grid-column:span ${sp}"`:''} data-act="${t[5]?'open:'+t[5]:act||'soon'}"><span class="ic">${svg(t[2])}</span><span><b>${t[0]}</b>${t[1]?`<small>${t[1]}</small>`:''}${bd?`<span class="bd">${bn(bd)}টি বাকি</span>`:''}</span></button>`};
 const wideScr=()=>innerWidth>=900,landScr=()=>innerWidth>=560&&innerWidth>innerHeight*1.15;
@@ -3399,8 +3399,16 @@ function phSet(f,w){const bad=()=>{const e=document.getElementById('phe');if(e)e
   im.onerror=()=>{URL.revokeObjectURL(u);bad()};
   im.onload=()=>{const W=240,H=300,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),sc=Math.max(W/im.width,H/im.height),dw=im.width*sc,dh=im.height*sc;
     x.fillStyle='#fff';x.fillRect(0,0,W,H);x.drawImage(im,(W-dw)/2,(H-dh)/2,dw,dh);URL.revokeObjectURL(u);const o=w==='h'?V.hed:V.edit;if(o){o.ph=c.toDataURL('image/jpeg',0.72);phW='';modal='';render();toast('ছবি বসানো হয়েছে; সংরক্ষণ চাপুন')}};im.src=u}
-function phPick(cam){if(phI)phI.remove();const w=phW;phI=document.createElement('input');phI.type='file';phI.accept='image/*';phI.id='phin';if(cam)phI.setAttribute('capture','environment');phI.hidden=true;
-  phI.addEventListener('change',()=>{const f=phI.files&&phI.files[0];if(f)phSet(f,w)});document.body.appendChild(phI);phI.click()}
+/* গ্যালারির দুই পথ: প্রথম পথ (শুধু ছবি) না খুললে পরের চাপে দ্বিতীয় পথ (ফোনের সব অ্যাপ থেকে বাছাই); যে পথে ছবি এসেছে ফোন সেটিই মনে রাখে */
+let phR=0,phF=0;try{phR=+localStorage.getItem('aihm-phr')||0}catch(e){}
+function phPick(cam){if(phI)phI.remove();const w=phW,R=phR,I=phI=document.createElement('input'),E=document.getElementById('phe');if(E)E.textContent='';
+  I.type='file';I.accept=!cam&&R?'image/*,type/nonexistent':'image/*';I.id='phin';if(cam)I.setAttribute('capture','environment');I.tabIndex=-1;I.setAttribute('aria-hidden','true');I.style.cssText='position:fixed;left:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none';
+  let away=0,end=0;const A=()=>{away=1},V2=()=>{if(document.hidden)away=1},off=()=>{removeEventListener('blur',A);document.removeEventListener('visibilitychange',V2)},
+    no=()=>{if(end||cam||!phMob())return;end=1;off();phF++;phR=R?0:1;const e=document.getElementById('phe');if(e)e.textContent=phF<2?'গ্যালারি না খুললে আরেকবার "গ্যালারি থেকে নিন" চাপুন, এবার অন্যভাবে খুলবে।':'তবু না খুললে মোবাইলের Settings থেকে Apps, তারপর Chrome, তারপর Permissions-এ গিয়ে ছবি বা ফাইলের অনুমতি দিন।'};
+  addEventListener('blur',A);document.addEventListener('visibilitychange',V2);
+  I.addEventListener('change',()=>{end=1;off();const f=I.files&&I.files[0];if(!f)return;if(!cam){phF=0;phR=R;try{localStorage.setItem('aihm-phr',R)}catch(e){}}phSet(f,w)});
+  I.addEventListener('cancel',()=>{if(!away)no();else{end=1;off()}});
+  document.body.appendChild(I);I.click();setTimeout(()=>{if(!away)no()},3000)}
 async function phPaste(){const w=phW,E=t=>{const e=document.getElementById('phe');if(e)e.textContent=t};
   try{const L=await navigator.clipboard.read();for(const it of L){const t=it.types.find(k=>k.startsWith('image/'));if(t){phSet(await it.getType(t),w);return}}E('কপি করা কোনো ছবি পাওয়া যায়নি। আগে WhatsApp-এ ছবিটি কপি করুন।')}
   catch(x){E('ছবি আনা যায়নি। ওপরে অনুমতি চাইলে Allow চাপুন, অথবা কিবোর্ডে Ctrl ও V একসাথে চাপুন।')}}
