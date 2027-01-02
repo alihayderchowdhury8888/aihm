@@ -468,6 +468,8 @@ const ROLES={
   gk:{n:'গ্রুপ ক',s:'হিফয বিভাগ',ic:'book',pin:'3333',g:'ক'},
   gkh:{n:'গ্রুপ খ',s:'হিফয বিভাগ',ic:'book',pin:'4444',g:'খ'}
 };
+/* প্রথম পাতার বোতাম: হিফযের দুই গ্রুপ এক বোতামে, পিনেই গ্রুপ চেনা যায় */
+const HZR={n:'হিফয উস্তাদ',s:'পাঠ গ্রহণ ও হাজিরা',ic:'book'},HMK=['dir','office','tal','nt','hz','qr'],rol=k=>k==='hz'?HZR:ROLES[k];
 const SUBPIN='5555';
 /* [নাম, এক লাইনের ব্যাখ্যা, চিহ্ন, বাকি কাজ (নমুনা), চওড়া] */
 const TILES={
@@ -478,23 +480,23 @@ const TILES={
 let V={p:'home'},ses=null;
 const app=document.getElementById('app'),toastEl=document.getElementById('toast');
 let tt;function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),2200)}
-const VER=65;/* sw.js-এর সংখ্যার সাথে একসাথে বাড়ে */
+const VER=66;/* sw.js-এর সংখ্যার সাথে একসাথে বাড়ে */
 const foot={toString(){return `<div class="ft">${LIVE&&ses?`<span id="sync">${syncTxt()}</span>`:'স্থাপিত ২০২২ · কায়স্থগ্রাম, হেতিমগঞ্জ, গোলাপগঞ্জ, সিলেট'}</div>`}};
 const card=(t,big,wide,act,sp)=>{const bd=t[5]?officeBadge(t[5]):t[3];return `<button class="cd${big?' big':''}${wide?' wide':''}"${typeof sp==='string'?` style="grid-column:${sp}"`:sp>1?` style="grid-column:span ${sp}"`:''} data-act="${t[5]?'open:'+t[5]:act||'soon'}"><span class="ic">${svg(t[2])}</span><span><b>${t[0]}</b>${t[1]?`<small>${t[1]}</small>`:''}${bd?`<span class="bd">${bn(bd)}টি বাকি</span>`:''}</span></button>`};
 const wideScr=()=>innerWidth>=900,landScr=()=>innerWidth>=560&&innerWidth>innerHeight*1.15;
 function vHome(){
   return `<div class="hero"><img src="logo.webp" alt="মাদ্রাসার লোগো"><div><h1>আলী ইন্টারন্যাশনাল হাফিজিয়া মাদ্রাসা</h1><div class="dt">${dateHTML()}</div></div></div>
-  <div class="main hm"><p class="hint">প্রবেশ করতে আপনার বিভাগ বেছে নিন</p><div class="grid w1${wideScr()||landScr()?' hm4':''}" style="--c:${wideScr()||landScr()?4:2}">${Object.keys(ROLES).map(k=>{const r=ROLES[k];return card([r.n,r.s,r.ic],1,0,'pin:'+k)}).join('')}</div></div>`+String(foot).replace('</div>',`<br>সংস্করণ ${bn(VER)}</div>`);
+  <div class="main hm"><p class="hint">প্রবেশ করতে আপনার বিভাগ বেছে নিন</p><div class="grid${wideScr()||landScr()?' hm4':''}" style="--c:${wideScr()||landScr()?3:2}">${HMK.map(k=>{const r=rol(k);return card([r.n,'',r.ic],1,0,'pin:'+k)}).join('')}</div></div>`+String(foot).replace('</div>',`<br>সংস্করণ ${bn(VER)}</div>`);
 }
 function vPin(){
-  const r=ROLES[V.role],lock=store.get('lock',{})[V.role]||0,left=Math.ceil((lock-Date.now())/1000);
+  const r=rol(V.role),lock=store.get('lock',{})[V.role]||0,left=Math.ceil((lock-Date.now())/1000);
   return `<div class="hd"><img class="lg" src="logo.webp" alt=""><div class="t"><b>আলী ইন্টারন্যাশনাল হাফিজিয়া মাদ্রাসা</b><span>${date2()}</span></div></div>
-  <div class="pinw"><form class="pinc" id="pf" autocomplete="off"><div class="ic">${svg(r.ic)}</div><h2>${r.n}${r.g?' · '+r.s:''}</h2>
+  ${V.pk?`<div class="pinw"><div class="pinc"><div class="ic">${svg('swap')}</div><h2>বদলি ক্লাস</h2><div class="lb">কোন গ্রুপের ক্লাস নেবেন?</div><div class="two2 hh" style="width:100%"><button class="go" data-act="hzp:gk">গ্রুপ ক</button><button class="go" data-act="hzp:gkh">গ্রুপ খ</button></div><div class="err" id="perr"></div><button class="lk" type="button" data-act="home">‹ প্রথম পাতায় ফিরুন</button></div></div>`+foot:`  <div class="pinw"><form class="pinc" id="pf" autocomplete="off"><div class="ic">${svg(r.ic)}</div><h2>${r.n}${r.g?' · '+r.s:''}</h2>
   <div class="lb">${LIVE&&SY.setup&&V.role==='dir'?(V.np?'নতুন পিনটি আবার লিখুন':'প্রথমবার: প্রশাসনের নতুন ৪ অঙ্কের পিন ঠিক করুন'):'আপনার পিন দিন'}</div>
   <div class="dots">${[0,1,2,3].map(i=>`<input id="p${i}" type="password" inputmode="numeric" maxlength="1" aria-label="পিনের ${bn(i+1)} নম্বর অঙ্ক" ${left>0?'disabled':''}>`).join('')}</div>
   <div class="err" id="perr">${left>0?`পরপর ৫ বার ভুল হয়েছে · ${bn(left)} সেকেন্ড পরে আবার চেষ্টা করুন`:''}</div>
   <button class="go" type="submit" ${left>0?'disabled':''}>ঢুকুন</button>
-  <button class="lk" type="button" data-act="home">‹ প্রথম পাতায় ফিরুন</button>${LIVE?'':`<div class="tp">পরীক্ষার পিন: ${bn(r.pin)}${r.g?` · বদলি ক্লাস ${bn((DB.pins||{}).sub||SUBPIN)}`:''}</div>`}</form></div>`+foot;
+  <button class="lk" type="button" data-act="home">‹ প্রথম পাতায় ফিরুন</button>${LIVE?'':`<div class="tp">পরীক্ষার পিন: ${V.role==='hz'?`গ্রুপ ক ${bn(ROLES.gk.pin)} · গ্রুপ খ ${bn(ROLES.gkh.pin)} · বদলি ক্লাস ${bn(subPin())}`:bn(r.pin)}</div>`}</form></div>`+foot}`;
 }
 const head=t=>`<div class="hd"><div class="t"><b>${t}${ses&&ses.role==='office'?ruleBtn('dash'):''}</b><span>${date2()}</span></div>${ses&&ses.role==='dir'?`<button class="ib" data-act="open:dpin" aria-label="সেটিংস" title="সেটিংস">${svg('cog')}</button>`:''}<button class="ib" data-act="logout" aria-label="প্রস্থান" title="প্রস্থান">${svg('door')}</button></div>`;
 function vDash(){
@@ -633,10 +635,10 @@ if(LIVE){dlog('অ্যাপ খোলা হলো · নূরানী '+((
   api('hello',{},'-').then(r=>{SY.setup=r.setup;if(V.p==='pin')render()}).catch(()=>{})}
 /* পিন: আসল অ্যাপে সার্ভারে যাচাই; ইন্টারনেট না থাকলে এই মোবাইলে আগে ঢোকা থাকলে স্থানীয়ভাবে */
 async function pinH(role,pin){const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('aihm|'+role+'|'+pin));return btoa(String.fromCharCode(...new Uint8Array(d)))}
-async function liveLogin(v){const e=document.getElementById('perr'),role=V.role,T=toks();e.textContent='যাচাই হচ্ছে…';
+async function liveLogin(v,as){const e=document.getElementById('perr'),role=as||V.role,T=toks();e.textContent='যাচাই হচ্ছে…';
   if(SY.setup&&role==='dir'){if(!V.np){V.np=v;render();return}if(V.np!==v){V.np=null;render();setTimeout(()=>{const x=document.getElementById('perr');if(x)x.textContent='দুইবার দেওয়া পিন মেলেনি, আবার শুরু করুন'},30);return}}
-  try{const r=SY.setup&&role==='dir'?await api('setup',{pin:v},'-'):await api('login',{role,pin:v},'-');V.np=null;T[role]={t:r.token,sub:r.sub,dir:!!r.dir,tid:r.tid,h:await pinH(role,v)};store.set('toks',T);SY.setup=false;enter(role,r.sub,r.dir,r.tid)}
-  catch(x){if(!x.server){if(T[role]&&T[role].h===await pinH(role,v)){enter(role,T[role].sub,T[role].dir,T[role].tid);return}e.textContent='ইন্টারনেট নেই। এই মোবাইলে প্রথমবার ঢুকতে ইন্টারনেট লাগবে।';return}
+  try{const r=SY.setup&&role==='dir'?await api('setup',{pin:v},'-'):await api('login',{role,pin:v},'-');if(r.pick){V.pk=v;render();return}V.np=null;const R=role==='hz'?r.role:role;T[R]={t:r.token,sub:r.sub,dir:!!r.dir,tid:r.tid,h:await pinH(R,v)};store.set('toks',T);SY.setup=false;enter(R,r.sub,r.dir,r.tid)}
+  catch(x){if(!x.server){const M=[];for(const k of role==='hz'?['gk','gkh']:[role])if(T[k]&&T[k].h===await pinH(k,v))M.push(k);if(M.length>1){V.pk=v;render();return}if(M.length){const k=M[0];enter(k,T[k].sub,T[k].dir,T[k].tid);return}e.textContent='ইন্টারনেট নেই। এই মোবাইলে প্রথমবার ঢুকতে ইন্টারনেট লাগবে।';return}
     const m=x.message;e.textContent=m==='wrong'?'পিন সঠিক নয়, আবার চেষ্টা করুন':m.startsWith('locked')?'পরপর ৫ বার ভুল হয়েছে · ১ মিনিট পরে আবার চেষ্টা করুন':m==='nopin'?'এই ঘরের পিন এখনো ঠিক করা হয়নি। প্রশাসনের কাছে চান।':'সমস্যা হয়েছে, আবার চেষ্টা করুন';
     [0,1,2,3].forEach(i=>{const f=document.getElementById('p'+i);if(f)f.value=''});const f=document.getElementById('p0');f&&f.focus()}}
 function enter(role,sub,dir,tid){ses={role,sub,dir:!!dir,tid};V={p:'dash',qa:role==='qr'};render();sync()}
@@ -2524,7 +2526,7 @@ function vNoc(){const g=myG(),T=today(),cur=(DB.nocls[T]||{})[g];if(!V.ncs)V.ncs
    <button class="go" data-act="ncsave">জমা দিন</button>${cur?'<button class="lk" data-act="ncdel">মুছে ফেলুন</button>':''}</div>
    ${cur?`<div class="okbar">জমা আছে: ${cur.items.join(', ')} · ${esc(cur.reason)}</div>`:''}
    <div class="info">জমা দিলে সবার সেই পড়ায় "ক্লাস হয়নি" লেখা হবে। কাউকে "পারেনি" ধরা হবে না, অভিভাবকের বার্তাতেও তা-ই যাবে। কারণ প্রশাসনের পাতায় দেখা যাবে।</div>
-   <h4>বদলি ক্লাস</h4><div class="info">এই গ্রুপের উস্তাদ অনুপস্থিত থাকলে বদলি উস্তাদ প্রথম পাতায় এই গ্রুপে চাপ দিয়ে বদলি পিন দিয়ে ঢুকবেন। পাতার ওপরে "বদলি ক্লাস" লেখা থাকবে। স্বাভাবিক গ্রুপের সব ঘর থাকবে, আর সব কাজ বদলি ক্লাস হিসেবে লেখা হবে।</div>${ses.sub?'<div class="okbar">আপনি এখন বদলি ক্লাসে আছেন</div>':''}`)}
+   <h4>বদলি ক্লাস</h4><div class="info">এই গ্রুপের উস্তাদ অনুপস্থিত থাকলে বদলি উস্তাদ প্রথম পাতায় "হিফয উস্তাদ" চেপে বদলি পিন দেবেন, তারপর এই গ্রুপ বেছে নেবেন। পাতার ওপরে "বদলি ক্লাস" লেখা থাকবে। স্বাভাবিক গ্রুপের সব ঘর থাকবে, আর সব কাজ বদলি ক্লাস হিসেবে লেখা হবে।</div>${ses.sub?'<div class="okbar">আপনি এখন বদলি ক্লাসে আছেন</div>':''}`)}
 function vHExam(){const g=myG(),T=today(),P=DB.prepq[T]=DB.prepq[T]||{};const tab=V.xt2||'prep';
   const tabs=`<div class="seg big2"><button class="${tab==='prep'?'on P':''}" data-act="xt2:prep">প্রস্তুতির প্রশ্ন</button><button class="${tab==='res'?'on P':''}" data-act="xt2:res">ফলাফল দেখা</button></div>`;
   let b='';
@@ -3777,17 +3779,17 @@ function tryPin(){
   const v=en([0,1,2,3].map(i=>document.getElementById('p'+i).value).join('')),e=document.getElementById('perr');
   if(!/^\d{4}$/.test(v)){e.textContent='৪ অঙ্কের পিন দিন';return}
   if(LIVE){liveLogin(v);return}
-  const r=ROLES[V.role];let ok=v===r.pin,sub=false;
-  if(!ok&&r.g&&v===((DB.pins||{}).sub||SUBPIN)){ok=true;sub=true}
+  const r=rol(V.role);let ok=v===r.pin,sub=false,gr='';
+  if(V.role==='hz'){gr=['gk','gkh'].find(k=>ROLES[k].pin===v)||'';ok=!!gr;if(!ok&&v===subPin()){V.pk=v;render();return}}
   let tid;if(V.role==='nt'){const t=ntT().find(t=>ntPin(t)===v);ok=!!t;tid=t&&t.id}
   let asDir=false;if(!ok&&V.role==='office'&&v===ROLES.dir.pin){ok=true;asDir=true}
   const tries=store.get('tries',{});
   if(!ok){tries[V.role]=(tries[V.role]||0)+1;
     if(tries[V.role]>=5){const L=store.get('lock',{});L[V.role]=Date.now()+60000;store.set('lock',L);tries[V.role]=0;store.set('tries',tries);render();tick();return}
     store.set('tries',tries);e.textContent='পিন সঠিক নয়, আবার চেষ্টা করুন';[0,1,2,3].forEach(i=>document.getElementById('p'+i).value='');document.getElementById('p0').focus();return}
-  tries[V.role]=0;store.set('tries',tries);ses={role:V.role,sub,dir:asDir,tid};V={p:'dash',qa:V.role==='qr'};render();
+  tries[V.role]=0;store.set('tries',tries);ses={role:gr||V.role,sub,dir:asDir,tid};V={p:'dash',qa:V.role==='qr'};render();
 }
-let tk;function tick(){clearInterval(tk);tk=setInterval(()=>{if(V.p!=='pin'){clearInterval(tk);return}const L=store.get('lock',{})[V.role]||0;if(L<=Date.now()){clearInterval(tk);render();return}
+let tk;function tick(){clearInterval(tk);if((store.get('lock',{})[V.role]||0)<=Date.now())return;tk=setInterval(()=>{if(V.p!=='pin'){clearInterval(tk);return}const L=store.get('lock',{})[V.role]||0;if(L<=Date.now()){clearInterval(tk);render();return}
   const e=document.getElementById('perr');e&&(e.textContent=`পরপর ৫ বার ভুল হয়েছে · ${bn(Math.ceil((L-Date.now())/1000))} সেকেন্ড পরে আবার চেষ্টা করুন`)},1000)}
 app.addEventListener('click',ev=>{if(ev.target.classList.contains('mbg')){modal='';render();return}const b=ev.target.closest('[data-act]');if(!b)return;let a=b.dataset.act;if(a.startsWith('fmx:')){a=a.slice(4);fmO=null;modal=''}else if(a.startsWith('fmgo:')){a=a.slice(5);fmOk=1;modal='';render()}else if(fmLeave(a))return;
   if(a==='logout'&&offLogout())return;
@@ -3795,6 +3797,7 @@ app.addEventListener('click',ev=>{if(ev.target.classList.contains('mbg')){modal=
   if(newAct(a))return;
   if(!a.startsWith('pin:')&&offAct(a))return;
   if((a==='qro'||a==='qrl')&&ses&&ses.role==='qr'){qOpen();if(a==='qrl')qAct('l');return}
+  if(a.startsWith('hzp:')){const k=a.slice(4),v=V.pk;if(LIVE)liveLogin(v,k);else{ses={role:k,sub:true,dir:false};V={p:'dash'};render()}return}
   if(a.startsWith('pin:')){V={p:'pin',role:a.slice(4)};render();tick();return}
   if(a==='home'||a==='logout'){ses=null;V={p:'home'};render();return}
   if(a==='soon')toast('এই ঘর পরের ধাপে বানানো হবে, ইনশাআল্লাহ')});

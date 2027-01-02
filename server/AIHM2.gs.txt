@@ -33,6 +33,8 @@ function route(b){var a=b.args||{},fn=b.fn;
   if(fn==='setup'){var L=LockService.getScriptLock();L.waitLock(20000);try{var vp=vpins();if(has(vp,old(),'dir'))throw new Error('already');if(!/^\d{4}$/.test(a.pin||''))throw new Error('pin');vp.dir=hash(a.pin);saveV(vp);return {token:newTok('dir'),role:'dir'}}finally{L.releaseLock()}}
   if(fn==='login'){var vp=vpins(),o=old(),r=a.role,pin=String(a.pin||'');
     if(r==='nt'){var any=false;for(var q in vp)if(isNt(q))any=true;if(!any)throw new Error('nopin');var w=ntWho(vp,pin);lockCheck('nt',!!w);showPut(w,pin);return {token:newTok(w),role:'nt',tid:w.slice(3)}}
+    /* হিফয উস্তাদ: এক বোতাম, পিনেই গ্রুপ চেনা; বদলি ক্লাসের পিন হলে অ্যাপ গ্রুপ জিজ্ঞেস করে (২ জানুয়ারি ২০২৭, পরিচালকের কথায়) */
+    if(r==='hz'){var hp=['gk','gkh','sub'].filter(function(x){return has(vp,o,x)});if(!hp.length)throw new Error('nopin');var hm=hp.filter(function(x){return match(vp,o,x,pin)})[0];lockCheck('hz',!!hm);if(hm==='sub')return {pick:1};showPut(hm,pin);return {token:newTok(hm,false),role:hm,sub:false}}
     if(ROLES.indexOf(r)<0||r==='sub')throw new Error('role');
     var gk=(r==='gk'||r==='gkh');if(!has(vp,o,r)&&!(gk&&has(vp,o,'sub')))throw new Error('nopin');
     var own=has(vp,o,r)&&match(vp,o,r,pin),sub=!own&&gk&&has(vp,o,'sub')&&match(vp,o,'sub',pin),asDir=!own&&r==='office'&&has(vp,o,'dir')&&match(vp,o,'dir',pin);lockCheck(r,own||sub||asDir);if(own)showPut(r,pin);else if(sub)showPut('sub',pin);return {token:newTok(asDir?'dir':r,sub),role:r,sub:sub,dir:asDir}}
