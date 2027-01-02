@@ -28,6 +28,9 @@
 /* প্রথম পাতায় ৬ বোতাম: ছোট মোবাইলে লেখা যেন না কাটে */
 @media(max-width:340px){.main.hm .grid .cd{gap:6px!important;padding:6px!important}.main.hm .grid .cd .ic{width:34px!important;height:34px!important;min-width:0!important;flex:none!important}.main.hm .grid .cd .ic svg{width:18px!important;height:18px!important}.main.hm .grid .cd b{font-size:16px!important;line-height:1.25!important}.qsb .sbx{gap:5px}.qsb .sbx>div{padding-left:2px;padding-right:2px}.qsb .sbx span{font-size:13px}}
 /* ছবি দেওয়া */
+.phc{display:flex;align-items:flex-end;gap:10px;min-width:0}.sef .phc{grid-column:span 2}.phc .go{flex:1 1 0;min-width:0;width:auto;margin:0;min-height:40px;padding:5px 6px;font-size:17px;line-height:1.25;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:none}.phc .go svg{width:24px;height:24px;flex:none}.phc .go.del{color:#A3231C;border-color:#D9A19C;background:#FDF2F1}.phc img{width:72px;height:90px;object-fit:cover;border-radius:10px;border:1.5px solid #A6C6C6;flex:none}.form .phc{margin:8px 0 6px}
+.phc .pair{flex:1 1 0;min-width:0;margin:0!important;display:flex;gap:10px}.fmb{position:sticky;bottom:-18px;background:#fff;padding:8px 0 18px;margin:0 0 -18px!important}@media(max-width:330px){.fml{font-size:16px!important;line-height:1.4!important;padding:6px 10px!important}.mdl .fmb .go{padding:6px 4px;font-size:17px;min-height:0}.phc .go{font-size:16px;padding:5px 2px}}
+.fml{font-size:17px;line-height:1.55;color:#111;background:#FFF6DC;border:1.5px solid #E3CC86;border-radius:10px;padding:8px 12px}.fml b{display:block;color:#8A1F17}
 .phg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.phb1{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:136px;padding:12px 8px;border:1.5px solid #7FA9A6;border-radius:14px;background:#F2F8F7;color:#111;font:inherit;font-size:18px;line-height:1.35;text-align:center;cursor:pointer}.phb1 b{font-weight:700}.phb1 svg{width:46px;height:46px;color:#0F4A4D}.phb1:active{background:#DDEDEB}.phn{font-size:17px;line-height:1.5;color:#111}
 /* পিনের পাতা */
 #psp{display:block;width:100%;height:54px;margin-top:6px;border:1.5px solid #8FB0AB;border-radius:10px;padding:0 14px;font-size:24px;letter-spacing:.3em;color:#111;background:#fff;box-sizing:border-box}
@@ -475,7 +478,7 @@ const TILES={
 let V={p:'home'},ses=null;
 const app=document.getElementById('app'),toastEl=document.getElementById('toast');
 let tt;function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),2200)}
-const VER=64;/* sw.js-এর সংখ্যার সাথে একসাথে বাড়ে */
+const VER=65;/* sw.js-এর সংখ্যার সাথে একসাথে বাড়ে */
 const foot={toString(){return `<div class="ft">${LIVE&&ses?`<span id="sync">${syncTxt()}</span>`:'স্থাপিত ২০২২ · কায়স্থগ্রাম, হেতিমগঞ্জ, গোলাপগঞ্জ, সিলেট'}</div>`}};
 const card=(t,big,wide,act,sp)=>{const bd=t[5]?officeBadge(t[5]):t[3];return `<button class="cd${big?' big':''}${wide?' wide':''}"${typeof sp==='string'?` style="grid-column:${sp}"`:sp>1?` style="grid-column:span ${sp}"`:''} data-act="${t[5]?'open:'+t[5]:act||'soon'}"><span class="ic">${svg(t[2])}</span><span><b>${t[0]}</b>${t[1]?`<small>${t[1]}</small>`:''}${bd?`<span class="bd">${bn(bd)}টি বাকি</span>`:''}</span></button>`};
 const wideScr=()=>innerWidth>=900,landScr=()=>innerWidth>=560&&innerWidth>innerHeight*1.15;
@@ -1173,7 +1176,7 @@ function qHit(id){const s=sid(id),k=today();if(!s){const h=hs(id),o=h||sidA(id);
 function qPut(s,h){V.k=today();attSet(s.id,'P');const ok=attOf(s,today())==='P';qBeep(ok);qShow({s,c:ok?'g':'r',h:ok?(h||'উপস্থিত'):'হাজিরা ওঠেনি'})}
 function qCnt(){const A=qAll(),k=today(),n=v=>A.filter(s=>v.includes(attOf(s,k))).length;QX.e.querySelector('.qn').textContent=QX.try?`${roTx(k)} · হাজিরা উঠবে না`:`উপস্থিত ${bn(n(['P']))} · বাকি ${bn(qLeft().length)} · ছুটি ${bn(n(['L','S']))} · অনুপস্থিত ${bn(n(['A']))}`;}
 function qShow(o){if(!QX)return;qCnt();const e=QX.e.querySelector('.qr');
-  e.className='qr '+(o?o.c:'');const s=o&&o.s;e.innerHTML=!o?`<div class="qi">আইডি কার্ডের QR কোড ক্যামেরার সামনে ধরুন<span>একবারে একজন</span></div>`:(s?`<div class="qw"><div class="qp">${s.ph?`<img src="${s.ph}" alt="">`:'ছবি নেই'}</div><div class="qt"><b>${esc(s.n)}</b>${s.c?`${esc(cls(s.c).n)} · রোল ${bn(s.roll||'—')}`:s.g?'হিফয · গ্রুপ '+esc(s.g):''}<em>${esc(o.h)}</em>${o.t?esc(o.t):''}</div></div>`:`<div class="qi">${esc(o.h)}</div>`)+(o.b?`<div class="two2 hh">${o.b.map(([a,t])=>`<button class="go" data-q="${a}">${t}</button>`).join('')}</div>`:'')}
+  e.className='qr '+(o?o.c:'');const s=o&&o.s;e.innerHTML=!o?`<div class="qi">আইডি কার্ডের QR কোড ক্যামেরার সামনে ধরুন<span>একবারে একজন</span></div>`:(s?`<div class="qw">${s.ph?`<div class="qp"><img src="${s.ph}" alt=""></div>`:''}<div class="qt"><b>${esc(s.n)}</b>${s.c?`${esc(cls(s.c).n)} · রোল ${bn(s.roll||'—')}`:s.g?'হিফয · গ্রুপ '+esc(s.g):''}<em>${esc(o.h)}</em>${o.t?esc(o.t):''}</div></div>`:`<div class="qi">${esc(o.h)}</div>`)+(o.b?`<div class="two2 hh">${o.b.map(([a,t])=>`<button class="go" data-q="${a}">${t}</button>`).join('')}</div>`:'')}
 function qList(){let d=QX.e.querySelector('.ql');if(!d){d=document.createElement('div');d.className='ql';QX.e.appendChild(d)}QX.li=1;const L=qLeft(),y=d.querySelector('.qs'),t=y?y.scrollTop:0;
   d.innerHTML=`<div class="qh"><button class="ib bkl" data-q="lx" aria-label="পেছনে"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H6M12 5l-7 7 7 7"/></svg></button><b>যারা আসেনি · ${bn(L.length)} জন</b></div><div class="qs"><div>${L.length?DB.classes.map(c=>{const C=L.filter(s=>s.c===c.id).sort(byRoll);return C.length?`<h4>${esc(c.n)}</h4>`+C.map(s=>`<button class="qb" data-q="${QX.try?'':'p:'+s.id}">${esc(s.n)}<span>রোল ${bn(s.roll||'—')}</span></button>`).join(''):''}).join(''):'<div class="qi">সবার হাজিরা হয়ে গেছে</div>'}</div></div>${L.length&&!QX.try?`<div class="qf">${QX.sure?`<div class="qn">${bn(L.length)} জনকে অনুপস্থিত দেবেন?</div><div class="two2 hh"><button class="go" data-q="al">হ্যাঁ, দিন</button><button class="go out" data-q="a0">না</button></div>`:`<div class="qn">কার্ড না আনলে নামে চাপুন, উপস্থিত হবে</div><button class="go out qw1" data-q="as">বাকি ${bn(L.length)} জনকে অনুপস্থিত দিন</button>`}</div>`:''}`;
   const z=d.querySelector('.qs');z.scrollTop=t}
@@ -1736,7 +1739,7 @@ function sInf(s){const V1=k=>String(s[k]||'').trim(),L={};sfOn().forEach(f=>L[f.
 function vStu(s){const no=sfOn().filter(f=>!String(s[f.k]||'').trim()),n=waN(s.wa),m=sMiss(s),gone=(DB.sgone||[]).some(z=>z.id===s.id),dir=roleIs('dir'),w=scP(s.id),DK=V.dk&&V.dk.id===s.id?V.dk.m:{},nd=Object.keys(DK).length,inf=sInf(s),
    rj=!w&&(DB.appr||[]).filter(a=>/^stu/.test(a.k||'')&&a.sid===s.id&&a.res).pop();
   const B=(L,a)=>`<div class="spg">${L.filter(([k])=>!/^d/.test(k)||DOCS.D[k]).map(([k,l,z])=>`<button data-act="${z||a+':'+k+':'+s.id}">${l}</button>`).join('')}</div>`;
-  return wrap('শিক্ষার্থীর তথ্য',`<div class="spc"><div class="sph1"><div class="sidt"><b>${esc(s.n)}</b><span>${clN(s)} শ্রেণি · রোল ${bn(s.roll||'—')}</span><span>আইডি নং ${bn(s.idno||'—')}</span>${s.ny?`<span>শিক্ষাবর্ষ ${bn(DB.yN+1)}</span>`:''}</div>${s.ph?`<img src="${s.ph}" alt="শিক্ষার্থীর ছবি">`:'<div class="sidp">ছবি নেই</div>'}</div>
+  return wrap('শিক্ষার্থীর তথ্য',`<div class="spc"><div class="sph1"><div class="sidt"><b>${esc(s.n)}</b><span>${clN(s)} শ্রেণি · রোল ${bn(s.roll||'—')}</span><span>আইডি নং ${bn(s.idno||'—')}</span>${s.ny?`<span>শিক্ষাবর্ষ ${bn(DB.yN+1)}</span>`:''}</div>${s.ph?`<img src="${s.ph}" alt="শিক্ষার্থীর ছবি">`:''}</div>
    ${inf?`<div class="sin">${inf}</div>`:''}${no.length?`<div class="sno"><b>লেখা হয়নি:</b> ${no.map(f=>esc(f.l)).join(', ')}</div>`:''}</div>
    ${w?`<div class="scb"><b>প্রশাসনের অনুমোদনের অপেক্ষায়</b>${scSt(w)}<button class="sm" data-act="scx:${s.id}">আবেদন ফিরিয়ে নিন</button></div>`:rj&&rj.res==='no'&&(rj.rd||rj.d)>=addD(today(),-3)?`<div class="scb no"><b>${dBn(rj.rd||rj.d)} তারিখে আবেদনটি প্রশাসন ফেরত দিয়েছেন</b>${scSt(rj)}</div>`:''}
    ${gone?'':`<div class="two2 hh stw"><button class="go" data-act="aded:${s.id}">তথ্য বদলান</button>${n?`<a class="go out" href="https://wa.me/${n}" target="_blank" rel="noopener">WhatsApp খুলুন</a>`:''}</div>`}
@@ -1749,12 +1752,11 @@ function vStu(s){const no=sfOn().filter(f=>!String(s[f.k]||'').trim()),n=waN(s.w
 /* নতুন ভর্তি ও তথ্য বদল: ছোট ঘর, পাশাপাশি */
 function nxId(ny){const y=String(ny?DB.yN+1:DB.yN).slice(2);let m=0;DB.st.concat(DB.hst||[],DB.nadm,DB.sgone||[],Object.values(AR().n).flatMap(a=>a.st)).forEach(s=>{const z=/^(\d\d)-(\d+)$/.exec(en(s.idno||'').trim());if(z&&z[1]===y)m=Math.max(m,+z[2])});return y+'-'+String(m+1).padStart(3,'0')}
 const nxRoll=(c,ny,id)=>String((ny?nyL():DB.st).filter(s=>s.c===c&&s.id!==id).reduce((a,s)=>Math.max(a,+en(s.roll||'0')||0),0)+1);
-function vAdmEdit(){const s=V.edit,I=(k,l,t,ph)=>`<label><span>${esc(l)}</span><input type="${t?'tel':'text'}" value="${esc(ph?bn(s[k]||''):s[k]||'')}" placeholder="${ph||''}" data-in="se:${k}"></label>`;
-  return wrap(s.id?'তথ্য বদলান':'ভর্তি করুন',`${s.id?'':nyPick(s,'n')}<div class="sef"><label class="w2"><span>নাম</span><input type="text" value="${esc(s.n||'')}" data-in="se:n"></label>
+function vAdmEdit(){fmSnap(V.edit);const s=V.edit,I=(k,l,t,ph)=>`<label><span>${esc(l)}</span><input type="${t?'tel':'text'}" value="${esc(ph?bn(s[k]||''):s[k]||'')}" placeholder="${ph||''}" data-in="se:${k}"></label>`;
+  return wrap(s.id?'তথ্য বদলান':'ভর্তি করুন',`${s.id?'':nyPick(s,'n')}<div class="sef"><label class="w2"><span>নাম</span><input type="text" value="${esc(s.n||'')}" data-in="se:n"></label>${photoBox(s,'n')}
    <label class="${gpC(s.c)?'w2p':''}"><span>শ্রেণি</span><select data-in="se:c">${DB.classes.map(c=>`<option value="${c.id}" ${s.c===c.id?'selected':''}>${esc(c.n)}</option>`).join('')}</select></label>${gpC(s.c)?`<div class="gpp"><span>প্লে, নাকি শিশু?</span><div>${Object.keys(GPN).map(g=>`<button class="ck2 ${s.gp===g?'on':''}" data-act="adgp:${g}" aria-pressed="${s.gp===g}"><i>${s.gp===g?'✓':''}</i><span>${GPN[g]}</span></button>`).join('')}</div></div>`:''}
    ${I('roll','রোল',1,'নিজে বসবে')}${I('idno','আইডি নং',0,'নিজে বসবে')}
    ${sfOn().map(f=>I(f.k,f.l,f.t)).join('')}</div>
-   <div class="sph">${s.ph?`<img src="${s.ph}" alt="">`:'<div class="sidp">ছবি নেই</div>'}<button class="sm" data-act="phadd:n">${s.ph?'ছবি বদলান':'ছবি দিন'}</button>${s.ph?'<button class="sm rdt" data-act="phdel:n">ছবি বাদ দিন</button>':''}</div>
    ${s.id?'':`<h4>কাগজ জমা</h4>${ckG(s,k=>'edk:'+k)}`}
    ${roleIs('dir')?'':`<div class="sno"><b>মনে রাখবেন:</b> ${s.id?'আগের লেখা বদলালে প্রশাসনের অনুমোদনের পর বসবে। খালি ঘর পূরণ করলে সঙ্গে সঙ্গে বসবে।':'জমা দেওয়ার পর কিছু বদলাতে প্রশাসনের অনুমোদন লাগবে।'}</div>`}<div class="sbar"><div class="err" id="see"></div><button class="go" data-act="adsave">${s.id?'সংরক্ষণ করুন':'ভর্তি জমা দিন'}</button></div>`)}
 const ASET={cl:['শ্রেণি','layers','এখানে শ্রেণির নাম বদলানো, নতুন শ্রেণি যোগ করা বা বাদ দেওয়া যায়। যে শ্রেণিতে পড়া-লেখার হিসাব লাগে না, সেখানে "শুধু হাজিরা" চাপুন।','নতুন শ্রেণির নাম'],f:['যে তথ্য লেখা হবে','pen','ভর্তির সময় যে তথ্যগুলো লিখতে হয়: পিতা, মাতা, গ্রাম, মোবাইল।','নতুন তথ্যের নাম, যেমন: পিতার পেশা'],d:['যে কাগজ জমা হবে','folder','অভিভাবকের কাছ থেকে যে কাগজগুলো হাতে নিতে হয়। এগুলো লিখতে হয় না, পেলে শুধু টিক দিতে হয়।','নতুন কাগজের নাম, যেমন: টিকার কার্ড'],x:['বাদ দেওয়া শিক্ষার্থী','door']};
@@ -1765,11 +1767,25 @@ function vAdmSet(){const k=V.sset,A=ASET[k];
   return wrap(A[0],`<div class="info">${A[2]}</div><div class="tir tadd" style="margin:0 0 12px"><input type="text" id="ssn_${k}" placeholder="${A[3]}"><button class="sm on" data-act="ssa:${k}">যোগ করুন</button></div>
    <div class="list lg">${L.map((x,i)=>`<div class="row tir"><input type="text" value="${esc(k==='cl'?x.n:x.l)}" data-in="sse:${k}:${i}" aria-label="নাম">${k==='cl'?`<button class="sm ${LO(x)?'on':''}" data-act="clo:${i}" aria-pressed="${LO(x)}">${LO(x)?'✓ ':''}শুধু হাজিরা</button>`:''}<button class="sm rdt" data-act="ssd:${k}:${i}">বাদ</button></div>`).join('')}</div>
    ${R.length?`<h4>বাদ দেওয়া</h4><div class="list lg">${R.map(x=>`<div class="row tir"><div class="tib"><b>${esc(x.l)}</b></div><button class="sm" data-act="sbk:${k}:${x.k}">ফিরিয়ে আনুন</button></div>`).join('')}</div>`:''}`)}
+/* ফরমে কী খালি আছে, আর জমা না দিয়ে বের হলে সাবধান করা (২ জানুয়ারি ২০২৭, পরিচালকের কথায়) */
+let fmO=null,fmJ='',fmOk=0;
+const fmStr=o=>JSON.stringify(Object.keys(o).filter(k=>String(o[k]==null?'':o[k]).trim()&&(o.id||!/^(c|ny|gp|g|type)$/.test(k))&&!(k==='doc'&&!Object.values(o.doc).some(Boolean))).sort().map(k=>[k,o[k]]));
+function fmSnap(o){if(fmO!==o){fmO=o;fmJ=fmStr(o)}return ''}
+const fmForm=()=>V.p!=='o'?null:V.k2==='adm'?V.edit:V.k2==='hifz'?V.hed:null;
+const fmDirty=()=>{const o=fmForm();return !!o&&fmO===o&&fmStr(o)!==fmJ};
+function fmMiss(o,h){const L=(h?HSF.map(([k,l])=>({k,l})):[{k:'n',l:'নাম'}].concat(sfOn())).filter(f=>!/^(ill|addr)$/.test(f.k)&&!/থাকলে/.test(f.l)&&!String(o[f.k]||'').trim()).map(f=>f.l);if(!o.ph)L.splice(L[0]==='নাম'?1:0,0,'ছবি');
+  return [L,h?[]:sfdL().filter(d=>!d.o&&d.k!=='ph'&&!(o.doc||{})[d.k]).map(d=>d.l)]}
+const fmList=([L,D])=>`${L.length?`<div class="fml"><b>যে তথ্য এখনো বাকি</b>${L.map(esc).join(', ')}</div>`:''}${D.length?`<div class="fml"><b>যে কাগজ এখনো বাকি</b>${D.map(esc).join(', ')}</div>`:''}`;
+function fmAsk(o,h,a){if(fmOk){fmOk=0;return false}if(o.id)return false;const M=fmMiss(o,h);if(!M[0].length&&!M[1].length)return false;
+  showModal(`<div class="mdl"><h3>কিছু তথ্য এখনো বাকি আছে</h3><p>সম্ভব হলে অনুগ্রহ করে এখনই পূরণ করে দিন।</p>${fmList(M)}<div class="two2 hh fmb"><button class="go" data-act="mclose">এখন লিখে দিই</button><button class="go out" data-act="fmgo:${a}">এভাবেই জমা দিন</button></div></div>`);return true}
+function fmLeave(a){if(!fmDirty()||!/^(back|logout|home|adback|heback|hft:|hny:|open:)/.test(a))return false;const o=fmForm(),M=o.id?[[],[]]:fmMiss(o,V.k2==='hifz');
+  showModal(`<div class="mdl"><h3>${o.id?'পরিবর্তন এখনো সংরক্ষণ করা হয়নি':'ভর্তি ফরমটি এখনো জমা হয়নি'}</h3><p>${o.id?'অনুগ্রহ করে একবার সংরক্ষণ করে নিন। এখন বের হলে নতুন পরিবর্তনগুলো থাকবে না।':'অনুগ্রহ করে জমা দিয়ে তারপর বের হোন। এখন বের হলে ফরমে লেখা তথ্যগুলো থাকবে না।'}</p>${fmList(M)}<div class="two2 hh fmb"><button class="go" data-act="mclose">ফরমে ফিরুন</button><button class="go out" data-act="fmx:${a}">বের হোন</button></div></div>`);return true}
 function adSave(){const s=V.edit,e=document.getElementById('see');s.n=(s.n||'').trim().replace(/\s+/g,' ');if(!s.n){e.textContent='নাম লিখুন';return false}
   if(!gpC(s.c))delete s.gp;else if(!s.gp){e.textContent='প্লে, নাকি শিশু? একটি বেছে নিন';return false}
   ['roll','idno'].forEach(k=>{s[k]=en(s[k]||'').trim()});const P=s.ny?nyL():DB.st,all=DB.st.concat(DB.hst||[],DB.nadm);
   if(s.roll&&P.some(x=>x.c===s.c&&x.id!==s.id&&en(x.roll||'')===s.roll)){e.textContent=`${cls(s.c).n} শ্রেণিতে এই রোল আরেকজনের আছে`;return false}
   if(s.idno&&all.some(x=>x.id!==s.id&&en(x.idno||'')===s.idno)){e.textContent='এই আইডি নম্বর আরেকজনের আছে';return false}
+  if(fmAsk(s,0,'adsave'))return false;
   const nw=!s.id,o0=nw?{}:sidA(s.id);if(!s.roll)s.roll=nw||o0.c!==s.c?nxRoll(s.c,s.ny,s.id):o0.roll||nxRoll(s.c,s.ny,s.id);if(!s.idno)s.idno=o0.idno||nxId(s.ny);
   if(s.ph){s.doc=Object.assign({},s.doc,{ph:1})}
   if(!nw&&!roleIs('dir')){const o=sidA(s.id),ch=[],K=['n','c','gp','roll','idno'].concat(sfOn().map(f=>f.k),'ph');let fl=0;
@@ -2869,12 +2885,11 @@ function vHzAdm(){if(V.hed)return vHzEdit();if(V.hny)return wrap('হিফয �
   return wrap('হিফয · ভর্তি ও শিক্ষার্থী তথ্য',`<div class="info">ভর্তি ফরম কাগজে পূরণ হয়, সেটাই মূল দলিল। ভর্তির পর জরুরি তথ্য এখানে তুলুন।</div><div class="bar2"><button class="go sm2" data-act="hanew">নতুন শিক্ষার্থী যোগ করুন</button><button class="go out sm2" data-act="hny:1">নতুন শিক্ষাবর্ষ ও আগের বছর${DB.nadm.some(x=>x.dept==='h')?' · নতুন ভর্তি '+bn(DB.nadm.filter(x=>x.dept==='h').length)+' জন':''}</button></div>
    <div class="chips">${['ক','খ'].map(x=>`<button class="${g===x?'on':''}" data-act="hag:${x}">গ্রুপ ${x} · ${bn(hOf(x).length)} জন</button>`).join('')}</div>
    <div class="list">${hOf(g).map(s=>`<button class="row lnk" data-act="haed:${s.id}"><div class="rn"><b>${esc(s.n)}${s.type==='takmil'?' <em class="tg">তাকমিল</em>':''}</b><span>শুরু: ${bn(s.para||'—')} পারা${s.wa?'':' · WhatsApp নম্বর নেই'}</span></div><span class="arr">›</span></button>`).join('')}</div>`)}
-function vHzEdit(){const s=V.hed;
+function vHzEdit(){fmSnap(V.hed);const s=V.hed;
   return wrap(s.id?'হিফয · শিক্ষার্থীর তথ্য':'হিফয · নতুন শিক্ষার্থী',`<div class="form"><span class="lb">গ্রুপ</span><div class="chips">${['ক','খ'].map(x=>`<button class="${s.g===x?'on':''}" data-act="heg:${x}">গ্রুপ ${x}</button>`).join('')}</div>
    <span class="lb">ধরন</span><div class="chips">${[['','সাধারণ'],['takmil','তাকমিল']].map(([k,l])=>`<button class="${(s.type||'')===k?'on':''}" data-act="het:${k}">${l}</button>`).join('')}</div>
    ${nyPick(s,'h')}
-   ${photoBox(s,'h')}
-   ${HSF.map(([k,l])=>`<label>${l}<input type="${/m$|wa/.test(k)?'tel':'text'}" value="${esc(k==='para'||k==='page'?bn(s[k]||''):s[k]||'')}" data-in="hse:${k}"></label>`).join('')}
+   ${HSF.map(([k,l])=>`<label>${l}<input type="${/m$|wa/.test(k)?'tel':'text'}" value="${esc(k==='para'||k==='page'?bn(s[k]||''):s[k]||'')}" data-in="hse:${k}"></label>${k==='n'?photoBox(s,'h'):''}`).join('')}
    <div class="err" id="hseerr"></div><button class="go" data-act="hesave">সংরক্ষণ করুন</button>
    ${s.ny&&s.id?`<button class="go out" data-act="nydel:h">এই ভর্তি বাতিল করুন</button>`:''}
    ${s.id&&!s.ny?(H=>`<div class="sub"><b>কাগজ প্রিন্ট (তথ্য আপনা-আপনি বসবে)</b><div class="chips dchips">${DPS(H).map(([k,l])=>DOCS.D[k]?`<button data-act="dstu:${k}:${s.id}">${l}</button>`:'').join('')}</div></div>`)(1):''}
@@ -2900,7 +2915,7 @@ function hoAct(a){const p=a.split(':');
   case 'heg':V.hed.g=p[1];render();return true;
   case 'het':V.hed.type=p[1];render();return true;
   case 'heback':V.hed=null;render();return true;
-  case 'hesave':{const s=V.hed,e=document.getElementById('hseerr');if(!(s.n||'').trim()){e.textContent='নাম লিখুন';return true}
+  case 'hesave':{const s=V.hed,e=document.getElementById('hseerr');if(!(s.n||'').trim()){e.textContent='নাম লিখুন';return true}if(fmAsk(s,1,'hesave'))return true;
     if(s.ny){nySave(s,'h');V.hed=null;render();toast('নতুন শিক্ষাবর্ষের ভর্তি হিসেবে রাখা হয়েছে');return true}
     if(s.type==='takmil'){s.stage=s.stage||'half';s.khatm=s.khatm||0}
     if(s.id)Object.assign(hs(s.id),s);else{s.id='hn'+Date.now();s.at=today();DB.hst.push(Object.assign({},s))}save();V.hed=null;render();toast('সংরক্ষণ করা হয়েছে');return true}
@@ -3274,8 +3289,7 @@ function yIn(el){const p=el.dataset.in.split(':');if(p[0]!=='yv')return false;co
 /* ---------- ছোট অংশ: ছবি, দাওরের সতর্কতা, সবকের পারার কারণ, হিফয রুটিন, রুটিন অনুযায়ী ---------- */
 (function(){let c=0;if(!DB.rday){DB.rday={};c=1}if(c)save()})();
 /* ছবি */
-function photoBox(s,w){return `<span class="lb">ছবি (শুধু আইডি কার্ডে ছাপা হবে)</span><div class="phb">${s.ph?`<img src="${s.ph}" alt="">`:'<div class="iph2">ছবি নেই</div>'}
-  <div class="pho"><button class="go out sm2" data-act="phadd:${w}">${s.ph?'ছবি বদলান':'ছবি দিন'}</button>${s.ph?`<button class="sm rdt" data-act="phdel:${w}">ছবি বাদ দিন</button>`:''}</div></div>`}
+function photoBox(s,w){return `<div class="phc${s.ph?' has':''}">${s.ph?`<img src="${s.ph}" alt="শিক্ষার্থীর ছবি">`:''}<button class="go out" data-act="phadd:${w}">${s.ph?'':svg('camx')}${s.ph?'বদলান':'ছবি দিন'}</button>${s.ph?`<button class="go out del" data-act="phdel:${w}">বাদ দিন</button>`:''}</div>`}
 /* ছবি দেওয়া: মোবাইলে ক্যামেরা বা গ্যালারি, কম্পিউটারে কপি করা ছবি বা কম্পিউটারের ছবি */
 let phW='',phI=null;
 const phMob=()=>/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)||matchMedia('(pointer:coarse)').matches;
@@ -3775,7 +3789,7 @@ function tryPin(){
 }
 let tk;function tick(){clearInterval(tk);tk=setInterval(()=>{if(V.p!=='pin'){clearInterval(tk);return}const L=store.get('lock',{})[V.role]||0;if(L<=Date.now()){clearInterval(tk);render();return}
   const e=document.getElementById('perr');e&&(e.textContent=`পরপর ৫ বার ভুল হয়েছে · ${bn(Math.ceil((L-Date.now())/1000))} সেকেন্ড পরে আবার চেষ্টা করুন`)},1000)}
-app.addEventListener('click',ev=>{if(ev.target.classList.contains('mbg')){modal='';render();return}const b=ev.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+app.addEventListener('click',ev=>{if(ev.target.classList.contains('mbg')){modal='';render();return}const b=ev.target.closest('[data-act]');if(!b)return;let a=b.dataset.act;if(a.startsWith('fmx:')){a=a.slice(4);fmO=null;modal=''}else if(a.startsWith('fmgo:')){a=a.slice(5);fmOk=1;modal='';render()}else if(fmLeave(a))return;
   if(a==='logout'&&offLogout())return;
   if(ses&&ses.role==='nt'&&(a==='back'||/^nt/.test(a))){ntAct(a);return}
   if(newAct(a))return;
