@@ -31,6 +31,7 @@
 .phc{display:flex;align-items:flex-end;gap:10px;min-width:0}.sef .phc{grid-column:span 2}.phc .go{flex:1 1 0;min-width:0;width:auto;margin:0;min-height:40px;padding:5px 6px;font-size:17px;line-height:1.25;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:none}.phc .go svg{width:24px;height:24px;flex:none}.phc .go.del{color:#A3231C;border-color:#D9A19C;background:#FDF2F1}.phc img{width:72px;height:90px;object-fit:cover;border-radius:10px;border:1.5px solid #A6C6C6;flex:none}.form .phc{margin:8px 0 6px}
 .phc .pair{flex:1 1 0;min-width:0;margin:0!important;display:flex;gap:10px}.fmb{position:sticky;bottom:-18px;background:#fff;padding:8px 0 18px;margin:0 0 -18px!important}@media(max-width:330px){.fml{font-size:16px!important;line-height:1.4!important;padding:6px 10px!important}.mdl .fmb .go{padding:6px 4px;font-size:17px;min-height:0}.phc .go{font-size:16px;padding:5px 2px}}
 @media(max-width:520px){.row.clr{flex-wrap:wrap}.row.clr input{flex:1 1 100%}.row.clr .sm{flex:1 1 0}}
+.aca{display:flex;gap:8px;margin-top:10px}.aca input{flex:1;min-width:0}.aca .go{flex:none;width:auto;margin:0;padding:8px 14px}.chips.acs{margin-top:10px}.chips.acs button{white-space:normal;text-align:left}@media(max-width:330px){.aca{flex-wrap:wrap}.aca input{flex:1 1 100%}.aca .go{flex:1}}
 .fml{font-size:17px;line-height:1.55;color:#111;background:#FFF6DC;border:1.5px solid #E3CC86;border-radius:10px;padding:8px 12px}.fml b{display:block;color:#8A1F17}
 .phg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.phb1{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:136px;padding:12px 8px;border:1.5px solid #7FA9A6;border-radius:14px;background:#F2F8F7;color:#111;font:inherit;font-size:18px;line-height:1.35;text-align:center;cursor:pointer}.phb1 b{font-weight:700}.phb1 svg{width:46px;height:46px;color:#0F4A4D}.phb1:active{background:#DDEDEB}.phn{font-size:17px;line-height:1.5;color:#111}
 /* পিনের পাতা */
@@ -481,7 +482,7 @@ const TILES={
 let V={p:'home'},ses=null;
 const app=document.getElementById('app'),toastEl=document.getElementById('toast');
 let tt;function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),2200)}
-const VER=68;/* sw.js-এর সংখ্যার সাথে একসাথে বাড়ে */
+const VER=69;/* sw.js-এর সংখ্যার সাথে একসাথে বাড়ে */
 const foot={toString(){return `<div class="ft">${LIVE&&ses?`<span id="sync">${syncTxt()}</span>`:'স্থাপিত ২০২২ · কায়স্থগ্রাম, হেতিমগঞ্জ, গোলাপগঞ্জ, সিলেট'}</div>`}};
 const card=(t,big,wide,act,sp)=>{const bd=t[5]?officeBadge(t[5]):t[3];return `<button class="cd${big?' big':''}${wide?' wide':''}"${typeof sp==='string'?` style="grid-column:${sp}"`:sp>1?` style="grid-column:span ${sp}"`:''} data-act="${t[5]?'open:'+t[5]:act||'soon'}"><span class="ic">${svg(t[2])}</span><span><b>${t[0]}</b>${t[1]?`<small>${t[1]}</small>`:''}${bd?`<span class="bd">${bn(bd)}টি বাকি</span>`:''}</span></button>`};
 const wideScr=()=>innerWidth>=900,landScr=()=>innerWidth>=560&&innerWidth>innerHeight*1.15;
@@ -1109,7 +1110,7 @@ const AT={P:['উপস্থিত','gr'],E:['না বলে চলে গে
 const atS=(s,k)=>{const a=attOf(s,k);return a==='P'&&((sheet(k,s.c)||{}).early||{})[s.id]?'E':a};
 function vSheet(){const k=V.k;const ro=!isWork(k);if(V.c)return vShCls(V.c);if(V.eod&&!ro)return vShEnd();
   const n=DB.classes.length,c=landScr()&&innerHeight<520?Math.min(4,n):wideScr()&&n>4?4:2,gap=n%c,R=DB.rep[k]||{};
-  const st=x=>{const L=stOf(x.id),[a,e]=shLeft(k,x.id),h=sheet(k,x.id);return !L.length?['','কেউ নেই']:ro?['',bn(L.length)+' জন']:a+e?['am2',bn(a+e)+' জনের বাকি']:h&&h.na?['am2','ক্লাস হয়নি']:['okt','✓ সম্পন্ন']};
+  const st=x=>{const L=stOf(x.id),[a,e]=shLeft(k,x.id),h=sheet(k,x.id);return !L.length?['','কেউ নেই']:ro?['',bn(L.length)+' জন']:a+e?['am2',bn(a+e)+' জনের বাকি']:h&&h.na?['am2','ক্লাস হয়নি']:acNo(k).includes(x)?['am2','কাজ লেখা বাকি']:['okt','✓ সম্পন্ন']};
   return ihead(OT.sheet)+`<div class="main adm">${dayBar()}${ro?roBar(k):''}${innerWidth<330&&innerHeight<680&&!(ro&&csB(k))?'':csRow(k)}<div id="adb"><div class="grid${n>6?' stk':''}" style="--c:${c}">${DB.classes.map((x,i)=>{const z=st(x);return `<button class="cd${n<=6?' big':''} cn"${gap&&i===n-1?` style="grid-column:span ${c-gap+1}"`:''} data-act="cls:${x.id}"><span class="ic">${svg('book')}</span><span><b>${esc(x.n)}</b><em class="${z[0]}">${z[1]}</em></span></button>`}).join('')}</div></div>
    ${ro?'':`<button class="go" data-act="sheod">${R.sub?'✓ জমা হয়েছে':'দিন শেষে জমা দিন'}</button><button class="go out" data-act="shna">ক্লাস হয়নি</button>`}</div>`+foot}
 const roTx=k=>csB(k)?'ক্লাস এখনো শুরু হয়নি':isFri(k)?'শুক্রবার, সাপ্তাহিক ছুটি':'মাদ্রাসা বন্ধ'+(holOf(k)?' · '+holOf(k).n:''),roBar=k=>`<div class="csr ro"><span><b>${esc(roTx(k))}</b></span><em>শুধু দেখা যাবে</em></div>`;
@@ -1121,7 +1122,7 @@ function vShCls(c){const k=V.k,ro=!isWork(k),x=sheet(k,c)||{att:{},m:{}},L=stOf(
    ${x.na?`<div class="note r tall"><span><b>ক্লাস হয়নি:</b> ${esc(x.na.w)}</span><button class="sm" data-act="shna0:${c}">ভুল হয়েছে, ক্লাস হয়েছে</button></div>`:''}`;
   const btm=`<button class="sm nxb" data-act="${V.fr?'back':nx?'cls:'+nx.id:ro?'back':'sheod'}">${V.fr?'বাকি কাজের তালিকায় ফিরুন':nx?`পরের শ্রেণি: ${esc(nx.n)} ›`:ro?'সব শ্রেণিতে ফিরুন':'দিন শেষে জমা দিন ›'}</button>`;
   if(!L.length&&(LO(c)||!C.length))return wrap(esc(cls(c).n),(ro?roBar(k):'')+'<div class="empty">এই শ্রেণিতে এখনো কেউ ভর্তি হয়নি</div>'+btm);
-  if(LO(c)||!C.length)return wrap(`${esc(cls(c).n)} · ${bn(L.length)} জন`,top+(LO(c)?'':'<div class="note r">এই শ্রেণির কোনো ক্লাস রুটিনে লেখা নেই। "ক্লাস রুটিন"-এ কিতাব ও উস্তাদ লিখলে পড়ার ঘর আসবে।</div>')+`<div class="list lg">${L.map(s=>`<div class="row tir"><div class="tib"><b>${esc(s.n)}</b><span>রোল ${bn(s.roll||'—')}</span></div>${ab(s)}</div>`).join('')}</div>`+(LO(c)&&!ro?`<button class="lk" data-act="cloq:${c}">এই শ্রেণিতে কিতাবের মূল্যায়নও চালু করুন</button>`:'')+btm);
+  if(LO(c)||!C.length)return wrap(`${esc(cls(c).n)} · ${bn(L.length)} জন`,top+(LO(c)?'':'<div class="note r">এই শ্রেণির কোনো ক্লাস রুটিনে লেখা নেই। "ক্লাস রুটিন"-এ কিতাব ও উস্তাদ লিখলে পড়ার ঘর আসবে।</div>')+`<div class="list lg">${L.map(s=>`<div class="row tir"><div class="tib"><b>${esc(s.n)}</b><span>রোল ${bn(s.roll||'—')}</span></div>${ab(s)}</div>`).join('')}</div>`+(LO(c)&&!ro?acBox(k,c):LO(c)&&acL(k,c).length?`<h4>যা করানো হয়েছে</h4><div class="list lg">${acL(k,c).map(x=>`<div class="row tir"><div class="tib"><b>${esc(x.t)}</b></div></div>`).join('')}</div>`:'')+(LO(c)&&!ro?`<button class="lk" data-act="cloq:${c}">এই শ্রেণিতে কিতাবের মূল্যায়নও চালু করুন</button>`:'')+btm);
   const h1=`<tr><th rowspan="2" class="nm">শিক্ষার্থী</th><th rowspan="2">হাজিরা</th>${C.map(q=>`<th colspan="${q.r+q.w}" class="${q.no?'nh':''}"${ro&&!q.old?' data-act="roh"':''}>${q.old||ro?`<b>${esc(q.s)}</b>${ro&&!q.old?`<span class="tht">${esc((tFind(q.sb||q.t)||{}).n||'')}</span>`:''}`:`<button class="thb" data-act="col:${q.id}"><b>${esc(q.s)}</b><span>${q.no?'ক্লাস হয়নি':esc((tFind(q.sb||q.t)||{}).n||'উস্তাদ দেওয়া হয়নি')}${q.sb&&!q.no?' <i>বদলি</i>':''}${((x.d||{})[q.id]||{}).at&&!q.no?` <i class="okt">✓ ${tBn(x.d[q.id].at)}</i>`:''}</span></button>`}</th>`).join('')}</tr>`;
   const body=!L.length?`<tr><td class="nm">এখনো কেউ ভর্তি হয়নি</td><td></td>${K.map(()=>'<td class="off"></td>').join('')}</tr>`:L.map(s=>{const a=atS(s,k),m=x.m[s.id]||{};
     return `<tr class="${a&&a!=='P'&&a!=='E'?'gone':''}"><td class="nm">${esc(s.n)}</td><td>${ab(s)}</td>${K.map(([q,t])=>{const v=m[q.id+t]||0,T=v===1?'✓':v===2?'✗':'';
@@ -1212,17 +1213,36 @@ function vShEnd(){const k=V.k,R=DB.rep[k]||{},P=pending().filter(p=>p.w==='sheet
   return wrap('দিন শেষে জমা',`<div class="shtop"><b>${dBnW(k)}</b>${R.sub?`<span class="okt">✓ জমা হয়েছে · ${tBn(R.sub)}</span>`:''}</div>
    ${P.length?`<h4>আগে এগুলো শেষ করুন</h4><div class="list lg">${P.map(p=>`<button class="row lnk rdl" data-act="cls:${p.c}"><div class="rn"><b>${esc(p.t)}</b></div><span class="arr">›</span></button>`).join('')}</div>`:''}
    ${(M=>M.length?`<h4>উস্তাদগণের জমা বাকি</h4><div class="list lg">${M.map(([t,Q])=>`<div class="row am"><div class="rn"><b>${esc(t.n)}</b><span>${Q.map(z=>esc(z.c.n+' '+SN(z.q.s))).join(', ')}</span></div></div>`).join('')}</div>`:'')(ntMiss(k))}
+   ${acNo(k).map(c=>`<button class="row lnk am" data-act="cls:${c.id}"><div class="rn"><b>${esc(c.n)}: ${k===today()?'আজ':'এই দিন'} কী করানো হয়েছে, লেখা হয়নি</b><span>না লিখলে এই শ্রেণির অভিভাবকদের খবর যাবে না</span></div><span class="arr">›</span></button>`).join('')}
    <h4>অনুপস্থিতদের অভিভাবককে খবর</h4>${A.length?`<div class="list lg">${A.map(s=>absRow(s,absRun(s,k)||{k,t:atS(s,k),n:1,f:k})).join('')}</div>`:'<div class="empty">আজ না জানিয়ে কেউ অনুপস্থিত নেই</div>'}
    <h4>আগামীকালের পড়া</h4><button class="ck2 wd ${R.gs?'on':''}" data-act="shgs" aria-pressed="${!!R.gs}"><i>${R.gs?'✓':''}</i><span>${R.gs?'গ্রুপে পাঠানো হয়েছে · '+tBn(R.gs):'ছবি তুলে WhatsApp গ্রুপে পাঠিয়েছি'}</span></button>
    <h4>দিনের নোট</h4><textarea rows="3" data-in="shnote" placeholder="জানানোর মতো কিছু থাকলে লিখুন">${esc(R.note||'')}</textarea>
    <div class="sbar"><button class="go" data-act="shsub">${k===today()?'আজকের':dBn(k)+' তারিখের'} মূল্যায়ন জমা দিন</button></div>`)}
 
+/* ---------- প্লে ও শিশু: আজ যা করানো হয়েছে (২ জানুয়ারি ২০২৭, পরিচালকের কথায়) ----------
+   যে শ্রেণিতে শুধু হাজিরা, সেখানে সেদিনের কাজ লেখা হয়; উপস্থিত সবার অভিভাবকের কাছে সেটাই যায়। DB.sh[দিন][শ্রেণি].act={আইডি:{t,by,at}} */
+const acL=(k,c)=>Object.entries((sheet(k,c)||{}).act||{}).map(([id,x])=>Object.assign({id},x)).sort((a,b)=>a.at+a.id<b.at+b.id?-1:1);
+const acNo=k=>!isWork(k)?[]:DB.classes.filter(c=>LO(c)&&stOf(c.id).some(s=>atS(s,k)==='P')&&!acL(k,c.id).length);
+/* লিখতে সুবিধা: রুটিনের বিষয় আর আগে যা লেখা হয়েছে, এক চাপে বসে */
+function acSug(k,c){const H={},now=acL(k,c).map(x=>x.t);Object.keys(DB.sh).sort().slice(-60).forEach(d=>{if(d!==k)acL(d,c).forEach(x=>{H[x.t]=(H[x.t]||0)+1})});
+  return [...new Set(TCLK(k).filter(z=>z.c===c).map(z=>SN(z.s)).concat(Object.keys(H).sort((a,b)=>H[b]-H[a])))].filter(t=>!now.includes(t)).slice(0,14)}
+function acBox(k,c){const L=acL(k,c),nt=ses.role==='nt',S=acSug(k,c);
+  return `<h4>${k===today()?'আজ':'এই দিন'} যা করানো হয়েছে</h4>${L.length?`<div class="list lg">${L.map(x=>`<div class="row tir gd"><div class="tib"><b>${esc(x.t)}</b>${nt?'':`<span>${esc((tFind(x.by)||{}).n||'দাপ্তরিক বিভাগ')}</span>`}</div>${nt&&x.by!==ses.tid?'':`<button class="sm rdt" data-act="acd:${x.id}">বাদ</button>`}</div>`).join('')}</div>`:''}
+   <div class="aca"><input type="text" maxlength="120" placeholder="যেমন: আরবি হরফ আলিফ থেকে জিম" value="${esc(V.acq||'')}" data-in="acq:t" aria-label="আজ যা করানো হয়েছে"><button class="go" data-act="aca">যোগ করুন</button></div>
+   ${S.length?`<div class="chips w acs">${S.map((t,i)=>`<button data-act="acs:${i}">${esc(t)}</button>`).join('')}</div>`:''}`}
+function acAct(a){const p=a.split(':'),k=V.k||today(),c=V.c;if(!/^ac[ads]$/.test(p[0])||!c||!isWork(k))return false;
+  if(p[0]==='acd'){const x=sheetW(k,c);x.act=Object.assign({},x.act);delete x.act[p[1]]}
+  else{const t=(p[0]==='acs'?acSug(k,c)[+p[1]]||'':V.acq||'').trim().replace(/\s+/g,' ');if(!t){toast('আগে লিখুন, তারপর যোগ করুন');return true}
+    if(p[0]==='aca')V.acq='';const x=sheetW(k,c);if(!acL(k,c).some(z=>z.t===t))x.act=Object.assign({},x.act,{['a'+Date.now().toString(36)+Math.random().toString(36).slice(2,4)]:{t,by:ses.role==='nt'?ses.tid:'',at:nowT()}})}
+  markLate(k,'sheet');save();render();return true}
+
 /* ---------- অভিভাবকদের খবর (১ জানুয়ারি ২০২৭, লেখা পরিচালকের অনুমোদিত) ----------
    মূল্যায়ন জমার পর উপস্থিত প্রতিজনের পড়া ও লেখার খবর WhatsApp-এ, একজন একজন করে। DB.gn[দিন]={আইডি:[সময়,ফোনে]}, DB.gnx[দিন]={r:কারণ,at,n} */
 const gnRow=(s,k)=>{const m=((sheet(k,s.c)||{m:{}}).m||{})[s.id]||{};return colsOf(k,s.c).filter(q=>!q.no).map(q=>[q,q.r?m[q.id+'r']||0:0,q.w?m[q.id+'w']||0:0]).filter(z=>z[1]||z[2])};
-const gnAll=k=>(DB.rep[k]||{}).sub&&isWork(k)?DB.classes.filter(c=>!LO(c)).flatMap(c=>stOf(c.id).slice().sort(byRoll)).filter(s=>atS(s,k)==='P'&&gnRow(s,k).length):[];
+const gnAll=k=>(DB.rep[k]||{}).sub&&isWork(k)?DB.classes.flatMap(c=>{const lo=LO(c);return lo&&!acL(k,c.id).length?[]:stOf(c.id).slice().sort(byRoll).filter(s=>atS(s,k)==='P'&&(lo||gnRow(s,k).length))}):[];
 const gnDone=(s,k)=>((DB.gn||{})[k]||{})[s.id],gnLeft=k=>k<'2027-01-02'?[]:gnAll(k).filter(s=>!gnDone(s,k));
-function gnMsg(s,k){const R=gnRow(s,k),no=R.some(z=>z[1]===2||z[2]===2),t=(l,v,a,b)=>v?`${l}: ${v===1?a+' ✅':b+' ❌'}`:'';
+function gnMsg(s,k){if(LO(s.c)){const T=k===today();return `আসসালামু আলাইকুম। সম্মানিত অভিভাবক, আপনার সন্তান *${s.n}* (${clN(s)} শ্রেণি) ${T?'আজ':'এই দিন'} মাদ্রাসায় উপস্থিত ছিল, আলহামদুলিল্লাহ।\n${dBnW(k)} ${bn(k.slice(0,4))}\n\n*${T?'আজ ':''}শ্রেণিতে যা করানো হয়েছে*\n${acL(k,s.c).map(x=>'• '+x.t).join('\n')}\n\nতার জন্য দোয়া করবেন।\n\nনূরানী বিভাগ, ${MADRASA}`}
+  const R=gnRow(s,k),no=R.some(z=>z[1]===2||z[2]===2),t=(l,v,a,b)=>v?`${l}: ${v===1?a+' ✅':b+' ❌'}`:'';
   return `আসসালামু আলাইকুম। সম্মানিত অভিভাবক, আপনার সন্তান *${s.n}* (${clN(s)} শ্রেণি)-এর ${k===today()?'আজকের ':''}পাঠ মূল্যায়ন।\n${dBnW(k)} ${bn(k.slice(0,4))}\n\n${R.map(([q,r,w])=>`*${SN(q.s)}*\n${[t('পড়া',r,'পেরেছে','পারেনি'),t('লেখা',w,'লিখেছে','লেখেনি')].filter(Boolean).join('  ')}`).join('\n')}\n\n${no?`যেখানে ❌ আছে, অনুগ্রহ করে ${k===today()?'আজ ':''}বাড়িতে সেটি করিয়ে দেবেন।`:'আলহামদুলিল্লাহ, সে সব পড়া ও লেখা ঠিকমতো করেছে।'}\n\nনূরানী বিভাগ, ${MADRASA}`}
 function gnSet(id,k,q){DB.gn=DB.gn||{};DB.gn[k]=Object.assign({},DB.gn[k],{[id]:[nowT(),q?1:0]});save()}
 function gnSend(id,k){const s=sid(id),n=waN(s.wa);if(!n){showModal(`<div class="mdl"><h3>${esc(s.n)}</h3><p>অভিভাবকের WhatsApp নম্বর লেখা নেই।</p><label class="lb0">নম্বর<input type="tel" inputmode="tel" id="gnw" value="${esc(s.wa||'')}" placeholder="০১৭..."></label><div class="err" id="gne"></div><div class="two2 hh"><button class="go" data-act="gnn:${id}:${k}">নম্বর রেখে পাঠান</button><button class="go out" data-act="gnp:${id}:${k}">ফোনে জানানো হয়েছে</button></div><button class="lk" data-act="mclose">বাতিল</button></div>`);return}
@@ -1249,11 +1269,13 @@ const ntCols=(tid,k)=>DB.classes.flatMap(c=>colsOf(k,c.id).filter(q=>!q.no&&!q.o
 /* উপস্থিত কতজন, কতজনের ঘর খালি, কতজনের হাজিরাই ওঠেনি, জমা */
 function ntSt(z,k){const L=stOf(z.c.id),x=sheet(k,z.c.id)||{m:{}},P=L.filter(s=>atS(s,k)==='P'),e=P.filter(s=>{const m=x.m[s.id]||{};return (z.q.r&&!m[z.q.id+'r'])||(z.q.w&&!m[z.q.id+'w'])}).length;return {n:L.length,p:P.length,e,u:L.filter(s=>!attOf(s,k)).length,d:(x.d||{})[z.q.id]}}
 const ntMiss=k=>!isWork(k)?[]:ntT().map(t=>[t,ntCols(t.id,k).filter(z=>{const o=ntSt(z,k);return o.p&&o.e&&!o.d})]).filter(z=>z[1].length);
+/* উস্তাদের যে শ্রেণিতে শুধু হাজিরা (প্লে ও শিশু), সেখানে আজকের কাজ লেখার ঘর */
+const ntAc=(tid,k)=>DB.classes.filter(c=>LO(c)&&stOf(c.id).length).map(c=>({c,ac:1,q:{id:'act',s:'আজকের কাজ'},f:(tRows(tid,k).find(r=>r.c===c.id)||{}).f})).filter(z=>z.f);
 function vNtHome(){const k=today(),t=tFind(ses.tid);if(!t)return head(ROLES.nt.n)+`<div class="main"><div class="qhm"><div class="qi">${LIVE&&!SY.st.init?'তথ্য আসছে…':'এই পিনের উস্তাদের নাম তালিকায় নেই<span>প্রশাসনকে জানান</span>'}</div></div></div>`+foot;
-  const ro=!isWork(k),Z=ntCols(t.id,k),n=Z.length,w=landScr()||wideScr(),c=w?(n>4?3:2):2;
-  const em=z=>{const o=ntSt(z,k);return ro?['',bn(o.n)+' জন']:!o.n?['','কেউ নেই']:o.d?(o.e?['am2',bn(o.e)+' জনের বাকি']:['okt','✓ জমা হয়েছে']):!o.p?['am2','হাজিরা ওঠেনি']:o.e<o.p?['am2','অর্ধেক হয়েছে']:['am2',bn(o.p)+' জন']};
+  const ro=!isWork(k),A0=ntAc(t.id,k),Z=A0.concat(ntCols(t.id,k)).sort((a,b)=>a.f<b.f?-1:1),n=Z.length,w=landScr()||wideScr(),c=w?(n>4?3:2):2;
+  const em=z=>{if(z.ac){const m=acL(k,z.c.id).filter(x=>x.by===t.id).length;return ro?['',bn(stOf(z.c.id).length)+' জন']:m?['okt','✓ '+bn(m)+'টি লেখা হয়েছে']:['am2','লেখা বাকি']}const o=ntSt(z,k);return ro?['',bn(o.n)+' জন']:!o.n?['','কেউ নেই']:o.d?(o.e?['am2',bn(o.e)+' জনের বাকি']:['okt','✓ জমা হয়েছে']):!o.p?['am2','হাজিরা ওঠেনি']:o.e<o.p?['am2','অর্ধেক হয়েছে']:['am2',bn(o.p)+' জন']};
   return head('নূরানী উস্তাদ')+`<div class="main adm"><div class="shtop"><b>${esc(t.n)}</b></div>${ro?roBar(k):''}${n?`<div id="adb"><div class="grid nth" style="--c:${c}">${Z.map((z,i)=>{const e=em(z);return `<button class="cd big cn"${n%c&&i===n-1?` style="grid-column:span ${c-n%c+1}"`:''} data-act="nto:${z.c.id}:${z.q.id}"><span class="ic">${svg('book')}</span><span><b>${esc(SN(z.q.s))}</b><u>${esc(z.c.n)}</u><em class="${e[0]}">${e[1]}</em></span></button>`}).join('')}</div></div>`:'<div class="qhm"><div class="qi">আজ আপনার কোনো ক্লাস নেই</div></div>'}</div>`+foot}
-function vNtP(){const k=today(),z=ntCols(ses.tid,k).find(z=>z.c.id===V.c&&z.q.id===V.q);if(!z)return wrap('নূরানী উস্তাদ','<div class="empty">এই ক্লাসটি এখন আপনার তালিকায় নেই</div>');
+function vNtP(){const k=today();if(V.q==='act'&&ntAc(ses.tid,k).some(z=>z.c.id===V.c))return wrap('আজকের কাজ · '+esc(cls(V.c).n),(isWork(k)?'':roBar(k))+`<div class="shtop"><b>${dBnW(k)}</b></div>`+(isWork(k)?acBox(k,V.c):''));const z=ntCols(ses.tid,k).find(z=>z.c.id===V.c&&z.q.id===V.q);if(!z)return wrap('নূরানী উস্তাদ','<div class="empty">এই ক্লাসটি এখন আপনার তালিকায় নেই</div>');
   const ro=!isWork(k),q=z.q,o=ntSt(z,k),x=sheet(k,V.c)||{m:{}},L=stOf(V.c).slice().sort(byRoll),P=L.filter(s=>atS(s,k)==='P'),un=L.filter(s=>!attOf(s,k)),ab=L.filter(s=>attOf(s,k)&&atS(s,k)!=='P');
   const b=(s,t)=>{const v=(x.m[s.id]||{})[q.id+t]||0,w=t==='r'?['পেরেছে','পারেনি','পড়া']:['লিখেছে','লেখেনি','লেখা'],lk=ro||(o.d&&v);return `<button class="ntm ${v===1?'ok':v===2?'no':''}" ${lk?'disabled':''} data-act="ntk:${s.id}:${t}">${v?`<i>${v===1?'✓':'✗'}</i>${w[v-1]}`:w[2]}</button>`};
   const all=(t,l)=>P.some(s=>!(x.m[s.id]||{})[q.id+t])?`<button class="go out" data-act="nta:${t}">${l}</button>`:'';
@@ -2050,6 +2072,7 @@ function offAct2(a){const p=a.split(':');
 function offIn2(el){const k=el.dataset.in,[a,b]=k.split(':'),v=el.value;
   switch(a){
   case 'aq':{V.q=v;const e=document.getElementById('adb');if(e){e.innerHTML=admBody();fit()}return true}
+  case 'acq':V.acq=v;return true;
   case 'sse':{const i=+p2(k);if(b==='cl'){DB.classes[i].n=v}else own2(b)[i].l=v;save();return true}
   case 'se':V.edit[b]=v;if(b==='c')render();return true;
   case 'tf':V.tf[b]=v;return true;
@@ -3800,6 +3823,7 @@ let tk;function tick(){clearInterval(tk);if((store.get('lock',{})[V.role]||0)<=D
 app.addEventListener('click',ev=>{if(ev.target.classList.contains('mbg')){modal='';render();return}const b=ev.target.closest('[data-act]');if(!b)return;let a=b.dataset.act;if(a.startsWith('fmx:')){a=a.slice(4);fmO=null;modal=''}else if(a.startsWith('fmgo:')){a=a.slice(5);fmOk=1;modal='';render()}else if(fmLeave(a))return;
   if(a==='logout'&&offLogout())return;
   if(ses&&ses.role==='nt'&&(a==='back'||/^nt/.test(a))){ntAct(a);return}
+  if(/^ac[ads](:|$)/.test(a)&&ses&&acAct(a))return;
   if(newAct(a))return;
   if(!a.startsWith('pin:')&&offAct(a))return;
   if((a==='qro'||a==='qrl')&&ses&&ses.role==='qr'){qOpen();if(a==='qrl')qAct('l');return}
